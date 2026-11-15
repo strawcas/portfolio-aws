@@ -83,7 +83,7 @@ export const chatbotProfile = {
             "Deep Agents",
             "Claude Agent SDK",
         ],
-        tools: ["Git", "uv", "npm", "Vite", "GitHub Actions", "Docker", "Cloudflare", "Vercel", "Figma", "Codex", "pytest", "Vitest", "Playwright"],
+        tools: ["Git", "uv", "npm", "Vite", "GitHub Actions", "Docker", "AWS", "Cloudflare", "Vercel", "Figma", "Codex", "pytest", "Vitest", "Playwright"],
         gameEngines: ["Godot", "Unity"],
     },
     recentLearning: "Joseph recently learned Langfuse, Qdrant, Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), LangGraph, and SQLAlchemy Core. UnderCover demonstrates LangGraph workflows, Langfuse tracing, and SQLAlchemy Core database access. Qdrant, RAG, and MCP are recent learning topics without a specific documented portfolio implementation.",

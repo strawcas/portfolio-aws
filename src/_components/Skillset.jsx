@@ -41,7 +41,7 @@ import {
     SiPytest,
     SiVitest,
 } from "react-icons/si";
-import { FaCss3Alt } from "react-icons/fa";
+import { FaAws, FaCss3Alt } from "react-icons/fa";
 import {
     TbBrandCSharp,
     TbBrandOpenai,
@@ -117,6 +117,7 @@ const groups = [
             ["Vite", SiVite, "#b89be8"],
             ["GitHub Actions", SiGithubactions, "#8eb9f1"],
             ["Docker", SiDocker, "#8eb9f1"],
+            ["AWS", FaAws, "#ecc18c"],
             ["Cloudflare", SiCloudflare, "#ecc18c"],
             ["Vercel", SiVercel, "#eeeaf6"],
             ["Figma", SiFigma, "#b89be8"],
