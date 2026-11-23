@@ -342,7 +342,15 @@ test("shooting stars spawn, clean up, and stay still with reduced motion", async
     await expect
         .poll(() => first.evaluate((star) => star.isConnected))
         .toBe(false);
-    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.emulateMedia({
+        reducedMotion: "reduce",
+        colorScheme: "light",
+    });
     await expect(stars).toHaveCount(0);
-    await expect(page.locator("main > .shooting-star")).toBeVisible();
+    const stillStar = page.locator("main > .shooting-star");
+    await expect(stillStar).toBeVisible();
+    await expect(stillStar).toHaveCSS(
+        "background-color",
+        "rgb(40, 56, 90)",
+    );
 });

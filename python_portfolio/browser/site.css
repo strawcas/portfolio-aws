@@ -199,12 +199,13 @@ body {
 }
 
 .shooting-star {
+    --shooting-star-color: var(--shooting-star-rgb, 255 255 255);
     position: absolute;
     width: 2px;
     height: 2px;
     border-radius: 50%;
-    background: white;
-    box-shadow: 0 0 5px 1px rgb(255 255 255 / 0.8);
+    background: rgb(var(--shooting-star-color));
+    box-shadow: 0 0 5px 1px rgb(var(--shooting-star-color) / 0.8);
 }
 
 .shooting-star::before {
@@ -219,9 +220,15 @@ body {
     background: linear-gradient(
         to right,
         transparent,
-        rgb(255 255 255 / 0.15),
-        rgb(255 255 255 / 0.8)
+        rgb(var(--shooting-star-color) / 0.15),
+        rgb(var(--shooting-star-color) / 0.8)
     );
+}
+
+@media (prefers-color-scheme: light) {
+    [data-page="testing"] {
+        --shooting-star-rgb: 40 56 90;
+    }
 }
 
 [data-sphere] canvas {
