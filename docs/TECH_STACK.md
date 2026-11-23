@@ -1,8 +1,9 @@
 # Tech stack
 
 This is the target stack for the Python portfolio on the `aws` branch. The
-current website still runs on Next.js. See the migration plan for the build order.
-[Convert the portfolio to Python](CONVERT_PYTHON.md).
+current website still runs on Next.js. The conversion requirements describe
+the website behavior the Python app must preserve.
+[Python conversion requirements](CONVERT_PYTHON.md)
 
 ## Application
 

@@ -1,59 +1,48 @@
-# Convert the portfolio to Python
+# Python conversion requirements
 
-Move the portfolio from Next.js and React to Python 3.12, FastAPI, and
-server-rendered Jinja2. Use the current site as the baseline for layout,
-content, URLs, and interactions. Keep Tailwind CSS and browser JavaScript
-for the styling and behavior that run in the browser.
+Port the portfolio from Next.js and React to a Python web application. The
+current portfolio is the reference for content, routes, appearance, and
+browser behavior.
 
-## What moves
+## Target stack
 
-| Current implementation                                    | Python implementation                                                                                                                                          |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Next.js App Router and shared React layout                | FastAPI routes and a Jinja2 base template. Keep the homepage and archive at `/` and `/projects`.                                                               |
-| JSX sections and project cards                            | Jinja2 partials for the hero, skills, experience, projects, about, and contact. Share one project card partial between the homepage and archive.               |
-| Project JSON and JavaScript contact data                  | Load the existing project records and migrate the contact links to JSON. Keep project IDs, order, optional fields, and links.                                  |
-| Global CSS, CSS Modules, and Tailwind                     | Reuse the CSS variables and Tailwind utilities. Convert CSS Modules to scoped class names and build Tailwind against the Jinja2 templates and browser scripts. |
-| `next/font`, `next/image`, and `public/`                  | Serve local Montserrat, Geist, and Geist Mono fonts, plus responsive images and static media. Retain public asset URLs, including the resume download.         |
-| React state and effects for navigation, motion, and audio | Port interactions to browser JavaScript. Reuse GSAP and ScrollTrigger and keep the music player on both main pages.                                            |
-| `/sphere` and `/testing` visual demos                     | Render the existing paths with FastAPI and run the Three.js sphere and shooting stars in the browser.                                                          |
+- Python 3.12, FastAPI, and Uvicorn serve the site. Jinja2 renders pages
+  on the server. Tailwind CSS and browser JavaScript handle styling and
+  interactions.
+- The project archive and homepage use the same version-controlled project
+  catalog. Project IDs, copy, technologies, details, images, and links use
+  the existing data. Contact links also come from version-controlled JSON.
+- The site runs in one Docker container on AWS Elastic Beanstalk. Pages
+  and assets are available over HTTPS, and `GET /healthz` reports application
+  health.
 
-Use the design guide for typography, palette, and layout. Compare the result
-with the running Next.js site at each step. [Portfolio layout](DESIGN.md#layout-and-surfaces)
+## Pages and content
 
-## Migration order
+- `/` keeps the hero, skills, experience, featured projects, about, and
+  contact sections in their current order. Existing section anchors and
+  the hero's **Explore my work** link continue to work.
+- The homepage shows up to the first three featured projects in catalog
+  order. `/projects` shows every project in that order. Cards show
+  screenshots or fallback artwork and display project details, demo links,
+  and source links when available.
+- The project archive's links to home and contact resolve. Existing page
+  titles, descriptions, and semantic heading levels are preserved.
+- The existing public URLs for the resume PDF, project artwork, logo,
+  portrait, favicon, and music files continue to resolve.
+- `/sphere` and `/testing` retain the Three.js particle sphere and shooting-star
+  demos at their existing URLs.
 
-1. **Record the current behavior.** Capture the homepage and project archive
-   at desktop, tablet, and mobile widths. Record page titles, descriptions,
-   section anchors, navigation behavior, and public asset paths.
-2. **Set up FastAPI.** Add the Python project and `uv.lock`. Configure the
-   Uvicorn entry point, Jinja2 templates, static file serving, and a
-   `GET /healthz` endpoint. Run the Python site alongside Next.js during
-   comparison.
-3. **Port pages and assets.** Render the existing homepage sections in order
-   and rebuild the archive from the same project catalog. Carry over the
-   project artwork, portrait, logo, resume, fonts, favicon, and audio.
-   Preserve the page metadata and heading hierarchy.
-4. **Port browser interactions.** Recreate section links and scroll progress,
-   floating navigation, the magnetic hero button, project disclosures, and
-   visitor-initiated music playback. Port the visual demos and verify
-   reduced-motion behavior and keyboard access on the main pages.
-5. **Verify on AWS staging.** Package the Python app, templates, and built
-   assets in one Docker image and run it on Elastic Beanstalk. Check the
-   health endpoint and repeat the parity checks over HTTPS. Keep the current
-   deployment available during staging and record how to roll back before
-   promoting the Python build to production.
+## Design and interactions
 
-## Parity checks
-
-- The homepage keeps its section order and shows up to the first three
-  featured projects. The archive shows every project in catalog order.
-  Screenshots, fallback artwork, project details, and available demo and
-  source links work on both pages.
-- The main pages match the existing layout and typography at desktop,
-  tablet, and mobile widths. Section anchors, the archive's back-to-home
-  link, contact links, and the resume download resolve.
-- The player plays, pauses, and loops the existing track. Floating navigation
-  and the player remain usable on mobile without covering the footer.
-- Keyboard focus is visible, project disclosures respond to the keyboard,
-  and the main content stays usable with reduced motion. Both visual demo
-  URLs load their existing effects.
+- The main pages match the existing typography, palette, layout, and spacing
+  at desktop, tablet, and mobile widths. The site serves Montserrat, Geist,
+  and Geist Mono locally. [Portfolio layout](DESIGN.md#layout-and-surfaces)
+- Floating navigation, scroll progress, the magnetic hero button, and
+  project disclosures behave as they do on the current site.
+- The music player is available on the homepage and project archive, starts
+  playback only when requested, and can play, pause, and loop the existing
+  track. The player and floating navigation fit on mobile without covering
+  the footer.
+- Links and controls are keyboard accessible with visible focus. Project
+  disclosures work with the keyboard, images retain meaningful alternative
+  text, and page content and controls remain usable with reduced motion.
