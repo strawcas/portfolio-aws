@@ -1,6 +1,6 @@
-# Chocnut development plan
+# Chocnut agent development plan
 
-Move Chocnut to OpenRouter, add conversation history that survives a reload in the same browser tab, and keep replies grounded in Joseph's portfolio. Check each item when its acceptance criteria are verified. The checked baseline items describe behavior present in the Next.js source. [Chatbot requirements](CHATBOT.md) · [Python migration cutover](CONVERT_PYTHON_PLAN.md#phase-7--switch-production-traffic-and-retire-nextjs)
+Chocnut is Joseph's portfolio agent. The next release will use GPT Luna through OpenRouter to answer questions about Joseph's projects, skills, and experience. The agent will ground replies in the verified portfolio profile and use recent conversation history that survives reloads in the same browser tab. Check each item when its acceptance criteria are verified. The checked baseline items describe behavior present in the Next.js source. [Chatbot requirements](CHATBOT.md) · [Python migration cutover](CONVERT_PYTHON_PLAN.md#phase-7--switch-production-traffic-and-retire-nextjs)
 
 ## Phase 1 — Record the existing chatbot
 
@@ -16,18 +16,18 @@ Move Chocnut to OpenRouter, add conversation history that survives a reload in t
 - [ ] Decide where Chocnut will run for this release. Record how the launcher, `/chat`, and `POST /api/chat` will be handled before the Python cutover. [Python migration cutover](CONVERT_PYTHON_PLAN.md#phase-7--switch-production-traffic-and-retire-nextjs)
 - [ ] Confirm the first release's tab-session behavior and approve the visitor notice. The proposed default is `sessionStorage` with a visible **Clear chat** action and a notice covering tab storage and provider transmission.
 - [ ] Record caps for retained and transmitted history, per-message length, and total request and reply size. Define how to drop the oldest turns while retaining the newest question.
-- [ ] Record the hosting limits for per-IP requests and account spend. Confirm the proposed single-model policy and the visitor-facing message for unavailable replies.
+- [ ] Record the hosting limits for per-IP requests and account spend. Confirm the fallback policy and the visitor-facing message when GPT Luna is unavailable.
 
 **Complete when** the release runtime, memory behavior, privacy notice, limits, and fallback policy are recorded.
 
-## Phase 3 — Integrate OpenRouter
+## Phase 3 — Connect the agent to GPT Luna
 
-- [ ] Verify the proposed model `openai/gpt-6-luna` in OpenRouter, including its exact ID, availability, pricing, and supported request options. Record the model selected for the release.
-- [ ] Configure server-only `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`. Call OpenRouter's chat completions endpoint from the server and keep the verified profile instruction separate from the visitor transcript.
+- [ ] Verify GPT Luna's exact OpenRouter model ID, availability, pricing, and supported request options. The requirements list `openai/gpt-6-luna` as the ID to verify. [Provider and model target](CHATBOT.md#provider-and-model-target)
+- [ ] Set the server-only `OPENROUTER_MODEL` to the verified GPT Luna ID and configure `OPENROUTER_API_KEY` on the server. Send requests to OpenRouter's chat completions endpoint with the verified profile instruction separate from the visitor transcript.
 - [ ] Translate the browser's `model` role to OpenRouter's `assistant` role. Preserve the `POST /api/chat` request and `{ reply }` response contract across both chat surfaces and update provider-specific labels.
 - [ ] Apply a request timeout and the agreed fallback policy. Handle missing configuration, timeouts, provider rate limits, malformed replies, and empty replies with a short message that keeps provider details and credentials private.
 
-**Complete when** the server returns a valid reply through OpenRouter and each failure path has a predictable visitor-facing result.
+**Complete when** Chocnut returns a valid reply from GPT Luna through OpenRouter and each failure path has a predictable visitor-facing result.
 
 ## Phase 4 — Add tab-session conversation history
 
@@ -52,14 +52,14 @@ Move Chocnut to OpenRouter, add conversation history that survives a reload in t
 - [ ] Test the launcher and `/chat` on desktop and mobile. Check opening and closing, keyboard focus, loading and error states, and the browser contract.
 - [ ] Test same-tab reload, invalid or disabled storage, **Clear chat** during an active request, and history trimming. Verify that a cleared transcript stays empty after reload.
 - [ ] Use mock provider responses to test invalid roles, oversized requests, throttling, timeouts, empty replies, and provider errors. Confirm the response and logs exclude provider secrets and visitor chat text.
-- [ ] Test representative questions about projects, skills, and contact information. Include questions the profile cannot answer and visitor text that tries to override the profile. Compare replies and links with the verified portfolio data.
+- [ ] Test representative portfolio questions and follow-ups that depend on recent conversation context. Include questions the profile cannot answer and visitor text that tries to override the profile. Compare replies and links with the verified portfolio data.
 
 **Complete when** the browser and server checks pass and sample replies reflect the verified profile.
 
 ## Phase 7 — Stage and release
 
-- [ ] Configure the model and server credentials in the chosen staging environment. Confirm provider routing, privacy and retention settings, and account spending limits before sending visitor traffic.
-- [ ] Smoke-test chat on staging with the selected model. Verify the privacy notice, bounded history, error handling, and sanitized logs. Record the previous working deployment and rollback steps.
+- [ ] Configure GPT Luna and server credentials in the chosen staging environment. Confirm provider routing, privacy and retention settings, and account spending limits before sending visitor traffic.
+- [ ] Smoke-test chat on staging with GPT Luna. Verify the privacy notice, bounded history, error handling, and sanitized logs. Record the previous working deployment and rollback steps.
 - [ ] Release after staging passes. Smoke-test chat in production, check errors and provider spend, and restore the previous deployment if the release checks fail.
 - [ ] Update `CHATBOT.md` with the shipped runtime, provider, memory behavior, and limits. Keep portfolio skills, project data, and sample questions aligned with the verified profile. [Profile maintenance](CHATBOT.md#profile-maintenance)
 
