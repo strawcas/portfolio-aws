@@ -16,6 +16,7 @@
 !src/_data/
 !src/_data/projects.json
 !src/_data/contact.json
+!src/_data/chatbot-profile.json
 !src/app/
 !src/app/favicon.ico
 !src/app/icon.png

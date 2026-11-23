@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi",
+    "httpx2",
     "jinja2",
     "pydantic",
     "uvicorn",
@@ -12,7 +13,6 @@ dependencies = [
 [dependency-groups]
 dev = [
     "beautifulsoup4",
-    "httpx2",
     "pytest",
 ]
 

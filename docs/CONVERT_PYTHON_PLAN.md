@@ -69,11 +69,11 @@ The Linux image passed the same browser and HTTP smoke checks as the local Pytho
 
 ## Phase 7 — Switch production traffic and retire Next.js
 
-- [ ] Resolve the open Chocnut scope before cutover. Record how the production release will handle the shared launcher, `/chat`, and `POST /api/chat`. [Chatbot guide](CHATBOT.md)
+- [x] Include the shared Chocnut launcher, `/chat`, and `POST /api/chat` in FastAPI at cutover. Verify GPT Luna on staging as part of the chatbot release checklist. [Chocnut release checklist](CHATBOT_PLAN.md#phase-7--stage-and-release)
 - [ ] Record the previous working deployment and how to restore production traffic. Switch traffic after staging passes and the Chocnut decision is recorded.
 - [ ] Verify production HTTPS, `/healthz`, both main pages, both demos, the resume, and audio playback. Restore traffic to the previous deployment if these checks fail.
 - [ ] Remove the Next.js build and runtime files after the rollback window closes.
 
 **Complete when** the Python site has passed production checks and Next.js has been retired after the rollback window.
 
-The Python preview covers the four portfolio routes. Chocnut's launcher and chat endpoints are available in the retained Next.js app while the production scope is decided.
+The Python preview includes Chocnut's launcher and chat routes. Verify the configured GPT Luna connection on AWS staging before switching production traffic.

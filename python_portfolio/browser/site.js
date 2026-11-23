@@ -1,3 +1,4 @@
+import { setupChat } from "./chat.js";
 import { mountHomeMotion } from "./home-motion.js";
 import { mountStars } from "./stars.js";
 
@@ -170,5 +171,6 @@ function setupPageNavigation(root, unmountPage) {
 }
 
 const page = document.querySelector("#page-content");
+setupChat(document.querySelector("[data-chat]"));
 setupPlayer(document.querySelector("[data-player]"));
 setupPageNavigation(page, mountPage(page));

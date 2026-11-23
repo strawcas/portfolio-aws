@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% from "partials/chat.html" import chat_contents %}
+{% block page_name %}chat{% endblock %}
+{% block content %}
+    <main class="chat-page" data-chat data-chat-limits='{{ chat_limits | tojson }}'>
+        <a href="/" class="chat-back">← Back to home</a>
+        <div class="chat-panel">
+            {{ chat_contents(standalone=true, input_limit=chat_limits.inputChars) }}
+        </div>
+        <noscript>Enable JavaScript to chat with Chocnut.</noscript>
+    </main>
+{% endblock %}

@@ -15,5 +15,8 @@
             {% block content %}{% endblock %}
         </div>
         {% include "partials/player.html" %}
+        {% if not standalone_chat %}
+            {% include "partials/chat-launcher.html" %}
+        {% endif %}
     </body>
 </html>

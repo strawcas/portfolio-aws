@@ -38,6 +38,26 @@ node tests/capture-portfolio.mjs http://127.0.0.1:8000 python
 
 The screenshots and inventories are saved to `.portfolio-checks/`.
 
+## Run Chocnut locally
+
+The FastAPI site includes the floating Chocnut launcher and a full-page chat at
+`/chat`. Add `OPENROUTER_API_KEY` to your untracked `.env` file and start the app
+with that file:
+
+```bash
+uv run --env-file .env --locked uvicorn python_portfolio.main:app --reload
+```
+
+`OPENROUTER_MODEL` is optional and defaults to `openai/gpt-6-luna`. Open
+[Chocnut locally](http://127.0.0.1:8000/chat) and ask which project uses LangGraph.
+Follow up with “Was that a course project?”, then reload and try **Clear chat**.
+The automated tests simulate the provider and run without an API key.
+
+The agent reads public profile facts from `src/_data/chatbot-profile.json` and uses
+the same project catalog and contact data as the portfolio. Changes take effect
+after restarting the app. See the [chat implementation and release checklist](docs/CHATBOT_PLAN.md)
+for request limits and staging configuration.
+
 ## Adding projects
 
 Edit `src/_data/projects.json`. Every object in this array renders a card on
@@ -105,5 +125,6 @@ its ACM certificate to the load balancer's HTTPS listener. [Docker source bundle
 
 Set `PORTFOLIO_BASE_URL` to the staging HTTPS origin and rerun
 `npm run test:browser`. Check the Elastic Beanstalk health dashboard and the
-application and proxy logs. Follow the [migration plan](docs/CONVERT_PYTHON_PLAN.md)
-for the Chocnut decision, cutover, and rollback.
+application and proxy logs. Follow the [Chocnut staging checklist](docs/CHATBOT_PLAN.md#phase-7--stage-and-release)
+and the [migration plan](docs/CONVERT_PYTHON_PLAN.md#phase-7--switch-production-traffic-and-retire-nextjs)
+for cutover and rollback.

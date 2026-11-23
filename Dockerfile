@@ -24,7 +24,7 @@ COPY --from=dependencies /opt/venv /opt/venv
 COPY --from=assets /build/python_portfolio/static python_portfolio/static
 COPY python_portfolio/*.py python_portfolio/
 COPY python_portfolio/templates python_portfolio/templates
-COPY src/_data/projects.json src/_data/contact.json src/_data/
+COPY src/_data/projects.json src/_data/contact.json src/_data/chatbot-profile.json src/_data/
 COPY src/app/favicon.ico src/app/icon.png src/app/
 COPY public public
 USER 10001
