@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% block page_name %}testing{% endblock %}
+{% block content %}
+    <main class="relative h-screen w-full overflow-hidden" aria-label="Shooting stars">
+        <div class="pointer-events-none absolute inset-0" data-star-field aria-hidden="true"></div>
+        <span class="shooting-star top-[45%] left-[55%] hidden motion-reduce:block" style="--star-angle: 45deg" aria-hidden="true"></span>
+    </main>
+{% endblock %}

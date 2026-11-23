@@ -1,0 +1,56 @@
+{% if project.artwork == "alpine" %}
+    <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" class="projects-landscape">
+        <defs>
+            <linearGradient id="{{ project.id }}-sky" x2="0" y2="1">
+                <stop stop-color="#b9d5c8"></stop><stop offset="1" stop-color="#e5e8d8"></stop>
+            </linearGradient>
+            <linearGradient id="{{ project.id }}-front" x2="0" y2="1">
+                <stop stop-color="#24554b"></stop><stop offset="1" stop-color="#102e2c"></stop>
+            </linearGradient>
+        </defs>
+        <path fill="url(#{{ project.id }}-sky)" d="M0 0h800v460H0z"></path>
+        <circle cx="590" cy="105" r="47" fill="#f9f1d0" opacity=".85"></circle>
+        <path d="M0 300 170 100 300 252 430 80 670 310 800 190V460H0Z" fill="#91aea4"></path>
+        <path d="m122 156 48-56 54 63-47-18-15 19-14-14Zm247-7 61-69 70 68-53-21-17 16-21-22Z" fill="#e7ede2" opacity=".85"></path>
+        <path d="M0 345 180 228 360 365 540 212 800 355V460H0Z" fill="#507e6e"></path>
+        <path d="M0 380Q170 315 350 370T800 352V460H0Z" fill="url(#{{ project.id }}-front)"></path>
+        <path d="m406 389 64-94 64 94Z" fill="#d8ba86"></path>
+        <path d="m398 389 72-107 73 107h-12l-61-88-59 88Z" fill="#152e2b"></path>
+        <path d="M450 351h40v38h-40z" fill="#f9df99"></path>
+        <path d="M470 351v38" stroke="#6c694d" stroke-width="3"></path>
+        {% for x in [65, 105, 690, 745] %}
+            <path d="M{{ x }} {{ 280 + loop.index0 * 9 }}l-34 92h68Z" fill="#173d35"></path>
+        {% endfor %}
+        <path d="M470 390q-45 35-35 70" stroke="#b8b493" stroke-width="15" opacity=".4"></path>
+    </svg>
+{% elif project.artwork == "subtrack" %}
+    <div class="projects-orbitArt" aria-hidden="true">
+        <div class="projects-orbit"></div>
+        <div class="projects-orbitInner"></div>
+        <div class="projects-subCore">s<span>↗</span></div>
+        <span class="projects-orbitToken projects-tokenOne">↻</span>
+        <span class="projects-orbitToken projects-tokenTwo">$</span>
+        <span class="projects-orbitToken projects-tokenThree">✓</span>
+        <div class="projects-artCaption">TRACK / PLAN / RENEW</div>
+    </div>
+{% elif project.artwork == "gym" %}
+    <div class="projects-gymArt" aria-hidden="true">
+        <span class="projects-scanLabel">MOVEMENT IN FOCUS</span>
+        <svg viewBox="0 0 440 300" fill="none">
+            <circle cx="220" cy="140" r="105" stroke="#c9e69b" stroke-opacity=".12"></circle>
+            <circle cx="220" cy="140" r="75" stroke="#c9e69b" stroke-opacity=".12"></circle>
+            <path d="M105 60V35h25m180 0h25v25M105 220v25h25m180 0h25v-25" stroke="#c7e9a3" stroke-opacity=".5"></path>
+            <circle cx="225" cy="65" r="16" stroke="#d4efb1" stroke-width="3"></circle>
+            <path d="m222 87-14 70 42 30 30 50m-72-80-32 34-32 43m71-130-44 24-30-26m74 2 37 30 37-18" stroke="#d4efb1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+            {% for x, y in [(222, 87), (208, 157), (250, 187), (176, 191), (215, 104), (171, 128), (141, 102), (249, 117), (289, 116), (280, 237), (144, 234)] %}
+                <circle cx="{{ x }}" cy="{{ y }}" r="5" fill="#d4efb1" stroke="#284435" stroke-width="2"></circle>
+            {% endfor %}
+        </svg>
+        <span class="projects-poseCaption">POSE DETECTION · FORM ASSESSMENT</span>
+    </div>
+{% else %}
+    <div class="projects-placeholderArt" aria-hidden="true">
+        <span class="projects-placeholderMark">&lt;/&gt;</span>
+        <span class="projects-placeholderCaption">IDEA → BUILD → REFINE</span>
+    </div>
+{% endif %}

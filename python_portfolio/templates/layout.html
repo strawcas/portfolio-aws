@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <title>{{ title }}</title>
+        <meta name="description" content="{{ description }}">
+        <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon">
+        <link rel="icon" href="/icon.png" sizes="1254x1254" type="image/png">
+        <link rel="stylesheet" href="/static/site.css">
+        <script type="module" src="/static/site.js"></script>
+    </head>
+    <body class="flex min-h-full flex-col">
+        <div id="page-content" data-page="{{ self.page_name() }}">
+            {% block content %}{% endblock %}
+        </div>
+        {% include "partials/player.html" %}
+    </body>
+</html>

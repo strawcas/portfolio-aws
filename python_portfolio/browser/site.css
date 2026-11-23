@@ -1,0 +1,234 @@
+@import "tailwindcss" source(none);
+@import "./skills.css";
+@import "./experience.css";
+@import "./projects.css";
+@import "./about.css";
+@import "./contact.css";
+@source "../templates";
+@source "./";
+
+@font-face {
+    font-family: Geist;
+    src: url("/static/fonts/geist-latin-wght-normal.woff2")
+        format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    src: url("/static/fonts/geist-mono-latin-wght-normal.woff2")
+        format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Montserrat;
+    src: url("/static/fonts/montserrat-latin-wght-normal.woff2")
+        format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --portfolio-background: #0b0c16;
+    --portfolio-surface: #141620;
+    --portfolio-text: #f3f4f8;
+    --portfolio-text-soft: #d6d8e2;
+    --portfolio-muted: #a4a7b9;
+    --portfolio-subtle: #8e92a6;
+    --portfolio-accent: #b8bacd;
+    --portfolio-accent-rgb: 184 186 205;
+    --font-geist-sans: Geist;
+    --font-geist-mono: "Geist Mono";
+    --floating-control-bottom: max(
+        1rem,
+        env(safe-area-inset-bottom, 0px)
+    );
+    --music-player-clearance: calc(
+        var(--floating-control-bottom) + 3.5rem + 1.5rem
+    );
+    --floating-navigation-bottom: var(--music-player-clearance);
+    --footer-clearance: calc(var(--floating-control-bottom) + 5.5rem);
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+}
+
+@media (min-width: 40rem) {
+    :root {
+        --floating-control-bottom: max(
+            1.5rem,
+            env(safe-area-inset-bottom, 0px)
+        );
+        --music-player-clearance: calc(
+            var(--floating-control-bottom) + 4.125rem + 1.5rem
+        );
+        --footer-clearance: calc(
+            var(--music-player-clearance) + 3.75rem
+        );
+    }
+}
+
+@media (min-width: 48rem) {
+    :root {
+        --footer-clearance: calc(
+            var(--floating-navigation-bottom) + 3.375rem + 1.5rem
+        );
+    }
+}
+
+@media (min-width: 80rem) {
+    :root {
+        --floating-navigation-bottom: var(--floating-control-bottom);
+        --footer-clearance: calc(
+            var(--music-player-clearance) + 3.75rem
+        );
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #0a0a0a;
+        --foreground: #ededed;
+    }
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+    .hero-social svg,
+    .hero-tooltip {
+        transition:
+            transform 160ms ease-out,
+            opacity 120ms ease-out;
+    }
+    .hero-social:is(:hover, :focus-visible) svg {
+        transform: scale(1.18);
+    }
+}
+
+.hero {
+    background-image:
+        radial-gradient(
+            ellipse 55% 70% at 50% 0%,
+            rgb(255 255 255 / 0.13),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 45% 55% at 100% 0%,
+            rgb(167 139 250 / 0.2),
+            transparent
+        );
+}
+
+.hero-main {
+    font-family: Montserrat, Arial, sans-serif;
+}
+
+.hero-social:is(:hover, :focus-visible) .hero-tooltip {
+    opacity: 1;
+}
+
+.motion-shell {
+    position: relative;
+}
+
+.motion-progress {
+    position: fixed;
+    z-index: 60;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        #85899e,
+        var(--portfolio-accent)
+    );
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* ScrollTrigger can restore the previous inline value when its media query stops matching. */
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+.player-pause,
+.player-bars,
+[aria-pressed="true"] .player-play {
+    display: none;
+}
+
+[aria-pressed="true"] .player-pause {
+    display: block;
+}
+
+@media (min-width: 40rem) {
+    [aria-pressed="true"] .player-bars {
+        display: flex;
+    }
+}
+
+.fixed-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+}
+
+.shooting-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 5px 1px rgb(255 255 255 / 0.8);
+}
+
+.shooting-star::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 10rem;
+    height: 1px;
+    transform-origin: right;
+    transform: translateY(-50%) rotate(var(--star-angle));
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgb(255 255 255 / 0.15),
+        rgb(255 255 255 / 0.8)
+    );
+}
+
+[data-sphere] canvas {
+    cursor: grab;
+    touch-action: none;
+}
+
+[data-sphere] canvas:active {
+    cursor: grabbing;
+}

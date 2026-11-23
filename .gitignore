@@ -12,6 +12,14 @@
 
 # testing
 /coverage
+/test-results/
+/.portfolio-checks/
+
+# Python portfolio
+/.venv/
+__pycache__/
+/.pytest_cache/
+/python_portfolio/static/
 
 # next.js
 /.next/

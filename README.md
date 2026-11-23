@@ -1,11 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Joseph Gabriel Castro's portfolio
+
+FastAPI and Jinja render the portfolio, project archive, and browser demos.
+Tailwind and browser JavaScript are built with Node.js and served by the Python app.
+
+## Local development
+
+Use Python 3.12 with [uv](https://docs.astral.sh/uv/) and Node.js 24 with npm.
+
+```bash
+uv sync --locked
+npm ci
+npm run build:python
+uv run --locked uvicorn python_portfolio.main:app --reload
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Rebuild the browser
+assets after editing templates, CSS, or browser JavaScript. Restart Uvicorn after
+editing the JSON files so the app validates and reloads the content.
+
+Run the server-side and browser checks from the repository root. Keep the preview
+running for the browser tests.
+
+```bash
+uv run --locked python -m pytest
+npx playwright install chromium
+npm run test:browser
+```
+
+For a side-by-side comparison, run the Next.js baseline with
+`npm run dev -- --port 3001`. Capture both versions with the same browser and
+viewport settings.
+
+```bash
+node tests/capture-portfolio.mjs http://localhost:3001 next
+node tests/capture-portfolio.mjs http://127.0.0.1:8000 python
+```
+
+The screenshots and inventories are saved to `.portfolio-checks/`.
 
 ## Adding projects
 
 Edit `src/_data/projects.json`. Every object in this array renders a card on
 `/projects`, in the same order as the file. Set `"featured": true` to include a
 project in the homepage's Projects section, which shows only the first three
-featured entries in file order. No new project content is required in JSX.
+featured entries in file order.
 
 Copy this template into the array and replace its values (use a unique `id`):
 
@@ -34,48 +72,38 @@ Copy this template into the array and replace its values (use a unique `id`):
 - Set `demoUrl` and/or `githubUrl` to full HTTPS URLs to show those links. Leave
   them empty or omit them to hide the buttons.
 - The optional `icon` accepts `nextjs`, `react`, `flutter`, `php`, or `threejs`,
-  with a generic code icon as the default. These icons are included in the
-  installed `react-icons` package; no separate icon files are needed.
+  as well as `javascript` and `python`, with a generic code icon as the default.
   The existing projects also use optional `artwork` values
   `alpine`, `subtrack`, and `gym` to retain their illustrations. Omit `artwork` on
   new entries to use the default cover. An `image` takes priority over `artwork`.
 - Card numbers and the project count are automatic. An empty array (`[]`) shows
   an empty state. Keep the file valid JSON: double quotes and no trailing commas.
 
-Saving the JSON updates the pages during `npm run dev`. For a deployed site,
-rebuild and redeploy after changing the file.
+## Contact details
 
-## Local development
+Edit `src/_data/contact.json` to update the email address, GitHub and LinkedIn
+profiles, or résumé URL used in the header and footer. Put résumé files under
+`public/` and use the corresponding root-relative URL. Rebuild and redeploy the
+container to publish changes to the catalog or contact details.
 
-First, run the development server:
+## Docker and Elastic Beanstalk
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker build -t portfolio-python:local .
+docker run --rm -p 127.0.0.1:8000:8000 portfolio-python:local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The image serves Uvicorn on port 8000. Verify
+[`GET /healthz`](http://127.0.0.1:8000/healthz) and run the browser suite
+against the container.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Deploy an archive of the committed source to a load-balanced Elastic Beanstalk
+Docker environment. Keep the Dockerfile and `.ebextensions/` at the archive
+root. Elastic Beanstalk builds the image and proxies to port 8000. The default
+process health check uses `/healthz`. Configure the staging DNS name and attach
+its ACM certificate to the load balancer's HTTPS listener. [Docker source bundles](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/single-container-docker-configuration.html) · [HTTPS listeners](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/configuring-https-elb.html)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `PORTFOLIO_BASE_URL` to the staging HTTPS origin and rerun
+`npm run test:browser`. Check the Elastic Beanstalk health dashboard and the
+application and proxy logs. Follow the [migration plan](docs/CONVERT_PYTHON_PLAN.md)
+for the Chocnut decision, cutover, and rollback.

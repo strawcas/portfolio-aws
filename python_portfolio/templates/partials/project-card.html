@@ -1,0 +1,56 @@
+{% from "partials/icons.html" import icon %}
+{% macro project_card(project, number, heading="h3", wide=false) %}
+    {% set project_icons = {
+        "nextjs": "SiNextdotjs", "react": "SiReact", "flutter": "SiFlutter",
+        "php": "SiPhp", "python": "SiPython", "threejs": "SiThreedotjs",
+        "javascript": "SiJavascript"
+    } %}
+    <article class="projects-card{% if wide %} projects-wide{% endif %}" aria-labelledby="{{ project.id }}-heading">
+        <div class="projects-visual">
+            {% if project.image %}
+                <img src="{{ project.image }}" alt="{{ project.imageAlt or (project.name ~ ' preview') }}" loading="lazy" class="projects-projectImage absolute inset-0 size-full">
+            {% else %}
+                {% include "partials/project-art.html" %}
+            {% endif %}
+            <span class="projects-visualLabel">PROJECT / {{ "%02d"|format(number) }}</span>
+            <span class="projects-visualIcon">{{ icon(project_icons.get(project.icon, "HiCodeBracket")) }}</span>
+        </div>
+        <div class="projects-content">
+            {% if project.category %}<p class="projects-category">{{ project.category }}</p>{% endif %}
+            <{{ heading }} id="{{ project.id }}-heading">{{ project.name }}</{{ heading }}>
+            <p class="projects-description">{{ project.description }}</p>
+            {% if project.stack %}
+                <ul class="projects-stack" aria-label="{{ project.name }} technologies">
+                    {% for technology in project.stack %}<li>{{ technology }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+            {% if project.details %}
+                <details class="projects-details">
+                    <summary>
+                        Inside the build<span class="sr-only">: {{ project.name }}</span>
+                        {{ icon("HiPlus", "projects-plus") }}{{ icon("HiMinus", "projects-minus") }}
+                    </summary>
+                    <ul>
+                        {% for detail in project.details %}<li>{{ detail }}</li>{% endfor %}
+                    </ul>
+                </details>
+            {% endif %}
+            {% if project.demoUrl or project.githubUrl %}
+                <div class="projects-links">
+                    {% if project.demoUrl %}
+                        <a href="{{ project.demoUrl }}" target="_blank" rel="noopener noreferrer">
+                            Live demo<span class="sr-only"> for {{ project.name }} (opens in a new tab)</span>
+                            {{ icon("HiArrowUpRight") }}
+                        </a>
+                    {% endif %}
+                    {% if project.githubUrl %}
+                        <a href="{{ project.githubUrl }}" target="_blank" rel="noopener noreferrer">
+                            {{ icon("FaGithub") }}
+                            Source code<span class="sr-only"> for {{ project.name }} (opens in a new tab)</span>
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </article>
+{% endmacro %}

@@ -1,0 +1,43 @@
+{% set highlights = [
+    ("Responsive by design", "Built responsive web pages and features with PHP, CodeIgniter, jQuery, HTML and CSS, supporting desktop and mobile layouts."),
+    ("From interface to logic", "Implemented frontend and backend functionality, connecting dynamic interfaces with server-side application logic."),
+    ("Better with every iteration", "Debugged and improved existing features for consistent usability across desktop and mobile interfaces.")
+] %}
+<section id="experience" aria-labelledby="experience-heading" class="experience-section">
+    <div class="experience-container">
+        <header class="experience-heading">
+            <div class="experience-headingRow">
+                <h2 id="experience-heading">Work<br><span>experience.</span></h2>
+            </div>
+        </header>
+        <article class="experience-entry" aria-labelledby="experience-role">
+            <div class="experience-period">
+                <span class="experience-year">2025</span>
+                <p><time datetime="2025-06">June</time> — <time datetime="2025-08">August</time></p>
+            </div>
+            <div class="experience-details">
+                <div class="experience-companyRow">
+                    <p class="experience-company">Armada Logics</p>
+                </div>
+                <h3 id="experience-role">Junior Software<br class="experience-desktopBreak"> Engineer Trainee</h3>
+                <p class="experience-location">La Union, Philippines</p>
+                <ul class="experience-highlights">
+                    {% for title, description in highlights %}
+                        <li>
+                            <span class="experience-number" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+                            <div><h4>{{ title }}</h4><p>{{ description }}</p></div>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <div class="experience-stack">
+                    <p class="experience-stackLabel">Worked with</p>
+                    <ul aria-label="Technologies used">
+                        {% for technology in ["PHP", "CodeIgniter", "jQuery", "HTML", "CSS"] %}
+                            <li>{{ technology }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>

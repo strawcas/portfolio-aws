@@ -1,0 +1,20 @@
+[project]
+name = "joseph-castro-portfolio"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "jinja2",
+    "pydantic",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = [
+    "beautifulsoup4",
+    "httpx2",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,38 @@
+{% from "partials/icons.html" import icon %}
+<section id="contact" aria-labelledby="contact-heading" class="contact-section">
+    <div class="contact-container">
+        <div class="contact-sectionLabel"></div>
+        <header class="contact-heading">
+            <h2 id="contact-heading">Have an idea?<br><span>Let's talk.</span></h2>
+            <p>A project, an opportunity, or just a hello. I'd love to hear what you have in mind.</p>
+        </header>
+        <div class="contact-email">
+            <p class="contact-emailLabel">Say hello</p>
+            <a href="mailto:{{ contact.email }}" class="contact-emailLink">
+                <span>{{ contact.email }}</span>
+                <span class="contact-emailArrow" aria-hidden="true">{{ icon("HiArrowUpRight") }}</span>
+            </a>
+        </div>
+        <nav aria-label="Connect with Joseph" class="contact-profiles">
+            {% for name, description, href, glyph in [
+               ("GitHub", "Explore my code", contact.github, "FaGithub"),
+               ("LinkedIn", "Connect with me", contact.linkedin, "FaLinkedinIn"),
+               ("Résumé", "Experience & skills", contact.resume, "HiDocumentText")
+            ] %}
+                <a href="{{ href }}" target="_blank" rel="noopener noreferrer" class="contact-profileLink">
+                    {{ icon(glyph, "contact-profileIcon") }}
+                    <span class="contact-profileText">
+                        <span class="contact-profileName">{{ name }}</span>
+                        <span class="contact-profileDescription">{{ description }}</span>
+                    </span>
+                    {{ icon("HiArrowUpRight", "contact-profileArrow") }}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+            {% endfor %}
+        </nav>
+        <footer class="contact-footer">
+            <p>Joseph Gabriel Castro <span>Software Engineer</span></p>
+            <a href="#top">Back to top {{ icon("HiArrowUp") }}</a>
+        </footer>
+    </div>
+</section>

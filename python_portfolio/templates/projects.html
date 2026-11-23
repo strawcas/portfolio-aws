@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/project-card.html" import project_card %}
+{% block page_name %}projects{% endblock %}
+{% block content %}
+    <main class="projects-section projects-archive">
+        <div class="projects-container">
+            <a href="/" class="projects-backLink">{{ icon("HiArrowLeft") }} Back to home</a>
+            <header class="projects-heading projects-archiveHeading">
+                <div><h1>All <span>projects.</span></h1></div>
+            </header>
+            <br>
+            {% if projects %}
+                <div class="projects-grid projects-archiveGrid">
+                    {% for project in projects %}
+                        {{ project_card(project, loop.index, heading="h2") }}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="projects-empty">
+                    <h2>More ideas in the making.</h2>
+                    <p>New projects will appear here soon.</p>
+                </div>
+            {% endif %}
+            <footer class="projects-archiveFooter">
+                <p>Have something in mind?</p>
+                <a href="/#contact" class="projects-browseLink">Let's talk {{ icon("HiArrowUpRight") }}</a>
+            </footer>
+        </div>
+    </main>
+{% endblock %}

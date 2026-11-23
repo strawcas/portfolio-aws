@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/navigation.html" import navigation %}
+{% from "partials/project-card.html" import project_card %}
+{% block page_name %}home{% endblock %}
+{% block content %}
+    <div class="motion-shell">
+        <div class="motion-progress" aria-hidden="true"></div>
+        <div id="top" class="hero relative isolate flex min-h-svh w-full flex-col gap-6 overflow-hidden bg-[#040517] p-4 sm:gap-8 sm:p-8">
+            <div data-star-field class="pointer-events-none absolute inset-0" aria-hidden="true"></div>
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-linear-to-b from-transparent to-[#040517]"></div>
+            <header data-hero-header class="relative z-20 w-full py-2 sm:py-4 xl:px-8 2xl:px-24">
+                <div class="relative flex flex-wrap items-center justify-between gap-y-6">
+                    <a href="#top" aria-label="Joseph Gabriel Castro — home" class="relative h-12 w-28 shrink-0 overflow-hidden rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-32">
+                        <img src="/logo.png" alt="Joseph Gabriel Castro logo" class="absolute inset-0 size-full object-cover">
+                    </a>
+                    {{ navigation() }}
+                    <div class="flex items-center gap-1 text-3xl text-white sm:gap-3 sm:text-4xl">
+                        {% for label, href, glyph in [
+                            ("GitHub", contact.github, "FaGithub"),
+                            ("LinkedIn", contact.linkedin, "FaLinkedinIn"),
+                            ("Resume", contact.resume, "HiDocument")
+                        ] %}
+                            <a href="{{ href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ label }}" class="hero-social relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                                {{ icon(glyph) }}
+                                <span aria-hidden="true" class="hero-tooltip pointer-events-none absolute top-full left-1/2 mt-3 -translate-x-1/2 origin-top whitespace-nowrap rounded-xl bg-[#090914] px-3 py-2 text-xs leading-none font-medium text-white opacity-0 shadow-lg">{{ label }}</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </header>
+            <main class="hero-main relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center text-center">
+                <div data-hero-content class="flex min-h-[calc(100svh-14rem)] w-full flex-col items-center justify-center py-10 pb-44 sm:min-h-[calc(100svh-16rem)] sm:pb-10">
+                    <div class="relative isolate flex w-full flex-col items-center">
+                        <h1 class="mt-2 w-fit max-w-full bg-linear-to-b from-white from-20% to-[#b8bacd] bg-clip-text pb-2 text-[clamp(1.75rem,5vw,3.75rem)] leading-tight font-extrabold tracking-tight text-balance text-transparent">
+                            I'm Joseph Gabriel Castro
+                            <span class="mt-3 block text-[clamp(1.125rem,3vw,2.5rem)] font-semibold">Software Engineer / AI Agent Developer</span>
+                        </h1>
+                        <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg sm:leading-8">
+                            I build AI agents and full-stack apps with Python, LangChain, Next.js, and TypeScript.
+                        </p>
+                    </div>
+                    <div data-magnetic-zone class="mt-8 flex w-fit max-w-full items-center justify-center lg:aspect-square lg:w-[22rem] lg:rounded-full lg:border lg:border-white/15">
+                        <a href="#projects" class="relative isolate inline-flex shrink-0 cursor-pointer items-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-medium text-[#040517] transition-colors duration-150 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:bg-slate-300 motion-reduce:transition-none before:pointer-events-none before:absolute before:-inset-x-12 before:-inset-y-16 before:z-[-1] before:bg-[radial-gradient(ellipse_at_center,rgb(170_163_225/22%)_0%,rgb(139_130_205/10%)_35%,transparent_70%)] before:content-['']">
+                            Explore my work {{ icon("HiArrowUpRight", "size-4") }}
+                        </a>
+                    </div>
+                </div>
+            </main>
+        </div>
+        {{ navigation(floating=true) }}
+        {% include "partials/skills.html" %}
+        {% include "partials/experience.html" %}
+        <section id="projects" aria-labelledby="projects-heading" class="projects-section">
+            <div class="projects-bridge" aria-hidden="true">
+                <span></span>{{ icon("HiArrowDown") }}<span></span>
+            </div>
+            <div class="projects-container">
+                <header class="projects-heading">
+                    <div><h2 id="projects-heading"><span>Projects.</span></h2></div>
+                </header>
+                {% if projects %}
+                    <div class="projects-grid">
+                        {% for project in projects %}
+                            {{ project_card(project, loop.index, wide=loop.first) }}
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="projects-empty">More projects are on the way.</p>
+                {% endif %}
+                <div class="projects-browse">
+                    <a href="/projects" class="projects-browseLink">View all projects {{ icon("HiArrowUpRight") }}</a>
+                </div>
+            </div>
+        </section>
+        {% include "partials/about.html" %}
+        {% include "partials/contact.html" %}
+    </div>
+{% endblock %}
