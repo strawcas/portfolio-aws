@@ -68,7 +68,7 @@ portfolio/
 ## Phase 6 — Retire the old build and validate AWS staging
 
 - [x] Preserve the last known-good web deployment and source revision for rollback. Once local parity passes, remove the Next.js app and Gemini API route, framework imports, dependency and lockfile entries, config, scripts, and deployment hooks. Remove the Jinja templates and preview build path after their behavior is covered by React tests. Move icons and data out of directories being retired. Update the README, design references, and chatbot instructions to match the new commands and deployed services.
-- [ ] Update the Docker build and `.dockerignore` to build React with npm and copy its output into the Python runtime image. Keep Uvicorn, `GET /healthz`, and the Elastic Beanstalk port and health configuration. Build from a clean checkout, rerun offline checks against the container, and confirm it serves no `/_next/` assets and starts without a Node.js server.
+- [x] Update the Docker build and `.dockerignore` to build React with npm and copy its output into the Python runtime image. Keep Uvicorn, `GET /healthz`, and the Elastic Beanstalk port and health configuration. Build from a clean checkout, rerun offline checks against the container, and confirm it serves no `/_next/` assets and starts without a Node.js server.
 - [ ] Package `runtime/`, `agent/`, `portfolio_shared/`, and `data/` with the locked Python dependencies for staging AgentCore Runtime. Configure AWS to start the locally verified `runtime/main.py` launcher. Configure the runtime’s OpenRouter secret and outbound access. Grant the Elastic Beanstalk instance role permission to invoke the intended runtime. Use HTTPS on the staging site and verify rate limiting with the trusted proxy configuration. Check the effective public quota if multiple web processes or replicas are running.
 - [ ] Use the staging web app to complete a grounded chat turn and follow-up through the staging runtime ARN. Run route and asset smoke checks over HTTPS, and verify agent latency, errors, usage metadata, and graceful degradation. Record the tested web application version, runtime version, and content revision. [Current Elastic Beanstalk deployment baseline](../README.md#docker-and-elastic-beanstalk)
 
@@ -96,6 +96,12 @@ checks. The real model answered a direct SDK request and two browser turns
 through FastAPI. The runtime logged tool use for the UnderCover lookup and its
 course-project follow-up. With the SDK stopped, the web container served all
 five routes, health, and the résumé while chat displayed the unavailable message.
+
+Both Docker images built from the clean source archive for `87acb7f`. The
+Linux ARM64 image started the AgentCore launcher and answered `/ping`. The
+FastAPI image ran without Node.js and passed all 17 Playwright checks with the
+SDK stub in the ARM64 image. The source bundle is
+`.portfolio-checks/portfolio-87acb7f.zip`.
 
 AWS staging requires a portfolio deployment identity, Region, staging hostname,
 and certificate. The available AWS identity returned empty Elastic Beanstalk
