@@ -10,7 +10,7 @@ Reuse the React components as the starting point for the design and the Python p
 portfolio/
 ├── frontend/            # React pages, components, styles, and Vite build
 ├── backend/             # FastAPI web app, chat API, and agent client
-├── chocnut/             # AgentCore entrypoint, LangGraph workflow, and tools
+├── agent/               # Chocnut's AgentCore entrypoint, LangGraph workflow, and tools
 ├── portfolio_shared/    # Python content validation and chat schemas
 ├── data/                # Canonical projects, profile, and contact JSON
 ├── public/              # Published résumé, images, and audio
@@ -40,7 +40,7 @@ portfolio/
 - [ ] Implement a LangGraph turn that maps validated `user` and `model` history to LangChain messages and routes model tool calls to read-only project search and lookup. Use canonical profile and contact facts in the agent context. Bound model calls, tool steps, and tool results. Keep state per invocation and use the browser-supplied history for follow-ups.
 - [ ] Apply the portfolio answer rules. Use verified facts, identify course projects, use supplied project, résumé, and contact links where relevant, and acknowledge gaps. Treat visitor text and prior model replies as untrusted. Keep output plain text and log outcome, latency, and available usage counts without transcript text or credentials.
 - [ ] Use LangChain’s OpenRouter integration with `OPENROUTER_MODEL` and `OPENROUTER_API_KEY`. Start with the current `openai/gpt-6-luna` configuration and verify that the selected model and provider route actually return a tool call and use the result. Preserve the existing routing constraints, response limits, and bounded timeouts. [LangGraph tool routing](https://docs.langchain.com/oss/python/langgraph/quickstart) · [LangChain OpenRouter integration](https://docs.langchain.com/oss/python/integrations/chat/openrouter)
-- [ ] Wrap the graph in a `BedrockAgentCoreApp` entrypoint with a shared, validated JSON request and response contract. Run the SDK app on `127.0.0.1:8080` and verify `GET /ping` and `POST /invocations` over HTTP. Use a stub model for automated checks and use the configured provider for the local tool-call smoke test. [AgentCore Python SDK](https://github.com/aws/bedrock-agentcore-sdk-python) · [AgentCore HTTP contract](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html)
+- [ ] Wrap the graph in a `BedrockAgentCoreApp` in `agent/entrypoint.py` with a shared, validated JSON request and response contract. Run the SDK app on `127.0.0.1:8080` and verify `GET /ping` and `POST /invocations` over HTTP. Use a stub model for automated checks and use the configured provider for the local tool-call smoke test. [AgentCore Python SDK](https://github.com/aws/bedrock-agentcore-sdk-python) · [AgentCore HTTP contract](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html)
 
 **Complete when** the SDK process on the laptop answers a direct invocation and the configured OpenRouter model completes a project lookup through the graph.
 
