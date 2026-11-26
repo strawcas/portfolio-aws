@@ -16,7 +16,8 @@ portfolio/
 ├── portfolio_shared/    # Python content validation and chat schemas
 ├── data/                # Canonical projects, profile, and contact JSON
 ├── public/              # Published résumé, images, and audio
-├── tests/               # pytest and Playwright
+├── tests/               # pytest for Python and service contracts
+├── e2e/                 # Playwright specs and browser capture helper
 └── docs/
 ```
 
@@ -58,6 +59,7 @@ portfolio/
 ## Phase 5 — Verify the release candidate offline
 
 - [ ] Extend the existing pytest suite with stub-model graph tests and service contract tests. Cover verified tools and links, follow-ups, absent facts, untrusted history, invalid and oversized requests, throttling, timeouts, malformed replies, and agent unavailability. Verify that invalid and throttled requests stop before invocation and that logs contain only operational metadata.
+- [ ] Move the existing Playwright specs and browser capture helper from `tests/` to `e2e/`. Point `playwright.config.mjs` at `e2e/` and update the documented capture command.
 - [ ] Run Playwright against the FastAPI-served production build. Keep the existing coverage for URLs, files, metadata, links, layouts, keyboard controls, reduced motion, disclosures, demos, and audio. Exercise the launcher and full-page chat, tab-history restore and clear, disabled or invalid storage, and pending replies. Include an offline run with a stub model that exercises the browser, FastAPI, and the local SDK app together.
 - [ ] Compare desktop and mobile captures with the baseline and review the no-JavaScript routes, including project disclosure and navigation. Run the offline suite without AWS credentials or an OpenRouter key.
 
