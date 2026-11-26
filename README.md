@@ -9,23 +9,30 @@ agent using LangChain, OpenRouter, and the Amazon Bedrock AgentCore SDK.
 Use Python 3.12 with [uv](https://docs.astral.sh/uv/) and Node.js 24 with npm.
 
 ```bash
-uv sync --locked --extra agent
 npm ci
-npm run build
-uv run --locked --extra agent uvicorn backend.main:app --reload
+npm run dev
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Rebuild after editing the
-React source or data. For frontend development, `npm run dev` starts Vite and
-proxies `/api` to FastAPI on port 8000. React components and CSS Modules live in
-`frontend/src/components/`. The shared palette and local font definitions are
-in `frontend/src/styles/site.css`.
+Open the URL printed by Vite, usually [http://127.0.0.1:5173](http://127.0.0.1:5173).
+The command starts Vite, FastAPI on port 8000, and Chocnut on port 8080. The Python
+services use the locked dependencies through `uv`. Press Ctrl+C to stop the
+stack. Stop any running dev servers before rerunning `npm ci` on Windows so npm
+can replace its native packages.
+
+Use `npm run dev:frontend` to start just Vite. React components and CSS Modules
+live in `frontend/src/components/`. The shared palette and local fonts are in
+`frontend/src/styles/site.css`.
+
+To check the prerendered site through FastAPI, stop the dev stack, then run
+`npm run build` and `uv run --locked --extra agent uvicorn backend.main:app`.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
 Run the server-side and browser checks from the repository root after building.
 By default Playwright starts FastAPI and the local AgentCore SDK with a stub
 model on separate loopback ports. These checks use no provider key or AWS credentials.
 
 ```bash
+npm run build
 uv run --locked --extra agent python -m pytest
 npx playwright install chromium
 npm run test:browser
@@ -41,23 +48,18 @@ The screenshots and inventories are saved to `.portfolio-checks/`.
 
 ## Run Chocnut locally
 
-Add `OPENROUTER_API_KEY` to your untracked `.env` file. Keep FastAPI running in
-one terminal and start Chocnut in another.
-
-```bash
-uv run --locked --extra agent --env-file .env python -m runtime.main
-curl http://127.0.0.1:8080/ping
-```
-
-`OPENROUTER_MODEL` is optional and defaults to `openai/gpt-6-luna`. Open
-[Chocnut locally](http://127.0.0.1:8000/chat) and ask which project uses LangGraph.
+Add `OPENROUTER_API_KEY` to your untracked `.env` file before starting
+`npm run dev`. Chocnut loads that file at startup. `OPENROUTER_MODEL` is optional
+and defaults to `openai/gpt-6-luna`. Open
+[Chocnut locally](http://127.0.0.1:5173/chat) and ask which project uses LangGraph.
 Follow up with “Was that a course project?”, then reload and try **Clear chat**.
 The launcher and the full page share bounded history in browser-tab storage.
 FastAPI sends each turn over loopback to the SDK's `/invocations` endpoint.
 
 The portfolio and agent use the same `data/` directory. Edit
 `data/chatbot-profile.json` for the displayed skills, profile, and work
-experience. Rebuild React and restart the runtime after editing the data. See
+experience. Restart the dev stack after editing the data so Chocnut reloads
+the facts. Rebuild React when checking the production preview. See
 the request limits and deployment procedures. [Migration deployment](docs/MIGRATION_DEPLOYMENT.md)
 
 ## Adding projects
