@@ -4,6 +4,20 @@ Replace the Next.js portfolio and the FastAPI/Jinja preview with a React and Vit
 
 Reuse the React components as the starting point for the design and the Python preview as the reference for the public chat contract and bounded tab history. Keep the existing Docker and Elastic Beanstalk setup as the starting point for web hosting. [Design reference](DESIGN.md) · [Tab history behavior](CHATBOT_PLAN.md#phase-4--add-tab-session-conversation-history) · [Current hosting setup](../README.md#docker-and-elastic-beanstalk)
 
+## Target repository layout
+
+```text
+portfolio/
+├── frontend/            # React pages, components, styles, and Vite build
+├── backend/             # FastAPI web app, chat API, and agent client
+├── chocnut/             # AgentCore entrypoint, LangGraph workflow, and tools
+├── portfolio_shared/    # Python content validation and chat schemas
+├── data/                # Canonical projects, profile, and contact JSON
+├── public/              # Published résumé, images, and audio
+├── tests/               # pytest and Playwright
+└── docs/
+```
+
 ## Phase 1 — Capture the baseline
 
 - [ ] Capture the production site and Python preview with `tests/capture-portfolio.mjs` and add `/chat` and open-chat captures to that baseline. Record all five routes (`/`, `/projects`, `/chat`, `/sphere`, and `/testing`), their titles and descriptions, homepage anchors, archive order, featured cards, and links. Capture desktop, tablet, and narrow mobile layouts with project disclosures and chat open. Use the live site as the visual reference and the Python preview as the Chocnut reference.
@@ -17,7 +31,7 @@ Reuse the React components as the starting point for the design and the Python p
 - [ ] Prerender the five routes at build time and hydrate them in the browser. Serve route-specific HTML and metadata from FastAPI. Keep the home and archive content, links, and native project disclosures usable with JavaScript disabled. Keep the music player and chat state mounted in a shared layout during browser navigation. Verify direct visits, reloads, back and forward navigation, and homepage fragments. [Vite prerendering](https://vite.dev/guide/ssr.html#pre-rendering-ssg) · [React static rendering](https://react.dev/reference/react-dom/static/prerender)
 - [ ] Use the existing project, profile, and contact JSON as the starting point for one canonical dataset. Move duplicated public facts into that dataset and have the React build and Python agent read the same files. Preserve project IDs and order, featured selection, artwork, detailed descriptions, links, and course-project context. Keep validation for unique IDs and safe URLs, and build both deployables from the same data revision.
 - [ ] Restore floating navigation, scroll progress, the magnetic hero button, the Three.js sphere, and the shooting-star demo. Keep the audio player visitor-initiated and playing across route changes. Preserve visible focus, keyboard operation, reduced-motion behavior, and clearance for floating controls on small screens.
-- [ ] Serve the generated HTML and assets with FastAPI under the existing public URLs and keep `GET /healthz` independent of Chocnut. Keep audio range requests working and return 404 for unknown routes and missing assets. Give the API and health routes precedence over static file handling.
+- [ ] Move the FastAPI web app from `python_portfolio/` to `backend/` and launch it with `uvicorn backend.main:app`. Serve the generated HTML and assets under the existing public URLs and keep `GET /healthz` independent of Chocnut. Keep audio range requests working and return 404 for unknown routes and missing assets. Give the API and health routes precedence over static file handling.
 
 **Complete when** FastAPI serves the Vite build, the five routes and public assets match the baseline, and the home and archive pass browser checks with JavaScript disabled.
 
