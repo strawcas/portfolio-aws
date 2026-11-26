@@ -110,7 +110,7 @@ profiles, or résumé URL used in the header and footer. Put résumé files unde
 `public/` and use the corresponding root-relative URL. Rebuild and redeploy the
 container to publish changes to the catalog or contact details.
 
-## Docker and Elastic Beanstalk
+## Docker and AWS Lambda
 
 ```bash
 docker build -t portfolio-web:local .
@@ -120,12 +120,7 @@ docker run --rm -p 127.0.0.1:8000:8000 portfolio-web:local
 The image serves Uvicorn on port 8000. Set `PORTFOLIO_BASE_URL` to the running
 image's origin and run `npm run test:browser`. [Local health endpoint](http://127.0.0.1:8000/healthz)
 
-Deploy an archive of the committed source to a load-balanced Elastic Beanstalk
-Docker environment. Keep the Dockerfile and `.ebextensions/` at the archive
-root. Elastic Beanstalk builds the image and proxies to port 8000. The default
-process health check uses `/healthz`. Configure the staging DNS name and attach
-its ACM certificate to the load balancer's HTTPS listener. [Docker source bundles](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/single-container-docker-configuration.html) · [HTTPS listeners](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/configuring-https-elb.html)
-
-Create the runtime image and Elastic Beanstalk source bundle from the same
-Git revision. Follow the staging, verification, and rollback procedure before
-switching production traffic. [Migration deployment](docs/MIGRATION_DEPLOYMENT.md)
+For staging, build the Dockerfile's `lambda` target for the website and the
+AgentCore image for Chocnut from the same Git revision. The AWS notebook
+publishes both images, deploys the Lambda website, and prints its HTTPS URL.
+[AWS deployment notebook](labs/aws_deployment.ipynb) · [Deployment and rollback](docs/MIGRATION_DEPLOYMENT.md)

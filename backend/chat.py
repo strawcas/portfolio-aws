@@ -1,8 +1,15 @@
 import asyncio
+import json
 import logging
+import os
+from hashlib import sha256
+from ipaddress import ip_address
 from math import ceil
-from time import monotonic
+from time import monotonic, time
 
+import boto3
+from botocore.config import Config
+from botocore.exceptions import BotoCoreError, ClientError
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
@@ -27,7 +34,7 @@ class RateLimiter:
         self.window = -1
         self.counts: dict[str, int] = {}
 
-    def retry_after(self, address: str) -> int:
+    async def retry_after(self, address: str) -> int:
         now = monotonic()
         window = int(now // 60)
         if window != self.window:
@@ -40,6 +47,52 @@ class RateLimiter:
             return ceil((window + 1) * 60 - now)
         self.counts[address] = count + 1
         return 0
+
+
+class DynamoRateLimiter:
+    def __init__(self, table: str):
+        self.table = table
+        self.client = boto3.client(
+            "dynamodb",
+            config=Config(
+                connect_timeout=1, read_timeout=2, retries={"total_max_attempts": 1}
+            ),
+        )
+
+    async def retry_after(self, address: str) -> int:
+        now = time()
+        window = int(now // 60)
+        end = (window + 1) * 60
+        address_hash = sha256(address.encode()).hexdigest()
+        try:
+            await asyncio.to_thread(
+                self.client.update_item,
+                TableName=self.table,
+                Key={"bucket": {"S": f"{window}:{address_hash}"}},
+                UpdateExpression="SET expires_at = :expires ADD #count :one",
+                ConditionExpression="attribute_not_exists(#count) OR #count < :limit",
+                ExpressionAttributeNames={"#count": "count"},
+                ExpressionAttributeValues={
+                    ":expires": {"N": str(end)},
+                    ":one": {"N": "1"},
+                    ":limit": {"N": str(REQUESTS_PER_MINUTE)},
+                },
+            )
+        except self.client.exceptions.ConditionalCheckFailedException:
+            return max(1, ceil(end - time()))
+        return 0
+
+
+def client_address(request: Request) -> str:
+    address = request.client.host if request.client else "unknown"
+    if os.getenv("AWS_LAMBDA_FUNCTION_NAME") and address == "127.0.0.1":
+        # The Lambda Web Adapter replaces this header and connects over loopback.
+        try:
+            context = json.loads(request.headers.get("x-amzn-request-context", ""))
+            return str(ip_address(context["http"]["sourceIp"]))
+        except (ValueError, KeyError, TypeError):
+            return "unknown"
+    return address
 
 
 def chat_response(status: int, message: str, retry: int = 0) -> JSONResponse:
@@ -71,9 +124,11 @@ async def chat_api(request: Request):
         return chat_response(400, "Your chat message could not be read.")
 
     state = request.app.state
-    # Use the ASGI peer resolved by Uvicorn's trusted proxy configuration.
-    address = request.client.host if request.client else "unknown"
-    retry = state.chat_limiter.retry_after(address)
+    try:
+        retry = await state.chat_limiter.retry_after(client_address(request))
+    except (BotoCoreError, ClientError):
+        logger.warning("chat_rate_limit_unavailable")
+        return chat_response(503, UNAVAILABLE)
     if retry:
         return chat_response(429, THROTTLED, retry=retry)
 

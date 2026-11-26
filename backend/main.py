@@ -1,4 +1,5 @@
 import mimetypes
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -34,7 +35,8 @@ def create_app(
             trust_env=False,
         ) as client:
             app.state.agent = configured_agent(client)
-            app.state.chat_limiter = chat.RateLimiter()
+            table = os.getenv("CHAT_RATE_LIMIT_TABLE", "").strip()
+            app.state.chat_limiter = chat.DynamoRateLimiter(table) if table else chat.RateLimiter()
             yield
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)

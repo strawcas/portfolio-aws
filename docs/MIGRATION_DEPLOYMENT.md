@@ -11,8 +11,9 @@ Both runtimes accept `{"messages":[{"role":"user","text":"Which project uses Lan
 and return `{"reply":"…"}`. Earlier entries may have the role `model`. The latest
 message must be from the visitor. A turn carries up to 16 messages, 12,000
 characters total, 4,000 characters per visitor message, and 2,400 characters per
-reply. The web server caps the JSON body at 80 KiB and applies a 10-request limit
-per IP per minute per process. Throttled replies include `Retry-After`.
+reply. The web server caps the JSON body at 80 KiB and allows 10 requests per IP
+per minute. Lambda instances share this count in DynamoDB. Local development
+uses a process-local count. Throttled replies include `Retry-After`.
 
 The agent has two read-only project tools and allows up to two tool rounds and
 three model calls per turn. The default OpenRouter model is `openai/gpt-6-luna`.
@@ -48,41 +49,23 @@ PORTFOLIO_BASE_URL=http://127.0.0.1:8000 PORTFOLIO_CHAT_SMOKE=1 npm run test:bro
 
 ## Release to AWS staging
 
-Use the portfolio's AWS account and Region, staging DNS hostname and ACM
-certificate, Elastic Beanstalk environment, AgentCore execution role, and ECR
-repository. Build the runtime for Linux ARM64 and publish it under the tested
-Git revision. Pass the resulting ECR image URI pinned by digest to AgentCore
-Runtime. Select HTTP on port 8080 and keep public outbound network access to
-OpenRouter. [AgentCore container contract](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html)
+Follow the [AWS deployment notebook](../labs/aws_deployment.ipynb). Its manual
+AWS Console step stores the OpenRouter key as plaintext in Secrets Manager.
+It builds the AgentCore image for Linux ARM64 and the Lambda web image for
+Linux x86-64 from the committed checkout, then deploys both by ECR digest.
 
-```bash
-REVISION=$(git rev-parse HEAD)
-aws ecr get-login-password --region "$AWS_REGION" |
-  docker login --username AWS --password-stdin "$ECR_REGISTRY"
-docker buildx build --platform linux/arm64 --provenance=false -f runtime/Dockerfile \
-  -t "$ECR_REPOSITORY_URI:$REVISION" --push .
-git archive --format=zip --output=".portfolio-checks/portfolio-$REVISION.zip" "$REVISION"
-```
+The notebook creates the AgentCore execution role, publishes the runtime, and
+points the named staging endpoint at its version. The [CloudFormation template](../deploy/web-lambda.json)
+sets up the Lambda function, the HTTPS function URL, a scoped execution role,
+and an on-demand DynamoDB table for chat limits. The execution role can update
+the quota table and call the configured runtime and endpoint. The Lambda Web
+Adapter forwards the site requests to FastAPI over loopback.
+[AgentCore container contract](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html) · [Lambda container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html) · [Lambda Web Adapter](https://github.com/aws/aws-lambda-web-adapter)
 
-Store the OpenRouter key as a plaintext secret value in AWS Secrets Manager.
-Set `AGENTCORE_OPENROUTER_SECRET_ID` to that secret's ARN in the runtime's
-environment and set `OPENROUTER_MODEL` if a verified override is needed. Give
-the runtime execution role permission to pull the ECR image, read this secret,
-and write runtime logs. Configure a named runtime endpoint or use `DEFAULT` and
-record its version. [AgentCore IAM permissions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-permissions.html)
-
-Upload the committed source archive as an Elastic Beanstalk Docker application
-version. Set `PORTFOLIO_AGENT_MODE=aws`, `AGENTCORE_RUNTIME_ARN`, and
-`AGENTCORE_REGION` on the web environment. Set `AGENTCORE_QUALIFIER` if using a
-named endpoint. Grant the instance role `bedrock-agentcore:InvokeAgentRuntime`
-on that runtime and endpoint. Attach the ACM certificate to the application
-load balancer and point the staging hostname to it. [Elastic Beanstalk Docker](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/single-container-docker-configuration.html) · [InvokeAgentRuntime](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeAgentRuntime.html)
-
-Set `FORWARDED_ALLOW_IPS` to the IP ranges of the trusted proxies that append
-to the chain, including the Elastic Beanstalk reverse proxy and the load
-balancer where applicable. Verify in staging that Uvicorn resolves the visitor
-IP and that changing a client-supplied forwarding header cannot reset its
-quota. Account for the process-local quota when testing replicas or workers.
+Use the public HTTPS function URL from the stack output to test the site. Media
+responses must fit within Lambda's buffered response limit, including base64
+encoding for binary files. Adding a larger asset may require a separate asset
+origin or response streaming. [Lambda payload limits](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)
 
 ```bash
 PORTFOLIO_BASE_URL="$STAGING_ORIGIN" PORTFOLIO_CHAT_SMOKE=1 npm run test:browser
@@ -91,17 +74,19 @@ PORTFOLIO_BASE_URL="$STAGING_ORIGIN" PORTFOLIO_CHAT_SMOKE=1 npm run test:browser
 Verify the UnderCover tool lookup and course-project follow-up in the AgentCore
 logs. Check latency, HTTP errors, tool counts, and token usage without recording
 visitor transcripts. Check that pages and health still work when chat cannot be
-reached. Record the Git revision, Elastic Beanstalk application version,
-runtime ARN, endpoint qualifier, runtime version, and image digest.
+reached. Keep the notebook's release and rollback records in
+`.portfolio-checks/` along with the referenced ECR image digests.
 
 ## Switch traffic and roll back
 
 Record the current production DNS target and deployment, including the
 `www` redirect and what must be restored if the release fails. Keep the previous
-deployment available until the new site has passed production checks. Install
-the tested application and runtime versions using the production role and
-provider settings. Confirm HTTPS for the apex and www hostnames, then switch
-traffic to the new environment.
+deployment available until the new site passes production checks. Production
+needs its own stack, runtime endpoint, and domain routing. For a custom
+hostname, configure CloudFront in front of the production Lambda with a
+certificate for the hostname and verify that the application receives an
+authoritative viewer address for its chat quota before switching traffic.
+[CloudFront with a Lambda origin](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda.html)
 
 Run the staging checks again against the canonical production HTTPS origin.
 Check `/healthz`, all five routes, the résumé and media links, audio range
@@ -109,7 +94,7 @@ requests, both chat views, and a grounded tool lookup. Monitor web health,
 Chocnut errors and latency, and provider usage. Check that rendered pages make
 no `/_next/` requests.
 
-If a check fails after cutover, restore the recorded DNS target or the prior
-Elastic Beanstalk application version. Restore the prior runtime version and
-qualifier if the web deployment depends on it. Verify the restored site over
-HTTPS.
+If staging fails after an update, restore the prior CloudFormation template
+and image parameters and the prior AgentCore endpoint version using the
+notebook's rollback record. If production fails after a DNS cutover, restore
+the recorded DNS target and verify the restored site over HTTPS.

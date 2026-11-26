@@ -1,0 +1,117 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Portfolio staging website on AWS Lambda",
+  "Parameters": {
+    "WebImage": { "Type": "String" },
+    "AgentRuntimeArn": { "Type": "String" },
+    "AgentEndpointArn": { "Type": "String" },
+    "AgentEndpoint": { "Type": "String" }
+  },
+  "Resources": {
+    "ChatQuota": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [{ "AttributeName": "bucket", "AttributeType": "S" }],
+        "KeySchema": [{ "AttributeName": "bucket", "KeyType": "HASH" }],
+        "TimeToLiveSpecification": { "AttributeName": "expires_at", "Enabled": true }
+      }
+    },
+    "WebLogs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": { "Fn::Sub": "/aws/lambda/${AWS::StackName}" },
+        "RetentionInDays": 7
+      }
+    },
+    "WebRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [{
+            "Effect": "Allow",
+            "Principal": { "Service": "lambda.amazonaws.com" },
+            "Action": "sts:AssumeRole"
+          }]
+        },
+        "Policies": [{
+          "PolicyName": "PortfolioWebsite",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+                "Resource": { "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${AWS::StackName}:log-stream:*" }
+              },
+              {
+                "Effect": "Allow",
+                "Action": "dynamodb:UpdateItem",
+                "Resource": { "Fn::GetAtt": ["ChatQuota", "Arn"] }
+              },
+              {
+                "Effect": "Allow",
+                "Action": "bedrock-agentcore:InvokeAgentRuntime",
+                "Resource": [{ "Ref": "AgentRuntimeArn" }, { "Ref": "AgentEndpointArn" }]
+              }
+            ]
+          }
+        }]
+      }
+    },
+    "WebFunction": {
+      "Type": "AWS::Lambda::Function",
+      "DependsOn": "WebLogs",
+      "Properties": {
+        "FunctionName": { "Ref": "AWS::StackName" },
+        "PackageType": "Image",
+        "Code": { "ImageUri": { "Ref": "WebImage" } },
+        "Architectures": ["x86_64"],
+        "MemorySize": 512,
+        "Timeout": 45,
+        "Role": { "Fn::GetAtt": ["WebRole", "Arn"] },
+        "Environment": {
+          "Variables": {
+            "PORTFOLIO_AGENT_MODE": "aws",
+            "AGENTCORE_RUNTIME_ARN": { "Ref": "AgentRuntimeArn" },
+            "AGENTCORE_REGION": { "Ref": "AWS::Region" },
+            "AGENTCORE_QUALIFIER": { "Ref": "AgentEndpoint" },
+            "CHAT_RATE_LIMIT_TABLE": { "Ref": "ChatQuota" }
+          }
+        }
+      }
+    },
+    "WebUrl": {
+      "Type": "AWS::Lambda::Url",
+      "Properties": {
+        "AuthType": "NONE",
+        "InvokeMode": "BUFFERED",
+        "TargetFunctionArn": { "Fn::GetAtt": ["WebFunction", "Arn"] }
+      }
+    },
+    "AllowPublicFunctionUrl": {
+      "Type": "AWS::Lambda::Permission",
+      "DependsOn": "WebUrl",
+      "Properties": {
+        "Action": "lambda:InvokeFunctionUrl",
+        "FunctionName": { "Fn::GetAtt": ["WebFunction", "Arn"] },
+        "FunctionUrlAuthType": "NONE",
+        "Principal": "*"
+      }
+    },
+    "AllowInvocationThroughUrl": {
+      "Type": "AWS::Lambda::Permission",
+      "DependsOn": "WebUrl",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": { "Fn::GetAtt": ["WebFunction", "Arn"] },
+        "InvokedViaFunctionUrl": true,
+        "Principal": "*"
+      }
+    }
+  },
+  "Outputs": {
+    "StagingUrl": { "Value": { "Fn::GetAtt": ["WebUrl", "FunctionUrl"] } }
+  }
+}

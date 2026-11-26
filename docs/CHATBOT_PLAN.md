@@ -77,13 +77,12 @@ The app requests routing with data collection denied and provider fallback
 disabled. Check that the configured account can route requests with those
 settings. [OpenRouter routing and privacy controls](https://openrouter.ai/docs/guides/routing/provider-selection)
 
-The app rate-limits by the client address resolved by Uvicorn. On Elastic
-Beanstalk, configure `FORWARDED_ALLOW_IPS` with only the trusted reverse proxy
-and load balancer addresses or CIDRs and keep the load balancer in append
-mode. Verify on staging that different clients have separate quotas and
-forged forwarded addresses cannot reset a client's quota. The in-process
-counters reset on restart and each replica keeps its own counters. To apply a
-quota across replicas, configure the limit at the ingress. [Uvicorn proxy settings](https://uvicorn.dev/settings/#http) · [AWS forwarded headers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/x-forwarded-headers.html)
+The Lambda website rate-limits by the source address the function URL passes
+to the Lambda Web Adapter. DynamoDB shares the counter across function
+instances. Verify in staging that separate visitors have separate quotas and
+client-supplied forwarding headers do not affect the quota. Local development
+uses the client address from Uvicorn and a process-local counter.
+[Function URL request format](https://docs.aws.amazon.com/lambda/latest/dg/urls-invocation.html) · [AWS deployment notebook](../labs/aws_deployment.ipynb)
 
 Record the last working application version and traffic target before launch.
 If chat or the portfolio fails production checks, restore that version or

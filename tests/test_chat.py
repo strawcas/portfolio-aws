@@ -1,7 +1,10 @@
 import json
 import logging
+from hashlib import sha256
 
+import boto3
 import pytest
+from botocore.stub import Stubber
 from fastapi.testclient import TestClient
 from httpx2 import MockTransport, ReadTimeout, Response
 
@@ -23,12 +26,12 @@ def agent(monkeypatch):
     monkeypatch.delenv("AGENTCORE_LOCAL_URL", raising=False)
     calls = []
 
-    def client(handler):
+    def client(handler, **options):
         def capture(request):
             calls.append(request)
             return handler(request)
 
-        return TestClient(create_app(agent_transport=MockTransport(capture)))
+        return TestClient(create_app(agent_transport=MockTransport(capture)), **options)
 
     return client, calls
 
@@ -183,3 +186,55 @@ def test_rate_limit_uses_peer_ip_and_recovers_next_window(agent, monkeypatch):
         assert (
             client.post("/api/chat", json={"messages": [QUESTION]}).status_code == 200
         )
+
+
+def test_lambda_quota_uses_adapter_address_and_shared_counter(agent, monkeypatch):
+    make_client, calls = agent
+    monkeypatch.setenv("AWS_LAMBDA_FUNCTION_NAME", "portfolio-web-staging")
+    monkeypatch.setenv("CHAT_RATE_LIMIT_TABLE", "test-quota")
+    monkeypatch.setattr(chat, "time", lambda: 121)
+    dynamodb = boto3.session.Session().client(
+        "dynamodb",
+        region_name="us-east-1",
+        aws_access_key_id="test",
+        aws_secret_access_key="test",
+    )
+    monkeypatch.setattr(chat.boto3, "client", lambda *args, **kwargs: dynamodb)
+    params = {
+        "TableName": "test-quota",
+        "Key": {"bucket": {"S": f"2:{sha256(b'2001:db8::1').hexdigest()}"}},
+        "UpdateExpression": "SET expires_at = :expires ADD #count :one",
+        "ConditionExpression": "attribute_not_exists(#count) OR #count < :limit",
+        "ExpressionAttributeNames": {"#count": "count"},
+        "ExpressionAttributeValues": {
+            ":expires": {"N": "180"},
+            ":one": {"N": "1"},
+            ":limit": {"N": str(chat.REQUESTS_PER_MINUTE)},
+        },
+    }
+    headers = {
+        "X-Amzn-Request-Context": json.dumps({"http": {"sourceIp": "2001:db8:0:0::1"}}),
+        "X-Forwarded-For": "198.51.100.1",
+    }
+    with Stubber(dynamodb) as stub:
+        stub.add_response("update_item", {}, params)
+        stub.add_client_error(
+            "update_item", "ConditionalCheckFailedException", expected_params=params
+        )
+        stub.add_client_error(
+            "update_item", "AccessDeniedException", expected_params=params
+        )
+        with make_client(
+            lambda _: completion("UnderCover"), client=("127.0.0.1", 8000)
+        ) as client:
+            body = {"messages": [QUESTION]}
+            assert client.post("/api/chat", headers=headers, json=body).status_code == 200
+            headers["X-Forwarded-For"] = "198.51.100.2"
+            limited = client.post("/api/chat", headers=headers, json=body)
+            assert limited.status_code == 429
+            assert limited.headers["retry-after"] == "59"
+            unavailable = client.post("/api/chat", headers=headers, json=body)
+            assert unavailable.status_code == 503
+            assert unavailable.json() == {"error": chat.UNAVAILABLE}
+        stub.assert_no_pending_responses()
+    assert len(calls) == 1
