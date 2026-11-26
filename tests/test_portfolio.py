@@ -5,8 +5,9 @@ import pytest
 from bs4 import BeautifulSoup
 from fastapi.testclient import TestClient
 
-from python_portfolio.main import DATA, PUBLIC, app, create_app
-
+from backend.main import PUBLIC, app
+from portfolio_shared.chat import DATA
+from portfolio_shared.content import load_content
 
 SITE_TITLE = "Joseph Gabriel Castro | Software Engineer / AI Agent Developer"
 SITE_DESCRIPTION = "Portfolio of Joseph Gabriel Castro"
@@ -35,6 +36,12 @@ def parse_page(client, path):
             "A collection of web, mobile, and full-stack projects by Joseph Gabriel Castro.",
             "All projects.",
         ),
+        (
+            "/chat",
+            "Chocnut | Joseph Gabriel Castro",
+            "Ask Chocnut about Joseph's projects, skills, and experience.",
+            "Chocnut",
+        ),
         ("/sphere", SITE_TITLE, SITE_DESCRIPTION, None),
         ("/testing", SITE_TITLE, SITE_DESCRIPTION, None),
     ],
@@ -55,7 +62,11 @@ def test_metadata_and_headings(client, path, title, description, headline):
 def test_home_sections_and_links(client):
     page = parse_page(client, "/")
     assert [section["id"] for section in page.select("section[id]")] == [
-        "skills", "experience", "projects", "about", "contact",
+        "skills",
+        "experience",
+        "projects",
+        "about",
+        "contact",
     ]
     assert page.select_one("#top")
     assert page.select_one("[data-magnetic-zone] a")["href"] == "#projects"
@@ -76,7 +87,10 @@ def test_home_sections_and_links(client):
 def test_projects_follow_the_catalog(client):
     catalog = json.loads((DATA / "projects.json").read_text(encoding="utf-8"))
     featured = [project for project in catalog if project.get("featured")][:3]
-    for path, projects, heading in (("/", featured, "h3"), ("/projects", catalog, "h2")):
+    for path, projects, heading in (
+        ("/", featured, "h3"),
+        ("/projects", catalog, "h2"),
+    ):
         cards = parse_page(client, path).select("article.projects-card")
         assert [card["aria-labelledby"] for card in cards] == [
             project["id"] + "-heading" for project in projects
@@ -84,16 +98,25 @@ def test_projects_follow_the_catalog(client):
         for index, (card, project) in enumerate(zip(cards, projects)):
             assert ("projects-wide" in card["class"]) == (path == "/" and index == 0)
             assert card.select_one(heading).get_text(strip=True) == project["name"]
-            assert card.select_one(".projects-description").get_text(strip=True) == project["description"]
-            assert [item.string for item in card.select(".projects-stack li")] == project.get("stack", [])
-            assert [item.string for item in card.select("details li")] == project.get("details", [])
+            assert (
+                card.select_one(".projects-description").get_text(strip=True)
+                == project["description"]
+            )
+            assert [
+                item.string for item in card.select(".projects-stack li")
+            ] == project.get("stack", [])
+            assert [item.string for item in card.select("details li")] == project.get(
+                "details", []
+            )
             assert [link["href"] for link in card.select(".projects-links a")] == [
                 project[key] for key in ("demoUrl", "githubUrl") if project.get(key)
             ]
             if project.get("image"):
                 image = card.select_one("img")
                 assert image["src"] == project["image"]
-                assert image["alt"] == (project.get("imageAlt") or f"{project['name']} preview")
+                assert image["alt"] == (
+                    project.get("imageAlt") or f"{project['name']} preview"
+                )
 
 
 @pytest.fixture
@@ -104,31 +127,33 @@ def test_data(tmp_path):
 
 def test_empty_catalog(test_data):
     (test_data / "projects.json").write_text("[]", encoding="utf-8")
-    with TestClient(create_app(test_data)) as client:
-        home = parse_page(client, "/")
-        archive = parse_page(client, "/projects")
-    assert "More projects are on the way." in home.get_text()
-    assert "New projects will appear here soon." in archive.get_text()
-    assert not home.select(".projects-card")
-    assert not archive.select(".projects-card")
+    projects, contact = load_content(test_data)
+    assert projects == []
+    assert contact.resume.startswith("/")
 
 
 def test_single_featured_project_with_optional_fields_omitted(test_data):
     (test_data / "projects.json").write_text(
-        json.dumps([
-            {"id": "archive", "name": "Archive only", "description": "First"},
-            {"id": "featured", "name": "<Test>", "description": "Second", "featured": True},
-        ]),
+        json.dumps(
+            [
+                {"id": "archive", "name": "Archive only", "description": "First"},
+                {
+                    "id": "featured",
+                    "name": "<Test>",
+                    "description": "Second",
+                    "featured": True,
+                },
+            ]
+        ),
         encoding="utf-8",
     )
-    with TestClient(create_app(test_data)) as client:
-        cards = parse_page(client, "/").select(".projects-card")
-        archive = parse_page(client, "/projects")
-    assert [card["aria-labelledby"] for card in cards] == ["featured-heading"]
-    assert cards[0].h3.string == "<Test>"
-    assert cards[0].select_one(".projects-placeholderArt")
-    assert not cards[0].select(".projects-category, .projects-stack, details, .projects-links")
-    assert len(archive.select(".projects-card")) == 2
+    projects, _ = load_content(test_data)
+    [featured] = [project for project in projects if project.featured]
+    assert featured.name == "<Test>"
+    assert not (
+        featured.stack or featured.details or featured.demoUrl or featured.githubUrl
+    )
+    assert [project.id for project in projects] == ["archive", "featured"]
 
 
 @pytest.mark.parametrize(
@@ -139,7 +164,7 @@ def test_single_featured_project_with_optional_fields_omitted(test_data):
         ("bad-contact", "Field required"),
     ],
 )
-def test_invalid_data_blocks_startup(test_data, kind, message):
+def test_invalid_data_fails_validation(test_data, kind, message):
     project = {"id": "test", "name": "Test", "description": "Test"}
     projects = [project]
     if kind == "duplicate":
@@ -149,14 +174,21 @@ def test_invalid_data_blocks_startup(test_data, kind, message):
     else:
         (test_data / "contact.json").write_text("{}", encoding="utf-8")
     (test_data / "projects.json").write_text(json.dumps(projects), encoding="utf-8")
-    with pytest.raises(ValueError, match=message), TestClient(create_app(test_data)):
-        pass
+    with pytest.raises(ValueError, match=message):
+        load_content(test_data)
 
 
 def test_health_and_missing_paths(client):
     response = client.get("/healthz")
     assert (response.status_code, response.text) == (200, "ok")
-    for path in ("/missing", "/missing.png", "/static/nonexistent.css", "/static/..%2fmain.py"):
+    for path in (
+        "/missing",
+        "/missing.png",
+        "/static/nonexistent.css",
+        "/static/..%2fmain.py",
+        "/_next/static/app.js",
+        "/assets/missing.js",
+    ):
         assert client.get(path).status_code == 404
 
 
@@ -172,13 +204,14 @@ ASSET_TYPES = {
 
 @pytest.mark.parametrize(
     "filename",
-    sorted(path.name for path in PUBLIC.iterdir() if path.suffix in ASSET_TYPES)
-    + ["favicon.ico", "icon.png"],
+    sorted(path.name for path in PUBLIC.iterdir() if path.suffix in ASSET_TYPES),
 )
 def test_published_assets(client, filename):
     response = client.head("/" + quote(filename))
     assert response.status_code == 200
-    assert response.headers["content-type"] == ASSET_TYPES["." + filename.split(".")[-1]]
+    assert (
+        response.headers["content-type"] == ASSET_TYPES["." + filename.split(".")[-1]]
+    )
     assert int(response.headers["content-length"]) > 0
 
 
@@ -186,7 +219,10 @@ def test_audio_range_request(client):
     track = "Amie Blu - trees for the wood.mp3"
     response = client.get("/" + quote(track), headers={"Range": "bytes=5-20"})
     assert response.status_code == 206
-    assert response.headers["content-range"] == f"bytes 5-20/{(PUBLIC / track).stat().st_size}"
+    assert (
+        response.headers["content-range"]
+        == f"bytes 5-20/{(PUBLIC / track).stat().st_size}"
+    )
     with (PUBLIC / track).open("rb") as file:
         file.seek(5)
         assert response.content == file.read(16)

@@ -1,0 +1,163 @@
+@import "tailwindcss" source(none);
+@source "../";
+
+@font-face {
+    font-family: Geist;
+    src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Montserrat;
+    src: url("@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --portfolio-background: #0b0c16;
+    --portfolio-surface: #141620;
+    --portfolio-text: #f3f4f8;
+    --portfolio-text-soft: #d6d8e2;
+    --portfolio-muted: #a4a7b9;
+    --portfolio-subtle: #8e92a6;
+    --portfolio-accent: #b8bacd;
+    --portfolio-accent-rgb: 184 186 205;
+    --font-geist-sans: Geist;
+    --font-geist-mono: "Geist Mono";
+
+    /* Reserve room beneath page content for the fixed controls. */
+    --floating-control-bottom: max(
+        1rem,
+        env(safe-area-inset-bottom, 0px)
+    );
+    --music-player-clearance: calc(
+        var(--floating-control-bottom) + 3.5rem + 1.5rem
+    );
+    --floating-navigation-bottom: var(--music-player-clearance);
+    /* Fit the 68px chat launcher, its 8px float, and a 12px gap on mobile. */
+    --footer-clearance: calc(var(--floating-control-bottom) + 5.5rem);
+}
+
+@media (min-width: 40rem) {
+    :root {
+        --floating-control-bottom: max(
+            1.5rem,
+            env(safe-area-inset-bottom, 0px)
+        );
+        --music-player-clearance: calc(
+            var(--floating-control-bottom) + 4.125rem + 1.5rem
+        );
+        /* Wider layouts also have room for the chatbot's greeting. */
+        --footer-clearance: calc(
+            var(--music-player-clearance) + 3.75rem
+        );
+    }
+}
+
+@media (min-width: 48rem) {
+    :root {
+        /* The tablet navigation sits above the player: 54px tall plus a gap. */
+        --footer-clearance: calc(
+            var(--floating-navigation-bottom) + 3.375rem + 1.5rem
+        );
+    }
+}
+
+@media (min-width: 80rem) {
+    :root {
+        --floating-navigation-bottom: var(--floating-control-bottom);
+        --footer-clearance: calc(
+            var(--music-player-clearance) + 3.75rem
+        );
+    }
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #0a0a0a;
+        --foreground: #ededed;
+    }
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+.fixed-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+}
+
+.shooting-star {
+    --shooting-star-color: var(--shooting-star-rgb, 255 255 255);
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: rgb(var(--shooting-star-color));
+    box-shadow: 0 0 5px 1px rgb(var(--shooting-star-color) / 0.8);
+}
+
+.shooting-star::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 10rem;
+    height: 1px;
+    transform-origin: right;
+    transform: translateY(-50%) rotate(var(--star-angle));
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgb(var(--shooting-star-color) / 0.15),
+        rgb(var(--shooting-star-color) / 0.8)
+    );
+}
+
+@media (prefers-color-scheme: light) {
+    [data-page="testing"] {
+        --shooting-star-rgb: 40 56 90;
+    }
+}
+
+[data-sphere] canvas {
+    cursor: grab;
+    touch-action: none;
+}
+
+[data-sphere] canvas:active {
+    cursor: grabbing;
+}

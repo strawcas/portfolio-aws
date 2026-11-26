@@ -1,66 +1,68 @@
 # Joseph Gabriel Castro's portfolio
 
-FastAPI and Jinja render the portfolio, project archive, and browser demos.
-Tailwind and browser JavaScript are built with Node.js and served by the Python app.
+Vite prerenders the React portfolio, project archive, chat, and browser demos.
+FastAPI serves the build and public assets. Chocnut is a separate LangGraph
+agent using LangChain, OpenRouter, and the Amazon Bedrock AgentCore SDK.
 
 ## Local development
 
 Use Python 3.12 with [uv](https://docs.astral.sh/uv/) and Node.js 24 with npm.
 
 ```bash
-uv sync --locked
+uv sync --locked --extra agent
 npm ci
-npm run build:python
-uv run --locked uvicorn python_portfolio.main:app --reload
+npm run build
+uv run --locked --extra agent uvicorn backend.main:app --reload
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Rebuild the browser
-assets after editing templates, CSS, or browser JavaScript. Restart Uvicorn after
-editing the JSON files so the app validates and reloads the content.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Rebuild after editing the
+React source or data. For frontend development, `npm run dev` starts Vite and
+proxies `/api` to FastAPI on port 8000. React components and CSS Modules live in
+`frontend/src/components/`. The shared palette and local font definitions are
+in `frontend/src/styles/site.css`.
 
-Run the server-side and browser checks from the repository root. Keep the preview
-running for the browser tests.
+Run the server-side and browser checks from the repository root after building.
+By default Playwright starts FastAPI and the local AgentCore SDK with a stub
+model on separate loopback ports. These checks use no provider key or AWS credentials.
 
 ```bash
-uv run --locked python -m pytest
+uv run --locked --extra agent python -m pytest
 npx playwright install chromium
 npm run test:browser
 ```
 
-For a side-by-side comparison, run the Next.js baseline with
-`npm run dev -- --port 3001`. Capture both versions with the same browser and
-viewport settings.
+Capture the running site at the same desktop, tablet, and mobile viewports.
 
 ```bash
-node tests/capture-portfolio.mjs http://localhost:3001 next
-node tests/capture-portfolio.mjs http://127.0.0.1:8000 python
+node e2e/capture-portfolio.mjs http://127.0.0.1:8000 react
 ```
 
 The screenshots and inventories are saved to `.portfolio-checks/`.
 
 ## Run Chocnut locally
 
-The FastAPI site includes the floating Chocnut launcher and a full-page chat at
-`/chat`. Add `OPENROUTER_API_KEY` to your untracked `.env` file and start the app
-with that file:
+Add `OPENROUTER_API_KEY` to your untracked `.env` file. Keep FastAPI running in
+one terminal and start Chocnut in another.
 
 ```bash
-uv run --env-file .env --locked uvicorn python_portfolio.main:app --reload
+uv run --locked --extra agent --env-file .env python -m runtime.main
+curl http://127.0.0.1:8080/ping
 ```
 
 `OPENROUTER_MODEL` is optional and defaults to `openai/gpt-6-luna`. Open
 [Chocnut locally](http://127.0.0.1:8000/chat) and ask which project uses LangGraph.
 Follow up with “Was that a course project?”, then reload and try **Clear chat**.
-The automated tests simulate the provider and run without an API key.
+The launcher and the full page share bounded history in browser-tab storage.
+FastAPI sends each turn over loopback to the SDK's `/invocations` endpoint.
 
-The agent reads public profile facts from `src/_data/chatbot-profile.json` and uses
-the same project catalog and contact data as the portfolio. Changes take effect
-after restarting the app. See the [chat implementation and release checklist](docs/CHATBOT_PLAN.md)
-for request limits and staging configuration.
+The portfolio and agent use the same `data/` directory. Edit
+`data/chatbot-profile.json` for the displayed skills, profile, and work
+experience. Rebuild React and restart the runtime after editing the data. See
+the request limits and deployment procedures. [Migration deployment](docs/MIGRATION_DEPLOYMENT.md)
 
 ## Adding projects
 
-Edit `src/_data/projects.json`. Every object in this array renders a card on
+Edit `data/projects.json`. Every object in this array renders a card on
 `/projects`, in the same order as the file. Set `"featured": true` to include a
 project in the homepage's Projects section, which shows only the first three
 featured entries in file order.
@@ -101,7 +103,7 @@ Copy this template into the array and replace its values (use a unique `id`):
 
 ## Contact details
 
-Edit `src/_data/contact.json` to update the email address, GitHub and LinkedIn
+Edit `data/contact.json` to update the email address, GitHub and LinkedIn
 profiles, or résumé URL used in the header and footer. Put résumé files under
 `public/` and use the corresponding root-relative URL. Rebuild and redeploy the
 container to publish changes to the catalog or contact details.
@@ -109,13 +111,12 @@ container to publish changes to the catalog or contact details.
 ## Docker and Elastic Beanstalk
 
 ```bash
-docker build -t portfolio-python:local .
-docker run --rm -p 127.0.0.1:8000:8000 portfolio-python:local
+docker build -t portfolio-web:local .
+docker run --rm -p 127.0.0.1:8000:8000 portfolio-web:local
 ```
 
-The image serves Uvicorn on port 8000. Verify
-[`GET /healthz`](http://127.0.0.1:8000/healthz) and run the browser suite
-against the container.
+The image serves Uvicorn on port 8000. Set `PORTFOLIO_BASE_URL` to the running
+image's origin and run `npm run test:browser`. [Local health endpoint](http://127.0.0.1:8000/healthz)
 
 Deploy an archive of the committed source to a load-balanced Elastic Beanstalk
 Docker environment. Keep the Dockerfile and `.ebextensions/` at the archive
@@ -123,8 +124,6 @@ root. Elastic Beanstalk builds the image and proxies to port 8000. The default
 process health check uses `/healthz`. Configure the staging DNS name and attach
 its ACM certificate to the load balancer's HTTPS listener. [Docker source bundles](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/single-container-docker-configuration.html) · [HTTPS listeners](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/configuring-https-elb.html)
 
-Set `PORTFOLIO_BASE_URL` to the staging HTTPS origin and rerun
-`npm run test:browser`. Check the Elastic Beanstalk health dashboard and the
-application and proxy logs. Follow the [Chocnut staging checklist](docs/CHATBOT_PLAN.md#phase-7--stage-and-release)
-and the [migration plan](docs/CONVERT_PYTHON_PLAN.md#phase-7--switch-production-traffic-and-retire-nextjs)
-for cutover and rollback.
+Create the runtime image and Elastic Beanstalk source bundle from the same
+Git revision. Follow the staging, verification, and rollback procedure before
+switching production traffic. [Migration deployment](docs/MIGRATION_DEPLOYMENT.md)

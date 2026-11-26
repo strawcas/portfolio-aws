@@ -15,18 +15,14 @@
 /test-results/
 /.portfolio-checks/
 
-# Python portfolio
+# Python
 /.venv/
 __pycache__/
 /.pytest_cache/
-/python_portfolio/static/
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
+# Vite and prerender output
+/frontend/dist/
+/frontend/.prerender/
 
 # misc
 .DS_Store
@@ -40,10 +36,3 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
