@@ -118,8 +118,10 @@
     min-height: 410px;
     border-bottom: none;
 }
-.landscape {
+.landscape,
+.projectImage {
     position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -371,9 +373,6 @@
 }
 .endnote span {
     color: var(--portfolio-accent);
-}
-.projectImage {
-    object-fit: cover;
 }
 .placeholderArt {
     position: relative;
