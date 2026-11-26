@@ -1,9 +1,11 @@
 """Deployment helpers used by the portfolio's AWS notebook."""
 
+import base64
 import json
+import os
 import subprocess
 import time
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
@@ -82,6 +84,49 @@ class PortfolioDeployment:
                 raise RuntimeError(f"Release archive is missing: {', '.join(sorted(missing))}")
         print(f"Building the committed revision {self.revision}.")
 
+    @contextmanager
+    def docker_registry(self, registry):
+        password = self.run(
+            "aws", "ecr", "get-login-password",
+            "--profile", self.session.profile_name, "--region", self.region,
+            stdout=subprocess.PIPE,
+        ).stdout.rstrip(b"\r\n")
+        try:
+            self.run(
+                "docker", "login", "--username", "AWS", "--password-stdin", registry,
+                input=password, stderr=subprocess.PIPE,
+            )
+        except subprocess.CalledProcessError as exc:
+            details = exc.stderr.decode(errors="replace").strip()
+            if "The stub received bad data" not in details:
+                details = details.replace(password.decode("ascii"), "<redacted>")
+                raise RuntimeError(f"Docker could not sign in to ECR. {details}") from None
+        else:
+            del password
+            yield ("docker",), None
+            return
+
+        # Windows can reject ECR's token when Docker saves it in the credential store.
+        # Keep the token in a private temporary config for this build only.
+        host = self.run(
+            "docker", "context", "inspect", "--format", "{{.Endpoints.docker.Host}}",
+            capture_output=True, text=True,
+        ).stdout.strip()
+        if not host.startswith(("npipe://", "unix://")):
+            raise RuntimeError(
+                "Docker's credential store rejected the ECR token. Use a local Docker context "
+                "or configure the Amazon ECR credential helper for the current context."
+            )
+        env = os.environ.copy()
+        for name in ("DOCKER_CONTEXT", "BUILDX_CONFIG", "BUILDX_BUILDER"):
+            env.pop(name, None)
+        with TemporaryDirectory(prefix="portfolio-docker-") as directory:
+            auth = base64.b64encode(b"AWS:" + password).decode("ascii")
+            del password
+            config = Path(directory) / "config.json"
+            config.write_text(json.dumps({"auths": {registry: {"auth": auth}}}), encoding="utf-8")
+            yield ("docker", "--config", directory, "--host", host), env
+
     def publish_image(self, name, label, *build_options):
         try:
             repository = self.ecr.describe_repositories(repositoryNames=[name])["repositories"][0]
@@ -100,30 +145,21 @@ class PortfolioDeployment:
 
         try:
             image = committed_image()
-            print(f"Using the existing {label} image for this revision.")
         except self.ecr.exceptions.ImageNotFoundException:
-            password = self.run(
-                "aws", "ecr", "get-login-password",
-                "--profile", self.session.profile_name, "--region", self.region,
-                stdout=subprocess.PIPE,
-            ).stdout
-            try:
-                self.run(
-                    "docker", "login", "--username", "AWS", "--password-stdin", registry,
-                    input=password,
-                )
-            finally:
-                del password
+            image = None
 
-            with TemporaryDirectory() as context:
+        if image is None:
+            with self.docker_registry(registry) as (docker, env), TemporaryDirectory() as context:
                 with ZipFile(self.bundle) as source:
                     source.extractall(context)
                 self.run(
-                    "docker", "buildx", "build", "--provenance=false", "--sbom=false",
+                    *docker, "buildx", "build", "--provenance=false", "--sbom=false",
                     *build_options, "-t", f"{repository_uri}:{self.revision}", "--push", ".",
-                    cwd=context,
+                    cwd=context, env=env,
                 )
             image = committed_image()
+        else:
+            print(f"Using the existing {label} image for this revision.")
 
         image_uri = f"{repository_uri}@{image['imageDigest']}"
         print(f"{label} image: {image_uri}")
