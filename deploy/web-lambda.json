@@ -4,9 +4,12 @@
   "Parameters": {
     "PackageBucket": { "Type": "String" },
     "WebPackageKey": { "Type": "String" },
-    "AgentRuntimeArn": { "Type": "String" },
-    "AgentEndpointArn": { "Type": "String" },
-    "AgentEndpoint": { "Type": "String" }
+    "AgentRuntimeArn": { "Type": "String", "Default": "" },
+    "AgentEndpointArn": { "Type": "String", "Default": "" },
+    "AgentEndpoint": { "Type": "String", "Default": "" }
+  },
+  "Conditions": {
+    "ChatConnected": { "Fn::Not": [{ "Fn::Equals": [{ "Ref": "AgentRuntimeArn" }, ""] }] }
   },
   "Resources": {
     "ChatQuota": {
@@ -51,11 +54,15 @@
                 "Action": "dynamodb:UpdateItem",
                 "Resource": { "Fn::GetAtt": ["ChatQuota", "Arn"] }
               },
-              {
-                "Effect": "Allow",
-                "Action": "bedrock-agentcore:InvokeAgentRuntime",
-                "Resource": [{ "Ref": "AgentRuntimeArn" }, { "Ref": "AgentEndpointArn" }]
-              }
+              { "Fn::If": [
+                "ChatConnected",
+                {
+                  "Effect": "Allow",
+                  "Action": "bedrock-agentcore:InvokeAgentRuntime",
+                  "Resource": [{ "Ref": "AgentRuntimeArn" }, { "Ref": "AgentEndpointArn" }]
+                },
+                { "Ref": "AWS::NoValue" }
+              ] }
             ]
           }
         }]
@@ -79,7 +86,7 @@
         "Role": { "Fn::GetAtt": ["WebRole", "Arn"] },
         "Environment": {
           "Variables": {
-            "PORTFOLIO_AGENT_MODE": "aws",
+            "PORTFOLIO_AGENT_MODE": { "Fn::If": ["ChatConnected", "aws", "disabled"] },
             "AGENTCORE_RUNTIME_ARN": { "Ref": "AgentRuntimeArn" },
             "AGENTCORE_REGION": { "Ref": "AWS::Region" },
             "AGENTCORE_QUALIFIER": { "Ref": "AgentEndpoint" },

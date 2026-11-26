@@ -122,7 +122,8 @@ image's origin and run `npm run test:browser`. [Local health endpoint](http://12
 
 ## Deploy to AWS
 
-The AWS notebook uses npm and uv to build a ZIP for the Lambda website and a
-ZIP for Chocnut on AgentCore from the same Git revision. It uploads them to a
-private S3 bucket, deploys both services, and prints the website's HTTPS URL.
-[AWS deployment notebook](labs/aws_deployment.ipynb) · [Deployment and rollback](docs/MIGRATION_DEPLOYMENT.md)
+The AWS notebook runs `npm run build`, packages the Lambda website and Chocnut
+from the same Git revision, and uploads both ZIPs to private S3. It uses boto3
+to publish the website first, deploy Chocnut on AgentCore V2, then connect them
+and verify chat over the website's HTTPS URL.
+[AWS deployment notebook](labs/aws_deploymentv2.ipynb) · [Deployment and rollback](docs/MIGRATION_DEPLOYMENT.md)

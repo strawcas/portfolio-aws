@@ -48,18 +48,18 @@ PORTFOLIO_BASE_URL=http://127.0.0.1:8000 PORTFOLIO_CHAT_SMOKE=1 npm run test:bro
 
 ## Release to AWS staging
 
-Follow the [AWS deployment notebook](../labs/aws_deployment.ipynb). Its manual
-AWS Console step stores the OpenRouter key as plaintext in Secrets Manager.
-It uses npm to build the React site and uv to install the locked Linux wheels
-for both ZIPs. The website uses x86-64 and Chocnut uses ARM64. It uploads the
-packages to a private S3 bucket using keys that include the ZIP's SHA-256 hash.
+Follow the AWS deployment notebook to build the React site and use uv to install
+the locked Linux wheels for both ZIPs. The website uses x86-64 and Chocnut uses
+ARM64. boto3 uploads the packages to a private S3 bucket using keys that include
+the ZIP's SHA-256 hash. [AWS deployment notebook](../labs/aws_deploymentv2.ipynb)
 
-The notebook creates the AgentCore execution role, publishes the runtime, and
-points the named staging endpoint at its version. The [CloudFormation template](../deploy/web-lambda.json)
-sets up the Lambda function, the HTTPS function URL, a scoped execution role,
-and an on-demand DynamoDB table for chat limits. The execution role can update
-the quota table and call the configured runtime and endpoint. Mangum routes
-Lambda function URL requests to FastAPI.
+The notebook deploys the Lambda website and its public HTTPS URL first. It then
+reuses the OpenRouter secret or creates it in Secrets Manager from the local
+`OPENROUTER_API_KEY`, publishes the AgentCore V2 runtime, and points the named
+staging endpoint at the released version. The final stack update grants Lambda
+permission to invoke that runtime and endpoint. The stack uses an on-demand
+DynamoDB table for chat limits. Mangum routes Lambda function URL requests to
+FastAPI. [CloudFormation template](../deploy/web-lambda.json)
 [AgentCore Python ZIP deployment](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-code-deploy-python.html) · [Lambda ZIP deployment](https://docs.aws.amazon.com/lambda/latest/dg/python-package.html)
 
 Use the public HTTPS function URL from the stack output to test the site. Media

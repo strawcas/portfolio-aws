@@ -20,6 +20,9 @@ WEB_STACK = "portfolio-web-zip-staging"
 RUNTIME_NAME = "portfolio_chocnut_zip_staging"
 RUNTIME_ROLE_NAME = "portfolio-chocnut-zip-staging-runtime"
 ENDPOINT = "staging"
+PLATFORM_VERSION = "V2"
+CHAT_QUESTION = "Which project uses LangGraph? Search the portfolio catalog and give the source link."
+UNDERCOVER_LINK = "https://github.com/strawcas/undercover"
 MIB = 1024 * 1024
 
 
@@ -179,13 +182,25 @@ class PortfolioDeployment:
                     raise
         return key
 
-    def openrouter_secret(self, name):
+    def openrouter_secret(self, name, *, create=False):
         try:
             secret = self.secrets.describe_secret(SecretId=name)
         except self.secrets.exceptions.ResourceNotFoundException:
-            raise RuntimeError(
-                f"Secret {name!r} was not found in {self.region}. See the OpenRouter step in the notebook."
-            ) from None
+            if not create:
+                raise RuntimeError(
+                    f"Secret {name!r} was not found in {self.region}. See the OpenRouter step in the notebook."
+                ) from None
+            key = self.run(
+                "node", "--env-file-if-exists=.env", "-p", 'process.env.OPENROUTER_API_KEY ?? ""',
+                capture_output=True, text=True,
+            ).stdout.strip()
+            if not key:
+                raise RuntimeError("Add OPENROUTER_API_KEY to the local .env or create the AWS secret.") from None
+            try:
+                self.secrets.create_secret(Name=name, SecretString=key)
+            except self.secrets.exceptions.ResourceExistsException:
+                pass
+            secret = self.secrets.describe_secret(SecretId=name)
         prefix = f"arn:{self.partition}:secretsmanager:{self.region}:{self.account}:secret:"
         if not secret["ARN"].startswith(prefix):
             raise ValueError("Use a secret from this AWS account and Region.")
@@ -275,6 +290,7 @@ class PortfolioDeployment:
             "networkConfiguration": {"networkMode": "PUBLIC"},
             "protocolConfiguration": {"serverProtocol": "HTTP", "port": 8080},
             "environmentVariables": runtime_environment,
+            "platformVersion": PLATFORM_VERSION,
         }
         matches = [
             item
@@ -297,6 +313,7 @@ class PortfolioDeployment:
                 current.get("agentRuntimeArtifact") == runtime_options["agentRuntimeArtifact"]
                 and current.get("roleArn") == runtime_options["roleArn"]
                 and current.get("environmentVariables") == runtime_environment
+                and current.get("platformVersion") == PLATFORM_VERSION
                 and current["networkConfiguration"]["networkMode"] == "PUBLIC"
                 and current["protocolConfiguration"]["serverProtocol"] == "HTTP"
                 and current["protocolConfiguration"].get("port", 8080) == 8080
@@ -315,22 +332,10 @@ class PortfolioDeployment:
         )
         return runtime
 
-    def release_endpoint(self, runtime):
-        runtime_id = runtime["agentRuntimeId"]
-        runtime_version = runtime["agentRuntimeVersion"]
-
-        def read_endpoint():
-            return self.core.get_agent_runtime_endpoint(agentRuntimeId=runtime_id, endpointName=ENDPOINT)
-
-        try:
-            existing_endpoint = read_endpoint()
-        except self.core.exceptions.ResourceNotFoundException:
-            existing_endpoint = None
-        if existing_endpoint is not None and existing_endpoint["status"] in {"CREATING", "UPDATING"}:
-            existing_endpoint = self.ready_core(read_endpoint, f"endpoint {ENDPOINT}", "liveVersion")
-
-        if not self.rollback_file.exists():
-            previous_stack = self.web_stack()
+    def record_rollback(self, previous_stack, *, runtime_id=None, previous_endpoint=None):
+        if self.rollback_file.exists():
+            rollback = json.loads(self.rollback_file.read_text(encoding="utf-8"))
+        else:
             previous_web = None
             if previous_stack is not None:
                 prior_template = self.cloudformation.get_template(
@@ -348,11 +353,31 @@ class PortfolioDeployment:
                 "region": self.region,
                 "web_stack": WEB_STACK,
                 "web": previous_web,
-                "runtime_id": runtime_id,
-                "endpoint": ENDPOINT,
-                "endpoint_version": existing_endpoint.get("liveVersion") if existing_endpoint else None,
             }
-            self.rollback_file.write_text(json.dumps(rollback, indent=2) + "\n", encoding="utf-8")
+
+        if runtime_id is not None and "runtime_id" not in rollback:
+            rollback.update(
+                runtime_id=runtime_id,
+                endpoint=ENDPOINT,
+                endpoint_version=previous_endpoint.get("liveVersion") if previous_endpoint else None,
+            )
+        self.rollback_file.write_text(json.dumps(rollback, indent=2) + "\n", encoding="utf-8")
+
+    def release_endpoint(self, runtime):
+        runtime_id = runtime["agentRuntimeId"]
+        runtime_version = runtime["agentRuntimeVersion"]
+
+        def read_endpoint():
+            return self.core.get_agent_runtime_endpoint(agentRuntimeId=runtime_id, endpointName=ENDPOINT)
+
+        try:
+            existing_endpoint = read_endpoint()
+        except self.core.exceptions.ResourceNotFoundException:
+            existing_endpoint = None
+        if existing_endpoint is not None and existing_endpoint["status"] in {"CREATING", "UPDATING"}:
+            existing_endpoint = self.ready_core(read_endpoint, f"endpoint {ENDPOINT}", "liveVersion")
+
+        self.record_rollback(self.web_stack(), runtime_id=runtime_id, previous_endpoint=existing_endpoint)
         print(f"Previous deployment: {self.rollback_file}")
 
         if existing_endpoint is None:
@@ -368,13 +393,13 @@ class PortfolioDeployment:
         print(f"Endpoint {ENDPOINT}: READY on version {endpoint['liveVersion']}")
         return endpoint
 
-    def deploy_chocnut(self, agent_zip, secret_name, *, model=""):
-        secret_arn = self.openrouter_secret(secret_name)
+    def deploy_chocnut(self, agent_zip, secret_name, *, model="", create_secret=False):
+        secret_arn = self.openrouter_secret(secret_name, create=create_secret)
         package_key = self.upload_package(agent_zip)
         role_arn = self.runtime_role(secret_arn)
         runtime = self.deploy_runtime(package_key, role_arn, secret_arn, model)
         endpoint = self.release_endpoint(runtime)
-        print(f"AgentCore runtime: {runtime['agentRuntimeArn']} (version {runtime['agentRuntimeVersion']})")
+        print(f"AgentCore {runtime['platformVersion']} runtime: {runtime['agentRuntimeArn']}")
         return runtime, endpoint
 
     def test_chocnut(self, runtime):
@@ -389,7 +414,7 @@ class PortfolioDeployment:
             accept="application/json",
             payload=json.dumps({"messages": [{
                 "role": "user",
-                "text": "Which project uses LangGraph? Search the portfolio catalog and give the source link.",
+                "text": CHAT_QUESTION,
             }]}).encode(),
         )
         with closing(response["response"]) as stream:
@@ -397,7 +422,7 @@ class PortfolioDeployment:
                 raise RuntimeError(f"AgentCore invocation returned HTTP {response['statusCode']}.")
             reply = json.loads(stream.read())["reply"]
 
-        if "https://github.com/strawcas/undercover" not in reply:
+        if UNDERCOVER_LINK not in reply:
             raise RuntimeError("Chocnut responded without the expected UnderCover source link.")
         print(reply)
 
@@ -429,17 +454,32 @@ class PortfolioDeployment:
         )
         return self.web_stack()
 
-    def deploy_website(self, web_zip, runtime, endpoint):
+    def deploy_website(self, web_zip, runtime=None, endpoint=None):
         with ZipFile(self.bundle) as source:
             web_template = json.loads(source.read("deploy/web-lambda.json"))
 
+        if (runtime is None) != (endpoint is None):
+            raise ValueError("Provide both the runtime and the endpoint to connect Chocnut.")
+
+        previous_stack = self.web_stack()
+        self.record_rollback(previous_stack)
+        previous_parameters = {
+            item["ParameterKey"]: item["ParameterValue"]
+            for item in (previous_stack or {}).get("Parameters", [])
+        }
         parameters = {
             "PackageBucket": self.package_bucket,
             "WebPackageKey": self.upload_package(web_zip),
-            "AgentRuntimeArn": runtime["agentRuntimeArn"],
-            "AgentEndpointArn": endpoint["agentRuntimeEndpointArn"],
-            "AgentEndpoint": ENDPOINT,
+            "AgentRuntimeArn": previous_parameters.get("AgentRuntimeArn", ""),
+            "AgentEndpointArn": previous_parameters.get("AgentEndpointArn", ""),
+            "AgentEndpoint": previous_parameters.get("AgentEndpoint", ""),
         }
+        if runtime is not None:
+            parameters.update(
+                AgentRuntimeArn=runtime["agentRuntimeArn"],
+                AgentEndpointArn=endpoint["agentRuntimeEndpointArn"],
+                AgentEndpoint=ENDPOINT,
+            )
         web_parameters = [
             {"ParameterKey": key, "ParameterValue": value} for key, value in parameters.items()
         ]
@@ -461,6 +501,18 @@ class PortfolioDeployment:
             if result.status != 206 or len(result.read()) != 1024:
                 raise RuntimeError("The audio range request did not return the requested bytes.")
             print("206 /song.mp3")
+
+    def check_chat(self, site_url):
+        request = Request(
+            f"{site_url}/api/chat",
+            data=json.dumps({"messages": [{"role": "user", "text": CHAT_QUESTION}]}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urlopen(request, timeout=60) as result:
+            reply = json.load(result)["reply"]
+        if UNDERCOVER_LINK not in reply:
+            raise RuntimeError("The website chat responded without the expected UnderCover source link.")
+        print(reply)
 
     def record_release(self, site_url, runtime):
         web_parameters = {
