@@ -1,9 +1,8 @@
 # Portfolio deployment
 
-The web image serves the five prerendered React pages, public files, and
-`POST /api/chat` through FastAPI on port 8000. Chocnut runs in a separate
-AgentCore image on port 8080. Build both images from the same Git revision
-so the project catalog and profile agree.
+The Lambda website serves the five prerendered React pages, public files, and
+`POST /api/chat` through FastAPI. Chocnut runs separately on AgentCore Runtime
+on port 8080. Both ZIPs use the same Git revision so the catalog and profile agree.
 
 ## Chat contract
 
@@ -51,16 +50,17 @@ PORTFOLIO_BASE_URL=http://127.0.0.1:8000 PORTFOLIO_CHAT_SMOKE=1 npm run test:bro
 
 Follow the [AWS deployment notebook](../labs/aws_deployment.ipynb). Its manual
 AWS Console step stores the OpenRouter key as plaintext in Secrets Manager.
-It builds the AgentCore image for Linux ARM64 and the Lambda web image for
-Linux x86-64 from the committed checkout, then deploys both by ECR digest.
+It uses npm to build the React site and uv to install the locked Linux wheels
+for both ZIPs. The website uses x86-64 and Chocnut uses ARM64. It uploads the
+packages to a private S3 bucket using keys that include the ZIP's SHA-256 hash.
 
 The notebook creates the AgentCore execution role, publishes the runtime, and
 points the named staging endpoint at its version. The [CloudFormation template](../deploy/web-lambda.json)
 sets up the Lambda function, the HTTPS function URL, a scoped execution role,
 and an on-demand DynamoDB table for chat limits. The execution role can update
-the quota table and call the configured runtime and endpoint. The Lambda Web
-Adapter forwards the site requests to FastAPI over loopback.
-[AgentCore container contract](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html) · [Lambda container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html) · [Lambda Web Adapter](https://github.com/aws/aws-lambda-web-adapter)
+the quota table and call the configured runtime and endpoint. Mangum routes
+Lambda function URL requests to FastAPI.
+[AgentCore Python ZIP deployment](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-code-deploy-python.html) · [Lambda ZIP deployment](https://docs.aws.amazon.com/lambda/latest/dg/python-package.html)
 
 Use the public HTTPS function URL from the stack output to test the site. Media
 responses must fit within Lambda's buffered response limit, including base64
@@ -75,7 +75,7 @@ Verify the UnderCover tool lookup and course-project follow-up in the AgentCore
 logs. Check latency, HTTP errors, tool counts, and token usage without recording
 visitor transcripts. Check that pages and health still work when chat cannot be
 reached. Keep the notebook's release and rollback records in
-`.portfolio-checks/` along with the referenced ECR image digests.
+`.portfolio-checks/` and keep the referenced ZIPs in S3.
 
 ## Switch traffic and roll back
 
@@ -95,6 +95,6 @@ Chocnut errors and latency, and provider usage. Check that rendered pages make
 no `/_next/` requests.
 
 If staging fails after an update, restore the prior CloudFormation template
-and image parameters and the prior AgentCore endpoint version using the
+and package parameters and the prior AgentCore endpoint version using the
 notebook's rollback record. If production fails after a DNS cutover, restore
 the recorded DNS target and verify the restored site over HTTPS.

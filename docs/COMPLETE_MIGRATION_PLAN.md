@@ -2,7 +2,7 @@
 
 Replace the Next.js portfolio and the FastAPI/Jinja preview with a React and Vite frontend served by FastAPI. Follow UnderCover’s frontend, backend, and agent architecture. Move Chocnut into a separate LangGraph and LangChain agent that runs through the AgentCore SDK locally and the same entrypoint on Amazon Bedrock AgentCore Runtime in AWS. OpenRouter remains the model provider. Advance to AWS staging after the localhost agent path is verified. [Migration requirements](COMPLETE_MIGRATION.md)
 
-Reuse the React components as the starting point for the design and the Python preview as the reference for the public chat contract and bounded tab history. Deploy the Docker web app to AWS Lambda and run Chocnut on AgentCore. [Design reference](DESIGN.md) · [Tab history behavior](CHATBOT_PLAN.md#phase-4--add-tab-session-conversation-history) · [Current hosting setup](../README.md#docker-and-aws-lambda)
+Reuse the React components as the starting point for the design and the Python preview as the reference for the public chat contract and bounded tab history. Deploy the website to AWS Lambda and Chocnut to AgentCore using ZIP packages. [Design reference](DESIGN.md) · [Tab history behavior](CHATBOT_PLAN.md#phase-4--add-tab-session-conversation-history) · [Current hosting setup](../README.md#deploy-to-aws)
 
 ## Target repository layout
 
@@ -69,14 +69,14 @@ portfolio/
 
 - [x] Preserve the last known-good web deployment and source revision for rollback. Once local parity passes, remove the Next.js app and Gemini API route, framework imports, dependency and lockfile entries, config, scripts, and deployment hooks. Remove the Jinja templates and preview build path after their behavior is covered by React tests. Move icons and data out of directories being retired. Update the README, design references, and chatbot instructions to match the new commands and deployed services.
 - [x] Update the Docker build and `.dockerignore` to build React with npm and copy its output into the Python runtime image. Keep Uvicorn, `GET /healthz`, and the Elastic Beanstalk port and health configuration. Build from a clean checkout, rerun offline checks against the container, and confirm it serves no `/_next/` assets and starts without a Node.js server.
-- [ ] Deploy the AgentCore runtime image and point its named endpoint at the tested version. Deploy the web image to Lambda with the scoped execution role and DynamoDB quota table. Use the Lambda HTTPS endpoint to verify the chat quota across function instances. [AWS deployment notebook](../labs/aws_deployment.ipynb)
-- [ ] Use the staging web app to complete a grounded chat turn and follow-up through the staging runtime ARN. Run route and asset smoke checks over HTTPS, and verify agent latency, errors, usage metadata, and graceful degradation. Record the tested web image digest, runtime version, and content revision.
+- [ ] Deploy the AgentCore ZIP and point its named endpoint at the tested version. Deploy the website ZIP to Lambda with the scoped execution role and DynamoDB quota table. Use the Lambda HTTPS endpoint to verify the chat quota across function instances. [AWS deployment notebook](../labs/aws_deployment.ipynb)
+- [ ] Use the staging web app to complete a grounded chat turn and follow-up through the staging runtime ARN. Run route and asset smoke checks over HTTPS, and verify agent latency, errors, usage metadata, and graceful degradation. Record the website ZIP's S3 key, runtime version, and content revision.
 
 **Complete when** the Next.js-free candidate passes container and HTTPS staging checks, including a real Chocnut turn through AgentCore Runtime, and the previous production target is available for rollback.
 
 ## Phase 7 — Switch production traffic
 
-- [ ] Deploy the verified web and agent versions with production IAM and provider configuration. Record the current production target, the Lambda stack and image digest, the runtime ARN and qualifier, and the exact rollback action before switching traffic.
+- [ ] Deploy the verified web and agent versions with production IAM and provider configuration. Record the current production target, the Lambda stack and package key, the runtime ARN and qualifier, and the exact rollback action before switching traffic.
 - [ ] Serve the new site over HTTPS at `strawcas.online` and verify canonical host behavior. Check `/healthz`, the five routes, assets and key links, both chat views, and a grounded chat turn. Monitor web health, agent errors, latency, and provider usage. Confirm production pages request no `/_next/` assets.
 - [ ] If a release check fails, restore the previous working web version or traffic target and the prior runtime configuration where applicable. Repeat the production smoke checks after rollback.
 

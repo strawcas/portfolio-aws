@@ -1,26 +1,26 @@
 """Deployment helpers used by the portfolio's AWS notebook."""
 
-import base64
 import json
 import os
+import shutil
 import subprocess
 import time
-from contextlib import closing, contextmanager
+from contextlib import closing
+from hashlib import file_digest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 from uuid import uuid4
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from botocore.config import Config
 from botocore.exceptions import ClientError
 
-WEB_STACK = "portfolio-web-staging"
-WEB_REPOSITORY = "portfolio-web-staging"
-ECR_REPOSITORY = "portfolio-chocnut-staging"
-RUNTIME_NAME = "portfolio_chocnut_staging"
-RUNTIME_ROLE_NAME = "portfolio-chocnut-staging-runtime"
+WEB_STACK = "portfolio-web-zip-staging"
+RUNTIME_NAME = "portfolio_chocnut_zip_staging"
+RUNTIME_ROLE_NAME = "portfolio-chocnut-zip-staging-runtime"
 ENDPOINT = "staging"
+MIB = 1024 * 1024
 
 
 def wait_until(label, check, timeout=900):
@@ -53,7 +53,8 @@ class PortfolioDeployment:
         self.record_name = f"{self.account}-{self.region}-{WEB_STACK}-{self.revision}"
         self.rollback_file = self.artifacts / f"{self.record_name}-rollback.json"
 
-        self.ecr = session.client("ecr")
+        self.package_bucket = f"portfolio-packages-{self.account}-{self.region}"
+        self.s3 = session.client("s3")
         self.iam = session.client("iam")
         self.core = session.client("bedrock-agentcore-control")
         self.cloudformation = session.client("cloudformation")
@@ -73,107 +74,110 @@ class PortfolioDeployment:
             raise RuntimeError(f"{WEB_STACK} exists without the portfolio tag. Check the staging stack name.")
         return stack
 
-    def package_source(self):
-        self.web_stack()
+    def install_dependencies(self, source, target, platform, *extras):
+        requirements = target.parent / f"{target.name}-requirements.txt"
+        self.run(
+            "uv", "export", "--quiet", "--locked", "--no-dev", "--no-hashes", "--no-emit-project",
+            "--output-file", str(requirements), *extras, cwd=source,
+        )
+        self.run(
+            "uv", "pip", "install", "--python-version", "3.12", "--python-platform", platform,
+            "--only-binary", ":all:", "--no-deps", "--link-mode", "copy", "--target", str(target),
+            "--requirements", str(requirements), cwd=source,
+        )
+
+    def write_package(self, folder, destination, *, unpacked_limit, zipped_limit=None):
+        partial = folder.parent / destination.name
+        size = 0
+        with ZipFile(partial, "w") as archive:
+            for path in sorted(folder.rglob("*")):
+                relative_path = path.relative_to(folder)
+                if not path.is_file() or "__pycache__" in relative_path.parts:
+                    continue
+                size += path.stat().st_size
+                if size > unpacked_limit * MIB:
+                    raise RuntimeError(f"{destination.name} exceeds {unpacked_limit} MiB unpacked.")
+                entry = ZipInfo(relative_path.as_posix())
+                entry.create_system = 3
+                entry.external_attr = 0o100644 << 16
+                entry.compress_type = ZIP_DEFLATED
+                with path.open("rb") as file, archive.open(entry, "w") as zipped_file:
+                    shutil.copyfileobj(file, zipped_file)
+        if zipped_limit is not None and partial.stat().st_size > zipped_limit * MIB:
+            raise RuntimeError(f"{destination.name} exceeds {zipped_limit} MiB compressed.")
+        partial.replace(destination)
+
+    def build_packages(self):
         self.artifacts.mkdir(exist_ok=True)
         self.run("git", "archive", "--format=zip", f"--output={self.bundle}", self.revision)
-        with ZipFile(self.bundle) as source:
-            required = {"Dockerfile", ".dockerignore", "deploy/web-lambda.json", "runtime/Dockerfile"}
-            missing = required.difference(source.namelist())
-            if missing:
-                raise RuntimeError(f"Release archive is missing: {', '.join(sorted(missing))}")
-        print(f"Building the committed revision {self.revision}.")
+        web_zip = self.artifacts / f"website-{self.revision}.zip"
+        agent_zip = self.artifacts / f"chocnut-{self.revision}.zip"
+        if not (web_zip.is_file() and agent_zip.is_file()):
+            with TemporaryDirectory(dir=self.artifacts, prefix="build-") as directory:
+                build = Path(directory)
+                source = build / "source"
+                with ZipFile(self.bundle) as bundle:
+                    bundle.extractall(source)
 
-    @contextmanager
-    def docker_registry(self, registry):
-        password = self.run(
-            "aws", "ecr", "get-login-password",
-            "--profile", self.session.profile_name, "--region", self.region,
-            stdout=subprocess.PIPE,
-        ).stdout.rstrip(b"\r\n")
+                if not web_zip.is_file():
+                    print("Building the website ZIP.")
+                    npm = "npm.cmd" if os.name == "nt" else "npm"
+                    self.run(npm, "ci", "--no-audit", "--no-fund", cwd=source)
+                    self.run(npm, "run", "build", cwd=source)
+                    web = build / "web"
+                    self.install_dependencies(source, web, "x86_64-manylinux2014")
+                    for folder in ("backend", "portfolio_shared", "public", "data", "frontend/dist"):
+                        shutil.copytree(source / folder, web / folder)
+                    self.write_package(web, web_zip, unpacked_limit=250)
+
+                if not agent_zip.is_file():
+                    print("Building the Chocnut ZIP.")
+                    agent = build / "chocnut"
+                    self.install_dependencies(source, agent, "aarch64-manylinux2014", "--extra", "agent")
+                    for folder in ("agent", "portfolio_shared", "data"):
+                        shutil.copytree(source / folder, agent / folder)
+                    shutil.copy2(source / "runtime" / "main.py", agent / "main.py")
+                    self.write_package(agent, agent_zip, unpacked_limit=750, zipped_limit=250)
+
+        for package in (web_zip, agent_zip):
+            print(f"{package.name} ({package.stat().st_size / MIB:.1f} MiB)")
+        return web_zip, agent_zip
+
+    def ensure_package_bucket(self):
         try:
-            self.run(
-                "docker", "login", "--username", "AWS", "--password-stdin", registry,
-                input=password, stderr=subprocess.PIPE,
-            )
-        except subprocess.CalledProcessError as exc:
-            details = exc.stderr.decode(errors="replace").strip()
-            if "The stub received bad data" not in details:
-                details = details.replace(password.decode("ascii"), "<redacted>")
-                raise RuntimeError(f"Docker could not sign in to ECR. {details}") from None
+            head = self.s3.head_bucket(Bucket=self.package_bucket, ExpectedBucketOwner=self.account)
+        except ClientError as exc:
+            if exc.response["Error"]["Code"] not in {"404", "NoSuchBucket", "NotFound"}:
+                raise
+            options = {}
+            if self.region != "us-east-1":
+                options["CreateBucketConfiguration"] = {"LocationConstraint": self.region}
+            try:
+                self.s3.create_bucket(Bucket=self.package_bucket, **options)
+            except self.s3.exceptions.BucketAlreadyOwnedByYou:
+                pass
         else:
-            del password
-            yield ("docker",), None
-            return
-
-        # Windows can reject ECR's token when Docker saves it in the credential store.
-        # Keep the token in a private temporary config for this build only.
-        host = self.run(
-            "docker", "context", "inspect", "--format", "{{.Endpoints.docker.Host}}",
-            capture_output=True, text=True,
-        ).stdout.strip()
-        if not host.startswith(("npipe://", "unix://")):
-            raise RuntimeError(
-                "Docker's credential store rejected the ECR token. Use a local Docker context "
-                "or configure the Amazon ECR credential helper for the current context."
+            bucket_region = head.get("BucketRegion") or head["ResponseMetadata"]["HTTPHeaders"].get(
+                "x-amz-bucket-region"
             )
-        env = os.environ.copy()
-        for name in ("DOCKER_CONTEXT", "BUILDX_CONFIG", "BUILDX_BUILDER"):
-            env.pop(name, None)
-        with TemporaryDirectory(prefix="portfolio-docker-") as directory:
-            auth = base64.b64encode(b"AWS:" + password).decode("ascii")
-            del password
-            config = Path(directory) / "config.json"
-            config.write_text(json.dumps({"auths": {registry: {"auth": auth}}}), encoding="utf-8")
-            yield ("docker", "--config", directory, "--host", host), env
+            if bucket_region and bucket_region != self.region:
+                raise RuntimeError(f"Deployment bucket is in {bucket_region}. Expected {self.region}.")
 
-    def publish_image(self, name, label, *build_options):
-        try:
-            repository = self.ecr.describe_repositories(repositoryNames=[name])["repositories"][0]
-        except self.ecr.exceptions.RepositoryNotFoundException:
-            repository = self.ecr.create_repository(
-                repositoryName=name, imageTagMutability="IMMUTABLE"
-            )["repository"]
-
-        repository_uri = repository["repositoryUri"]
-        registry = repository_uri.split("/", 1)[0]
-
-        def committed_image():
-            return self.ecr.describe_images(
-                repositoryName=name, imageIds=[{"imageTag": self.revision}]
-            )["imageDetails"][0]
-
-        try:
-            image = committed_image()
-        except self.ecr.exceptions.ImageNotFoundException:
-            image = None
-
-        if image is None:
-            with self.docker_registry(registry) as (docker, env), TemporaryDirectory() as context:
-                with ZipFile(self.bundle) as source:
-                    source.extractall(context)
-                self.run(
-                    *docker, "buildx", "build", "--provenance=false", "--sbom=false",
-                    *build_options, "-t", f"{repository_uri}:{self.revision}", "--push", ".",
-                    cwd=context, env=env,
+    def upload_package(self, package):
+        self.ensure_package_bucket()
+        with package.open("rb") as archive:
+            digest = file_digest(archive, "sha256").hexdigest()
+            key = f"releases/{digest}/{package.name}"
+            archive.seek(0)
+            try:
+                self.s3.put_object(
+                    Bucket=self.package_bucket, Key=key, Body=archive, ContentType="application/zip",
+                    ServerSideEncryption="AES256", IfNoneMatch="*", ExpectedBucketOwner=self.account,
                 )
-            image = committed_image()
-        else:
-            print(f"Using the existing {label} image for this revision.")
-
-        image_uri = f"{repository_uri}@{image['imageDigest']}"
-        print(f"{label} image: {image_uri}")
-        return repository, image_uri
-
-    def build_images(self):
-        self.package_source()
-        _, web_image = self.publish_image(
-            WEB_REPOSITORY, "Lambda", "--platform", "linux/amd64", "--target", "lambda"
-        )
-        repository, agent_image = self.publish_image(
-            ECR_REPOSITORY, "AgentCore", "--platform", "linux/arm64", "-f", "runtime/Dockerfile"
-        )
-        return web_image, repository, agent_image
+            except ClientError as exc:
+                if exc.response["Error"]["Code"] not in {"PreconditionFailed", "412"}:
+                    raise
+        return key
 
     def openrouter_secret(self, name):
         try:
@@ -189,7 +193,7 @@ class PortfolioDeployment:
             raise RuntimeError("The OpenRouter secret is scheduled for deletion.")
         return secret["ARN"]
 
-    def runtime_role(self, repository, secret_arn):
+    def runtime_role(self, secret_arn):
         core_arn_prefix = f"arn:{self.partition}:bedrock-agentcore:{self.region}:{self.account}:"
         logs_arn_prefix = f"arn:{self.partition}:logs:{self.region}:{self.account}:log-group:"
         runtime_logs = f"{logs_arn_prefix}/aws/bedrock-agentcore/runtimes/{RUNTIME_NAME}-*"
@@ -218,8 +222,7 @@ class PortfolioDeployment:
             )["Role"]
 
         permissions = [
-            allow(["ecr:GetAuthorizationToken"], "*"),
-            allow(["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"], repository["repositoryArn"]),
+            allow(["s3:GetObject"], f"arn:{self.partition}:s3:::{self.package_bucket}/releases/*"),
             allow(["secretsmanager:GetSecretValue"], secret_arn),
             allow(["logs:DescribeLogGroups"], f"{logs_arn_prefix}*"),
             allow(["logs:CreateLogGroup", "logs:DescribeLogStreams", "logs:PutResourcePolicy"], runtime_logs),
@@ -252,13 +255,22 @@ class PortfolioDeployment:
 
         return wait_until(label, check)
 
-    def deploy_runtime(self, image_uri, role_arn, secret_arn, model):
-        runtime_environment = {"AGENTCORE_OPENROUTER_SECRET_ID": secret_arn}
+    def deploy_runtime(self, package_key, role_arn, secret_arn, model):
+        runtime_environment = {
+            "AGENTCORE_OPENROUTER_SECRET_ID": secret_arn,
+            "AGENTCORE_HOST": "0.0.0.0",
+        }
         if model:
             runtime_environment["OPENROUTER_MODEL"] = model
 
         runtime_options = {
-            "agentRuntimeArtifact": {"containerConfiguration": {"containerUri": image_uri}},
+            "agentRuntimeArtifact": {
+                "codeConfiguration": {
+                    "code": {"s3": {"bucket": self.package_bucket, "prefix": package_key}},
+                    "runtime": "PYTHON_3_12",
+                    "entryPoint": ["main.py"],
+                },
+            },
             "roleArn": role_arn,
             "networkConfiguration": {"networkMode": "PUBLIC"},
             "protocolConfiguration": {"serverProtocol": "HTTP", "port": 8080},
@@ -356,10 +368,11 @@ class PortfolioDeployment:
         print(f"Endpoint {ENDPOINT}: READY on version {endpoint['liveVersion']}")
         return endpoint
 
-    def deploy_chocnut(self, repository, image_uri, secret_name, *, model=""):
+    def deploy_chocnut(self, agent_zip, secret_name, *, model=""):
         secret_arn = self.openrouter_secret(secret_name)
-        role_arn = self.runtime_role(repository, secret_arn)
-        runtime = self.deploy_runtime(image_uri, role_arn, secret_arn, model)
+        package_key = self.upload_package(agent_zip)
+        role_arn = self.runtime_role(secret_arn)
+        runtime = self.deploy_runtime(package_key, role_arn, secret_arn, model)
         endpoint = self.release_endpoint(runtime)
         print(f"AgentCore runtime: {runtime['agentRuntimeArn']} (version {runtime['agentRuntimeVersion']})")
         return runtime, endpoint
@@ -416,12 +429,13 @@ class PortfolioDeployment:
         )
         return self.web_stack()
 
-    def deploy_website(self, web_image, runtime, endpoint):
+    def deploy_website(self, web_zip, runtime, endpoint):
         with ZipFile(self.bundle) as source:
             web_template = json.loads(source.read("deploy/web-lambda.json"))
 
         parameters = {
-            "WebImage": web_image,
+            "PackageBucket": self.package_bucket,
+            "WebPackageKey": self.upload_package(web_zip),
             "AgentRuntimeArn": runtime["agentRuntimeArn"],
             "AgentEndpointArn": endpoint["agentRuntimeEndpointArn"],
             "AgentEndpoint": ENDPOINT,
@@ -448,17 +462,21 @@ class PortfolioDeployment:
                 raise RuntimeError("The audio range request did not return the requested bytes.")
             print("206 /song.mp3")
 
-    def record_release(self, site_url, web_image, agent_image, runtime):
+    def record_release(self, site_url, runtime):
+        web_parameters = {
+            item["ParameterKey"]: item["ParameterValue"] for item in self.web_stack()["Parameters"]
+        }
+        agent_package = runtime["agentRuntimeArtifact"]["codeConfiguration"]["code"]["s3"]
         release_file = self.artifacts / f"{self.record_name}-release.json"
         release = {
             "git_revision": self.revision,
             "origin": site_url,
             "web_stack": WEB_STACK,
-            "web_image": web_image,
+            "web_package": f"s3://{self.package_bucket}/{web_parameters['WebPackageKey']}",
             "runtime_arn": runtime["agentRuntimeArn"],
             "endpoint": ENDPOINT,
             "runtime_version": runtime["agentRuntimeVersion"],
-            "image": agent_image,
+            "agent_package": f"s3://{agent_package['bucket']}/{agent_package['prefix']}",
         }
         release_file.write_text(json.dumps(release, indent=2) + "\n", encoding="utf-8")
         print(f"Release identifiers: {release_file}")

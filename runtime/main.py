@@ -1,4 +1,4 @@
-"""Launcher shared by the local AgentCore SDK and the AWS runtime container."""
+"""Launcher shared by the local AgentCore SDK and the AWS runtime."""
 
 import os
 

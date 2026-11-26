@@ -85,7 +85,11 @@ class DynamoRateLimiter:
 
 def client_address(request: Request) -> str:
     address = request.client.host if request.client else "unknown"
-    if os.getenv("AWS_LAMBDA_FUNCTION_NAME") and address == "127.0.0.1":
+    if (
+        os.getenv("AWS_LAMBDA_FUNCTION_NAME")
+        and address == "127.0.0.1"
+        and "aws.event" not in request.scope
+    ):
         # The Lambda Web Adapter replaces this header and connects over loopback.
         try:
             context = json.loads(request.headers.get("x-amzn-request-context", ""))

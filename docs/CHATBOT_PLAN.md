@@ -77,8 +77,8 @@ The app requests routing with data collection denied and provider fallback
 disabled. Check that the configured account can route requests with those
 settings. [OpenRouter routing and privacy controls](https://openrouter.ai/docs/guides/routing/provider-selection)
 
-The Lambda website rate-limits by the source address the function URL passes
-to the Lambda Web Adapter. DynamoDB shares the counter across function
+The Lambda website rate-limits by the source address in the function URL event.
+Mangum passes that address to FastAPI. DynamoDB shares the counter across function
 instances. Verify in staging that separate visitors have separate quotas and
 client-supplied forwarding headers do not affect the quota. Local development
 uses the client address from Uvicorn and a process-local counter.

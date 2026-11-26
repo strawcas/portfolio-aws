@@ -2,7 +2,8 @@
   "AWSTemplateFormatVersion": "2010-09-09",
   "Description": "Portfolio staging website on AWS Lambda",
   "Parameters": {
-    "WebImage": { "Type": "String" },
+    "PackageBucket": { "Type": "String" },
+    "WebPackageKey": { "Type": "String" },
     "AgentRuntimeArn": { "Type": "String" },
     "AgentEndpointArn": { "Type": "String" },
     "AgentEndpoint": { "Type": "String" }
@@ -65,8 +66,13 @@
       "DependsOn": "WebLogs",
       "Properties": {
         "FunctionName": { "Ref": "AWS::StackName" },
-        "PackageType": "Image",
-        "Code": { "ImageUri": { "Ref": "WebImage" } },
+        "PackageType": "Zip",
+        "Runtime": "python3.12",
+        "Handler": "backend.lambda_handler.handler",
+        "Code": {
+          "S3Bucket": { "Ref": "PackageBucket" },
+          "S3Key": { "Ref": "WebPackageKey" }
+        },
         "Architectures": ["x86_64"],
         "MemorySize": 512,
         "Timeout": 45,

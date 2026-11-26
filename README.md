@@ -110,7 +110,7 @@ profiles, or résumé URL used in the header and footer. Put résumé files unde
 `public/` and use the corresponding root-relative URL. Rebuild and redeploy the
 container to publish changes to the catalog or contact details.
 
-## Docker and AWS Lambda
+## Docker for local testing
 
 ```bash
 docker build -t portfolio-web:local .
@@ -120,7 +120,9 @@ docker run --rm -p 127.0.0.1:8000:8000 portfolio-web:local
 The image serves Uvicorn on port 8000. Set `PORTFOLIO_BASE_URL` to the running
 image's origin and run `npm run test:browser`. [Local health endpoint](http://127.0.0.1:8000/healthz)
 
-For staging, build the Dockerfile's `lambda` target for the website and the
-AgentCore image for Chocnut from the same Git revision. The AWS notebook
-publishes both images, deploys the Lambda website, and prints its HTTPS URL.
+## Deploy to AWS
+
+The AWS notebook uses npm and uv to build a ZIP for the Lambda website and a
+ZIP for Chocnut on AgentCore from the same Git revision. It uploads them to a
+private S3 bucket, deploys both services, and prints the website's HTTPS URL.
 [AWS deployment notebook](labs/aws_deployment.ipynb) · [Deployment and rollback](docs/MIGRATION_DEPLOYMENT.md)

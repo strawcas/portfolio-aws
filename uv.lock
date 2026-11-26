@@ -299,6 +299,7 @@ dependencies = [
     { name = "boto3" },
     { name = "fastapi" },
     { name = "httpx2" },
+    { name = "mangum" },
     { name = "pydantic" },
     { name = "uvicorn" },
 ]
@@ -331,6 +332,7 @@ requires-dist = [
     { name = "langchain-openrouter", marker = "extra == 'agent'", specifier = ">=0.3.0" },
     { name = "langgraph", marker = "extra == 'agent'", specifier = ">=1.2.24" },
     { name = "langsmith", marker = "extra == 'agent'", specifier = ">=0.16.2" },
+    { name = "mangum", specifier = ">=0.22.0" },
     { name = "openrouter", marker = "extra == 'agent'", specifier = ">=1.3.211" },
     { name = "pydantic" },
     { name = "uvicorn" },
@@ -502,6 +504,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/bb/6b/83233750eaa407df7d1c14df1fd0ed3be866fac5d185d7f879aa434b6b2f/langsmith-0.16.2.tar.gz", hash = "sha256:991592265e5ae7087d5ce0b77545ea593f0e4648e8f23178b12bb44be4ac3f96", size = 5128033, upload-time = "2026-11-24T15:03:07.309Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e6/1f/019524e293177be400f4f2e35c757e633763020e8d5dead75729b93a276a/langsmith-0.16.2-py3-none-any.whl", hash = "sha256:9553b6fa4d7520d4a0e597ffa2630002b3d5878248baa815917dab2d3e89bc4c", size = 1041005, upload-time = "2026-11-24T15:03:05.057Z" },
+]
+
+[[package]]
+name = "mangum"
+version = "0.22.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/82/c8/1579c705908d02a4526a748e8d0f0419151d4498c59033840f5df3a14822/mangum-0.22.0.tar.gz", hash = "sha256:701936891aaed8ed66479b871c2bda87ba288fd01c7d5dd6ba6c8e9ba1c239d1", size = 118290, upload-time = "2026-08-22T12:54:48.396Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ca/a2/21ee5d457ae79a2587ff0d4652990670b7cac84ba0eaab6e6865a3bd2515/mangum-0.22.0-py3-none-any.whl", hash = "sha256:a0595e3cc7a8091b22d8b3997bab5b2ad6aae7a5e40865e19c2015f5c959a93b", size = 17143, upload-time = "2026-08-22T12:54:46.924Z" },
 ]
 
 [[package]]

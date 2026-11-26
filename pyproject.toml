@@ -6,6 +6,7 @@ dependencies = [
     "boto3>=1.44.12",
     "fastapi",
     "httpx2",
+    "mangum>=0.22.0",
     "pydantic",
     "uvicorn",
 ]
