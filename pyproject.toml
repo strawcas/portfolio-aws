@@ -1,0 +1,31 @@
+[project]
+name = "joseph-castro-portfolio"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "boto3>=1.44.12",
+    "fastapi",
+    "httpx2",
+    "pydantic",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+agent = [
+    "bedrock-agentcore>=1.28.0",
+    "httpx>=0.28.1",
+    "langchain-core>=1.8.5",
+    "langchain-openrouter>=0.3.0",
+    "langgraph>=1.2.24",
+    "langsmith>=0.16.2",
+    "openrouter>=1.3.211",
+]
+
+[dependency-groups]
+dev = [
+    "beautifulsoup4",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

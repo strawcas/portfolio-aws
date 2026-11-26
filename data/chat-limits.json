@@ -1,0 +1,7 @@
+{
+    "messages": 16,
+    "inputChars": 4000,
+    "replyChars": 2400,
+    "historyChars": 12000,
+    "requestBytes": 81920
+}
