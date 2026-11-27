@@ -52,7 +52,8 @@ Add `OPENROUTER_API_KEY` to your untracked `.env` file before starting
 `npm run dev`. Chocnut loads that file at startup. `OPENROUTER_MODEL` is optional
 and defaults to `openai/gpt-6-luna`. Open
 [Chocnut locally](http://127.0.0.1:5173/chat) and ask which project uses LangGraph.
-Follow up with “Was that a course project?”, then reload and try **Clear chat**.
+Follow up with “Was that a course project?”, then reload to check that the
+conversation persists.
 The launcher and the full page share bounded history in browser-tab storage.
 FastAPI sends each turn over loopback to the SDK's `/invocations` endpoint.
 

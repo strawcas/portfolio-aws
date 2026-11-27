@@ -126,7 +126,6 @@
 }
 
 .chat-header,
-.chat-privacy,
 .chat-footer form {
     display: flex;
     align-items: center;
@@ -152,7 +151,6 @@
 }
 
 .chat-subtitle,
-.chat-privacy p,
 .chat-status {
     color: var(--portfolio-muted);
     font-size: 0.75rem;
@@ -242,16 +240,9 @@
     outline-color: var(--portfolio-text);
 }
 
-.chat-send:disabled,
-.chat-action:disabled {
+.chat-send:disabled {
     opacity: 0.5;
     cursor: default;
-}
-
-.chat-privacy {
-    justify-content: space-between;
-    margin-top: 0.35rem;
-    line-height: 1.35;
 }
 
 @media (min-width: 40rem) {

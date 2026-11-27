@@ -30,7 +30,6 @@ export function ChatProvider({ children }) {
     const [ready, setReady] = useState(false);
     const [pending, setPending] = useState(false);
     const [error, setError] = useState("");
-    const [status, setStatus] = useState("");
     const active = useRef(null);
 
     useEffect(() => {
@@ -41,17 +40,6 @@ export function ChatProvider({ children }) {
             active.current = null;
         };
     }, []);
-
-    function clear() {
-        active.current?.abort();
-        active.current = null;
-        setPending(false);
-        setMessages([]);
-        saveHistory([]);
-        setDraft("");
-        setError("");
-        setStatus("Chat cleared.");
-    }
 
     async function send() {
         const message = { role: "user", text: draft.trim() };
@@ -73,7 +61,6 @@ export function ChatProvider({ children }) {
         setDraft("");
         setError("");
         setPending(true);
-        setStatus("Thinking…");
         try {
             const result = await fetch("/api/chat", {
                 method: "POST",
@@ -105,7 +92,6 @@ export function ChatProvider({ children }) {
             if (active.current === request) {
                 active.current = null;
                 setPending(false);
-                setStatus("");
             }
         }
     }
@@ -117,10 +103,8 @@ export function ChatProvider({ children }) {
                 draft,
                 setDraft,
                 pending,
-                status,
                 error,
                 ready,
-                clear,
                 send,
             }}
         >
@@ -136,17 +120,8 @@ export function ChatPanel({
     onClose,
     inputRef,
 }) {
-    const {
-        messages,
-        draft,
-        setDraft,
-        pending,
-        status,
-        error,
-        ready,
-        clear,
-        send,
-    } = useContext(Conversation);
+    const { messages, draft, setDraft, pending, error, ready, send } =
+        useContext(Conversation);
     const inputId = useId();
     const scroll = useRef(null);
     const input = useRef(null);
@@ -156,7 +131,7 @@ export function ChatPanel({
     useEffect(() => {
         if (open)
             scroll.current.scrollTop = scroll.current.scrollHeight;
-    }, [messages, status, error, open]);
+    }, [messages, pending, error, open]);
 
     const contents = (
         <>
@@ -231,7 +206,7 @@ export function ChatPanel({
                     ))}
                 </div>
                 <p className="chat-status" role="status">
-                    {status}
+                    {pending ? "Thinking…" : ""}
                 </p>
                 <p className="chat-error" role="alert">
                     {error}
@@ -274,26 +249,6 @@ export function ChatPanel({
                         />
                     </button>
                 </form>
-                <div className="chat-privacy">
-                    <p>
-                        Chat history stays in this browser tab for the
-                        session. Recent messages go to OpenRouter and
-                        the model provider for replies. Use Clear chat
-                        to remove the local history. Please skip
-                        sensitive details.
-                    </p>
-                    <button
-                        type="button"
-                        className="chat-action"
-                        disabled={!ready}
-                        onClick={() => {
-                            clear();
-                            field.current.focus();
-                        }}
-                    >
-                        Clear chat
-                    </button>
-                </div>
             </footer>
         </>
     );

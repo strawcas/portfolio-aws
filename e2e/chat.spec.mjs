@@ -36,9 +36,12 @@ test("launcher supports keyboard focus and keeps context on the full page", asyn
     await expect(dialog).toBeHidden();
     await expect(launcher).toBeFocused();
     await launcher.click();
+    await expect(dialog.getByText(/Chat history stays/)).toHaveCount(
+        0,
+    );
     await expect(
-        dialog.getByText(/OpenRouter and the model provider/),
-    ).toBeVisible();
+        dialog.getByRole("button", { name: /^Clear( chat)?$/i }),
+    ).toHaveCount(0);
     await send(page, "Which project uses LangGraph?");
     await expect(dialog.getByRole("log")).toContainText(
         "UnderCover uses LangGraph.",
@@ -56,6 +59,13 @@ test("launcher supports keyboard focus and keeps context on the full page", asyn
     await expect(
         page.getByRole("heading", { name: "Chocnut" }),
     ).toBeVisible();
+    const fullChat = page.getByRole("main");
+    await expect(
+        fullChat.getByText(/Chat history stays/),
+    ).toHaveCount(0);
+    await expect(
+        fullChat.getByRole("button", { name: /^Clear( chat)?$/i }),
+    ).toHaveCount(0);
     await send(page, "Was that a course project?");
     await expect(page.getByRole("log")).toContainText(
         "It is a course prototype.",
@@ -72,61 +82,43 @@ test("launcher supports keyboard focus and keeps context on the full page", asyn
     await newTab.close();
 });
 
-test("chat fits mobile and clearing discards a pending request", async ({
+test("mobile chat keeps the composer in view while waiting for a reply", async ({
     page,
 }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     let releaseReply;
-    let observeRequest;
     const replyGate = new Promise((resolve) => {
         releaseReply = resolve;
     });
-    const requestSeen = new Promise((resolve) => {
-        observeRequest = resolve;
-    });
     await page.route(endpoint, async (route) => {
-        observeRequest();
         await replyGate;
-        await route
-            .fulfill({ json: { reply: "Stale reply" } })
-            .catch(() => {});
+        await route.fulfill({ json: { reply: "Here's a project." } });
     });
     await page.goto("/projects");
     await page.getByRole("button", { name: launcherName }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeInViewport({ ratio: 1 });
-    await expect(
-        dialog.getByRole("button", { name: "Clear chat" }),
-    ).toBeInViewport({ ratio: 1 });
-    await send(page, "Can you list his projects?");
-    await requestSeen;
-    await expect(dialog.getByRole("status")).toHaveText("Thinking…");
-    await expect(
-        dialog.getByRole("button", { name: "Send message" }),
-    ).toBeDisabled();
-
-    await dialog.getByRole("button", { name: "Clear chat" }).click();
-    releaseReply();
-    await expect(dialog.getByRole("textbox")).toBeFocused();
-    await expect(dialog.getByRole("log")).toBeEmpty();
-    await expect(dialog.getByRole("status")).toHaveText(
-        "Chat cleared.",
+    const input = dialog.getByRole("textbox");
+    const sendButton = dialog.getByRole("button", {
+        name: "Send message",
+    });
+    const status = dialog.getByRole("status");
+    try {
+        await send(page, "Can you list his projects?");
+        await expect(status).toHaveText("Thinking…");
+        await expect(input).toBeInViewport({ ratio: 1 });
+        await expect(sendButton).toBeInViewport({ ratio: 1 });
+        await input.fill("Tell me about that project.");
+        await expect(sendButton).toBeDisabled();
+    } finally {
+        releaseReply();
+    }
+    await expect(dialog.getByRole("log")).toContainText(
+        "Here's a project.",
     );
-    expect(
-        await page.evaluate(
-            (key) => sessionStorage.getItem(key),
-            storageKey,
-        ),
-    ).toBeNull();
-    await page.reload();
-    await page.getByRole("button", { name: launcherName }).click();
-    await expect(dialog.getByRole("log")).toBeEmpty();
-    await dialog
-        .getByRole("link", { name: "Open full chat" })
-        .click();
-    await expect(
-        page.getByRole("button", { name: "Clear chat" }),
-    ).toBeInViewport({ ratio: 1 });
+    await expect(status).toBeEmpty();
+    await expect(input).toBeFocused();
+    await expect(sendButton).toBeEnabled();
 });
 
 test("invalid history is discarded and browser storage can be disabled", async ({

@@ -45,6 +45,4 @@ test("browser sends both chat turns through FastAPI and the AgentCore SDK", asyn
 
     await page.reload();
     await expect(replies).toHaveCount(2);
-    await page.getByRole("button", { name: "Clear chat" }).click();
-    await expect(page.getByRole("log")).toBeEmpty();
 });
