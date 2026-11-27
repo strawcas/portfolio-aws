@@ -50,11 +50,11 @@ The screenshots and inventories are saved to `.portfolio-checks/`.
 
 Add `OPENROUTER_API_KEY` to your untracked `.env` file before starting
 `npm run dev`. Chocnut loads that file at startup. `OPENROUTER_MODEL` is optional
-and defaults to `openai/gpt-6-luna`. Open
-[Chocnut locally](http://127.0.0.1:5173/chat) and ask which project uses LangGraph.
+and defaults to `openai/gpt-6-luna`. Open the [local portfolio](http://127.0.0.1:5173/),
+click Chocnut in the bottom corner, and ask which project uses LangGraph.
 Follow up with “Was that a course project?”, then reload to check that the
 conversation persists.
-The launcher and the full page share bounded history in browser-tab storage.
+Chocnut keeps bounded history in browser-tab storage.
 FastAPI sends each turn over loopback to the SDK's `/invocations` endpoint.
 
 The portfolio and agent use the same `data/` directory. Edit

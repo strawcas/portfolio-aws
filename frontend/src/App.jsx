@@ -107,7 +107,7 @@ export default function App({ initialPath }) {
                 <Page />
             </div>
             <MusicPlayer ready={ready} />
-            <ChatLauncher visible={ready && path !== "/chat"} />
+            <ChatLauncher visible={ready} />
         </ChatProvider>
     );
 }

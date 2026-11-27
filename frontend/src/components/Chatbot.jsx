@@ -113,27 +113,18 @@ export function ChatProvider({ children }) {
     );
 }
 
-export function ChatPanel({
-    standalone = false,
-    titleId,
-    open = true,
-    onClose,
-    inputRef,
-}) {
+function ChatPanel({ titleId, open, onClose, inputRef }) {
     const { messages, draft, setDraft, pending, error, ready, send } =
         useContext(Conversation);
     const inputId = useId();
     const scroll = useRef(null);
-    const input = useRef(null);
-    const field = inputRef ?? input;
-    const Title = standalone ? "h1" : "p";
 
     useEffect(() => {
         if (open)
             scroll.current.scrollTop = scroll.current.scrollHeight;
     }, [messages, pending, error, open]);
 
-    const contents = (
+    return (
         <>
             <header className="chat-header">
                 <img
@@ -143,35 +134,24 @@ export function ChatPanel({
                     alt=""
                 />
                 <div className="chat-identity">
-                    <Title className="chat-title" id={titleId}>
+                    <p className="chat-title" id={titleId}>
                         Chocnut
-                    </Title>
+                    </p>
                     <p className="chat-subtitle">
                         Joseph&apos;s portfolio agent
                     </p>
                 </div>
-                {!standalone && (
-                    <>
-                        <a
-                            href="/chat"
-                            aria-label="Open full chat"
-                            className="chat-action"
-                        >
-                            Full chat
-                        </a>
-                        <button
-                            type="button"
-                            className="chat-action chat-icon"
-                            aria-label="Close chat"
-                            onClick={onClose}
-                        >
-                            <HiMiniXMark
-                                className="size-5"
-                                aria-hidden="true"
-                            />
-                        </button>
-                    </>
-                )}
+                <button
+                    type="button"
+                    className="chat-close chat-icon"
+                    aria-label="Close chat"
+                    onClick={onClose}
+                >
+                    <HiMiniXMark
+                        className="size-5"
+                        aria-hidden="true"
+                    />
+                </button>
             </header>
             <div
                 className="chat-scroll"
@@ -216,7 +196,7 @@ export function ChatPanel({
                 <form
                     onSubmit={(event) => {
                         event.preventDefault();
-                        field.current.focus();
+                        inputRef.current.focus();
                         void send();
                     }}
                 >
@@ -224,7 +204,7 @@ export function ChatPanel({
                         Your message
                     </label>
                     <input
-                        ref={field}
+                        ref={inputRef}
                         type="text"
                         id={inputId}
                         placeholder="Ask about Joseph's work"
@@ -252,11 +232,6 @@ export function ChatPanel({
             </footer>
         </>
     );
-    return standalone ? (
-        <div className="chat-panel">{contents}</div>
-    ) : (
-        contents
-    );
 }
 
 export function ChatLauncher({ visible }) {
@@ -269,9 +244,8 @@ export function ChatLauncher({ visible }) {
     const titleId = useId();
 
     useEffect(() => {
-        if (!visible) setOpen(false);
-        else if (open) input.current.focus({ preventScroll: true });
-    }, [open, visible]);
+        if (open) input.current.focus({ preventScroll: true });
+    }, [open]);
 
     useEffect(() => {
         if (!visible || hasOpened || greeting >= greetings.length)
@@ -305,7 +279,7 @@ export function ChatLauncher({ visible }) {
             }}
         >
             <div
-                className="chat-panel chat-dialog"
+                className="chat-dialog"
                 id={dialogId}
                 role="dialog"
                 aria-labelledby={titleId}

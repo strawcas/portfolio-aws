@@ -4,6 +4,10 @@ const endpoint = "**/api/chat";
 const storageKey = "chocnut:chat:v1";
 const launcherName = "Open Chocnut's chat";
 
+async function openChat(page) {
+    await page.getByRole("button", { name: launcherName }).click();
+}
+
 async function send(page, text) {
     await page
         .getByRole("textbox", { name: "Your message" })
@@ -11,7 +15,7 @@ async function send(page, text) {
     await page.getByRole("button", { name: "Send message" }).click();
 }
 
-test("launcher supports keyboard focus and keeps context on the full page", async ({
+test("launcher supports keyboard focus and keeps context across pages", async ({
     page,
 }) => {
     const requests = [];
@@ -42,6 +46,9 @@ test("launcher supports keyboard focus and keeps context on the full page", asyn
     await expect(
         dialog.getByRole("button", { name: /^Clear( chat)?$/i }),
     ).toHaveCount(0);
+    await expect(
+        dialog.getByRole("link", { name: /full chat/i }),
+    ).toHaveCount(0);
     await send(page, "Which project uses LangGraph?");
     await expect(dialog.getByRole("log")).toContainText(
         "UnderCover uses LangGraph.",
@@ -52,22 +59,17 @@ test("launcher supports keyboard focus and keeps context on the full page", asyn
     await expect(dialog.getByRole("log")).toContainText(
         "UnderCover uses LangGraph.",
     );
-    await dialog
-        .getByRole("link", { name: "Open full chat" })
+    await dialog.getByRole("button", { name: "Close chat" }).click();
+    await page
+        .getByRole("link", { name: "View all projects" })
         .click();
-    await expect(page).toHaveURL(/\/chat$/);
-    await expect(
-        page.getByRole("heading", { name: "Chocnut" }),
-    ).toBeVisible();
-    const fullChat = page.getByRole("main");
-    await expect(
-        fullChat.getByText(/Chat history stays/),
-    ).toHaveCount(0);
-    await expect(
-        fullChat.getByRole("button", { name: /^Clear( chat)?$/i }),
-    ).toHaveCount(0);
+    await expect(page).toHaveURL(/\/projects$/);
+    await openChat(page);
+    await expect(dialog.getByRole("log")).toContainText(
+        "UnderCover uses LangGraph.",
+    );
     await send(page, "Was that a course project?");
-    await expect(page.getByRole("log")).toContainText(
+    await expect(dialog.getByRole("log")).toContainText(
         "It is a course prototype.",
     );
     expect(requests[1]).toEqual([
@@ -77,7 +79,8 @@ test("launcher supports keyboard focus and keeps context on the full page", asyn
     ]);
 
     const newTab = await page.context().newPage();
-    await newTab.goto("/chat");
+    await newTab.goto("/projects");
+    await openChat(newTab);
     await expect(newTab.getByRole("log")).toBeEmpty();
     await newTab.close();
 });
@@ -95,7 +98,7 @@ test("mobile chat keeps the composer in view while waiting for a reply", async (
         await route.fulfill({ json: { reply: "Here's a project." } });
     });
     await page.goto("/projects");
-    await page.getByRole("button", { name: launcherName }).click();
+    await openChat(page);
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeInViewport({ ratio: 1 });
     const input = dialog.getByRole("textbox");
@@ -124,7 +127,7 @@ test("mobile chat keeps the composer in view while waiting for a reply", async (
 test("invalid history is discarded and browser storage can be disabled", async ({
     page,
 }) => {
-    await page.goto("/chat");
+    await page.goto("/");
     for (const invalid of [
         "{",
         JSON.stringify([{ role: "system", text: "bad" }]),
@@ -134,6 +137,7 @@ test("invalid history is discarded and browser storage can be disabled", async (
             [storageKey, invalid],
         );
         await page.reload();
+        await openChat(page);
         await expect(page.getByRole("log")).toBeEmpty();
         expect(
             await page.evaluate(
@@ -155,18 +159,20 @@ test("invalid history is discarded and browser storage can be disabled", async (
         }),
     );
     await page.reload();
+    await openChat(page);
     await send(page, "Hello");
     await expect(page.getByRole("log")).toContainText(
         "Chocnut can still reply.",
     );
     await page.reload();
+    await openChat(page);
     await expect(page.getByRole("log")).toBeEmpty();
 });
 
 test("old turns are trimmed and provider content renders as text", async ({
     page,
 }) => {
-    await page.goto("/chat");
+    await page.goto("/");
     const seed = Array.from({ length: 4 }, (_, index) => [
         {
             role: "user",
@@ -180,6 +186,7 @@ test("old turns are trimmed and provider content renders as text", async ({
         [storageKey, seed],
     );
     await page.reload();
+    await openChat(page);
     await expect(page.getByRole("log")).toContainText("Question 0");
     let sent;
     const rawReply =
@@ -211,7 +218,8 @@ test("chat shows a friendly error and allows another message", async ({
             json: { error: "raw provider failure" },
         }),
     );
-    await page.goto("/chat");
+    await page.goto("/");
+    await openChat(page);
     await send(page, "Hello");
     await expect(page.getByRole("alert")).toHaveText(
         /couldn't reply/,

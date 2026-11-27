@@ -23,13 +23,7 @@ try {
         colorScheme: "dark",
     });
     page.setDefaultNavigationTimeout(90000);
-    for (const route of [
-        "/",
-        "/projects",
-        "/chat",
-        "/sphere",
-        "/testing",
-    ]) {
+    for (const route of ["/", "/projects", "/sphere", "/testing"]) {
         await page.setViewportSize({ width: 1440, height: 900 });
         const response = await page.goto(route);
         await page.evaluate(() =>
@@ -89,7 +83,6 @@ try {
         for (const [route, name] of [
             ["/", "home"],
             ["/projects", "projects"],
-            ["/chat", "chat"],
         ]) {
             await page.goto(route);
             await page.evaluate(async () => {

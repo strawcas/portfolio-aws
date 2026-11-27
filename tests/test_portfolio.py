@@ -36,12 +36,6 @@ def parse_page(client, path):
             "A collection of web, mobile, and full-stack projects by Joseph Gabriel Castro.",
             "All projects.",
         ),
-        (
-            "/chat",
-            "Chocnut | Joseph Gabriel Castro",
-            "Ask Chocnut about Joseph's projects, skills, and experience.",
-            "Chocnut",
-        ),
         ("/sphere", SITE_TITLE, SITE_DESCRIPTION, None),
         ("/testing", SITE_TITLE, SITE_DESCRIPTION, None),
     ],
@@ -65,6 +59,7 @@ def test_home_sections_and_links(client):
         "skills",
         "experience",
         "projects",
+        "education",
         "about",
         "contact",
     ]
@@ -183,6 +178,7 @@ def test_health_and_missing_paths(client):
     assert (response.status_code, response.text) == (200, "ok")
     for path in (
         "/missing",
+        "/chat",
         "/missing.png",
         "/static/nonexistent.css",
         "/static/..%2fmain.py",

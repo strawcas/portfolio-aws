@@ -489,7 +489,7 @@ class PortfolioDeployment:
         ).rstrip("/")
 
     def check_website(self, site_url):
-        for route in ("/healthz", "/", "/projects", "/chat", "/sphere", "/testing"):
+        for route in ("/healthz", "/", "/projects", "/sphere", "/testing"):
             url = f"{site_url}{route}"
             with urlopen(url, timeout=60) as result:
                 if result.status != 200 or result.url != url:

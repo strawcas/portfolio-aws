@@ -33,7 +33,7 @@ def event(path, *, headers=None, method="GET", body=None, source_ip="203.0.113.1
     }
 
 
-@pytest.mark.parametrize("path", ["/healthz", "/", "/projects", "/chat", "/sphere", "/testing"])
+@pytest.mark.parametrize("path", ["/healthz", "/", "/projects", "/sphere", "/testing"])
 def test_function_url_serves_portfolio(path):
     response = handler(event(path), {})
     assert response["statusCode"] == 200

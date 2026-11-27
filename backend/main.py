@@ -61,7 +61,7 @@ def create_app(
 
         return serve
 
-    for route in ("/", "/projects", "/chat", "/sphere", "/testing"):
+    for route in ("/", "/projects", "/sphere", "/testing"):
         name = route.strip("/") or "index"
         app.add_api_route(
             route, page(f"{name}.html"), methods=["GET", "HEAD"], name=name

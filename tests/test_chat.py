@@ -161,8 +161,6 @@ def test_misconfigured_agent_does_not_disable_portfolio(monkeypatch):
     monkeypatch.setenv("PORTFOLIO_AGENT_MODE", "unconfigured")
     with TestClient(create_app()) as client:
         assert client.get("/").status_code == 200
-        assert client.get("/chat").status_code == 200
-        assert client.head("/chat").status_code == 200
         response = client.post("/api/chat", json={"messages": [QUESTION]})
     assert response.status_code == 503
     assert response.json() == {"error": chat.UNAVAILABLE}

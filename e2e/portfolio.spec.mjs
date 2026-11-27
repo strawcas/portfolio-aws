@@ -4,7 +4,7 @@ import { extname } from "node:path";
 
 const playerName = /trees for the wood by Amie Blu/;
 
-test("all five direct visits hydrate without errors or framework assets", async ({
+test("all portfolio pages hydrate without errors or framework assets", async ({
     page,
 }) => {
     const errors = [];
@@ -15,13 +15,7 @@ test("all five direct visits hydrate without errors or framework assets", async 
             retiredRequests.push(request.url());
         }
     });
-    for (const route of [
-        "/",
-        "/projects",
-        "/chat",
-        "/sphere",
-        "/testing",
-    ]) {
+    for (const route of ["/", "/projects", "/sphere", "/testing"]) {
         await page.goto(route);
         await expect(
             page.getByRole("button", { name: playerName }),
@@ -37,7 +31,6 @@ test("the deployed URLs, font files, and audio range response are available", as
     for (const route of [
         "/",
         "/projects",
-        "/chat",
         "/sphere",
         "/testing",
         "/healthz",
@@ -47,6 +40,7 @@ test("the deployed URLs, font files, and audio range response are available", as
     }
     expect(await (await request.get("/healthz")).text()).toBe("ok");
     expect((await request.get("/missing")).status()).toBe(404);
+    expect((await request.get("/chat")).status()).toBe(404);
     expect((await request.get("/_next/static/app.js")).status()).toBe(
         404,
     );
