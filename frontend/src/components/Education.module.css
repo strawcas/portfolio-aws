@@ -1,0 +1,119 @@
+.section {
+    padding: 20px 32px clamp(52px, 7vw, 88px);
+    background: var(--portfolio-background);
+    color: var(--portfolio-text);
+    font-family: var(--font-geist-sans), sans-serif;
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.heading {
+    margin-bottom: clamp(24px, 4vw, 40px);
+    font-size: clamp(38px, 5.5vw, 60px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.06em;
+}
+
+.heading span {
+    color: var(--portfolio-accent);
+}
+
+.entries {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 16px;
+}
+
+.entry {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(20px, 3.5vw, 36px);
+    border: 1px solid #ffffff1c;
+    border-radius: 18px;
+    background: var(--portfolio-surface);
+}
+
+.label {
+    margin-bottom: 14px;
+    color: var(--portfolio-accent);
+    font:
+        11px var(--font-geist-mono),
+        monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.entry h3 {
+    font-size: clamp(21px, 2.5vw, 29px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.meta {
+    margin: 10px 0 12px;
+    color: var(--portfolio-muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.honor,
+.links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--portfolio-text-soft);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.honor {
+    margin-top: auto;
+}
+
+.honor svg,
+.links svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 22px;
+    margin-top: auto;
+}
+
+.links a {
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--portfolio-accent-rgb) / 0.5);
+    text-underline-offset: 4px;
+}
+
+.links a:hover {
+    color: var(--portfolio-text);
+    text-decoration-color: currentColor;
+}
+
+.links a:focus-visible {
+    outline: 2px solid var(--portfolio-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+@media (max-width: 680px) {
+    .section {
+        padding-inline: 24px;
+    }
+
+    .entries {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

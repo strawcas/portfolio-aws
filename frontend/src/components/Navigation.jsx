@@ -6,6 +6,7 @@ const links = [
         isVisibleSmall: true,
     },
     { href: "#projects", label: "PROJECTS", isVisibleSmall: true },
+    { href: "#education", label: "EDUCATION", isVisibleSmall: true },
     { href: "#about", label: "ABOUT-ME", isVisibleSmall: true },
     { href: "#contact", label: "CONTACT", isVisibleSmall: true },
 ];
