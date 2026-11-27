@@ -1,6 +1,7 @@
 import {
     HiArrowUpRight,
     HiOutlineAcademicCap,
+    HiOutlineCheckBadge,
 } from "react-icons/hi2";
 import styles from "./Education.module.css";
 
@@ -16,80 +17,73 @@ export default function Education() {
                     Education <span>&amp; training.</span>
                 </h2>
 
-                <div className={styles.entries}>
-                    <article
-                        className={styles.entry}
-                        aria-labelledby="degree-title"
-                    >
-                        <time
-                            className={styles.period}
-                            dateTime="2026"
-                        >
-                            <span className={styles.year}>2026</span>
-                        </time>
-                        <div className={styles.details}>
-                            <p className={styles.provider}>
-                                Tarlac State University
-                            </p>
-                            <h3 id="degree-title">
-                                Bachelor of Science in Computer
-                                Science
-                            </h3>
-                            <p className={styles.honor}>
-                                <HiOutlineAcademicCap aria-hidden="true" />
-                                Cum Laude
-                            </p>
-                        </div>
-                    </article>
+                <article
+                    className={styles.entry}
+                    aria-labelledby="degree-title"
+                >
+                    <header className={styles.entryHeader}>
+                        <p className={styles.provider}>
+                            <HiOutlineAcademicCap aria-hidden="true" />
+                            <span>Tarlac State University</span>
+                        </p>
+                        <p className={styles.period}>
+                            <time dateTime="2022">2022</time>–
+                            <time dateTime="2026">2026</time>
+                        </p>
+                    </header>
+                    <h3 id="degree-title">
+                        Bachelor of Science in Computer Science
+                    </h3>
+                    <p className={styles.honor}>Cum Laude</p>
+                </article>
 
-                    <article
-                        className={styles.entry}
-                        aria-labelledby="course-title"
-                    >
+                <article
+                    className={styles.entry}
+                    aria-labelledby="course-title"
+                >
+                    <header className={styles.entryHeader}>
+                        <p className={styles.provider}>
+                            <HiOutlineCheckBadge aria-hidden="true" />
+                            <span>
+                                Udemy{" "}
+                                <span className={styles.credential}>
+                                    · Certificate of completion
+                                </span>
+                            </span>
+                        </p>
                         <time
                             className={styles.period}
                             dateTime="2026-11-26"
                         >
-                            <span className={styles.year}>2026</span>{" "}
-                            <span className={styles.month}>
-                                November
-                            </span>
+                            November 2026
                         </time>
-                        <div className={styles.details}>
-                            <p className={styles.provider}>
-                                Udemy{" "}
-                                <span>
-                                    · Certificate of completion
-                                </span>
-                            </p>
-                            <h3 id="course-title">
-                                AI FDE: The Forward Deployed Engineer
-                                &amp; Agentic AI Architect
-                            </h3>
-                            <p className={styles.instructor}>
-                                Taught by Ed Donner
-                            </p>
-                            <div className={styles.links}>
-                                <a
-                                    href="/FDE_Cert.pdf"
-                                    target="_blank"
-                                    rel="noopener"
-                                >
-                                    View certificate (PDF)
-                                    <HiArrowUpRight aria-hidden="true" />
-                                </a>
-                                <a
-                                    href="https://ude.my/UC-33d2ac71-2c14-4ce4-897c-c770d31fc1f9"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    Verify on Udemy
-                                    <HiArrowUpRight aria-hidden="true" />
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
+                    </header>
+                    <h3 id="course-title">
+                        AI FDE: The Forward Deployed Engineer &amp;
+                        Agentic AI Architect
+                    </h3>
+                    <p className={styles.instructor}>
+                        Taught by Ed Donner
+                    </p>
+                    <div className={styles.links}>
+                        <a
+                            href="/FDE_Cert.pdf"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            View certificate (PDF)
+                            <HiArrowUpRight aria-hidden="true" />
+                        </a>
+                        <a
+                            href="https://ude.my/UC-33d2ac71-2c14-4ce4-897c-c770d31fc1f9"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Verify on Udemy
+                            <HiArrowUpRight aria-hidden="true" />
+                        </a>
+                    </div>
+                </article>
             </div>
         </section>
     );
