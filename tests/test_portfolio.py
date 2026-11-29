@@ -9,10 +9,7 @@ from backend.main import PUBLIC, app
 from portfolio_shared.chat import DATA
 from portfolio_shared.content import load_content
 
-SITE_TITLE = (
-    "Joseph Gabriel Castro | Software Engineer / Agentic AI Architect & Engineer"
-    " / Forward Deployed Engineer"
-)
+SITE_TITLE = "Joseph Gabriel Castro | Software Engineer / Agentic AI Engineer"
 SITE_DESCRIPTION = "Portfolio of Joseph Gabriel Castro"
 
 
