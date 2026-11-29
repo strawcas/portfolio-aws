@@ -46,12 +46,17 @@ import {
     TbBrandCSharp,
     TbBrandOpenai,
     TbActivity,
+    TbBoxMultiple,
+    TbBucket,
     TbChartBar,
+    TbDatabase,
     TbDatabaseSearch,
     TbHierarchy,
     TbKey,
     TbLambda,
+    TbLock,
     TbSql,
+    TbStack2,
     TbTestPipe,
 } from "react-icons/tb";
 import styles from "./Skillset.module.css";
@@ -114,7 +119,7 @@ const groups = [
         ],
     },
     {
-        name: "Databases & Data Access",
+        name: "Databases",
         key: "databasesAndDataAccess",
         items: [
             ["PostgreSQL", SiPostgresql, "#98b9df"],
@@ -133,8 +138,14 @@ const groups = [
         key: "cloudAndDevOps",
         items: [
             ["AWS Lambda", TbLambda, "#ecc18c"],
+            ["Amazon ECS", TbBoxMultiple, "#ecc18c"],
+            ["Amazon S3", TbBucket, "#ecc18c"],
+            ["Amazon RDS", TbDatabase, "#ecc18c"],
             ["Amazon Bedrock AgentCore", FaAws, "#ecc18c"],
             ["AWS IAM", TbKey, "#ecc18c"],
+            ["AWS CloudFormation", TbStack2, "#ecc18c"],
+            ["AWS Secrets Manager", TbLock, "#ecc18c"],
+            ["Amazon CloudWatch", TbActivity, "#ecc18c"],
             ["Docker", SiDocker, "#8eb9f1"],
             ["GitHub Actions", SiGithubactions, "#8eb9f1"],
             ["Git", SiGit, "#ed9b83"],
