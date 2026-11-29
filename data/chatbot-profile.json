@@ -154,7 +154,7 @@
             ]
         }
     ],
-    "heroSummary": "I build AI agents and full-stack applications, from LangChain and LangGraph workflows with RAG and MCP to FastAPI backends and React interfaces. I deploy on AWS and build in tracing, evaluation, and human review.",
+    "heroSummary": "I build AI agents and full-stack applications with tracing, evals, durable state, and more.",
     "biography": [
         "I'm a software engineer and Computer Science graduate who loves coding, math, web development, game development, and learning how things work. A lot of what I know came from Udemy courses, documentation, and building projects that pushed me beyond what I learned in school.",
         "Recently, I've been learning more about agent workflows, retrieval-augmented generation, MCP integrations, LLM observability, and SQL database access.",
