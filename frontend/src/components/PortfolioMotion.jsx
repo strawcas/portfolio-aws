@@ -145,9 +145,19 @@ export default function PortfolioMotion({ children }) {
                         reveal(heading.children, heading, 0.12),
                     );
                 });
-                select(`.${skills.group}`).forEach((group) =>
-                    reveal(group, group),
-                );
+                select(`.${skills.group}`).forEach((group) => {
+                    reveal(
+                        group.querySelector(
+                            `.${skills.groupHeading}`,
+                        ),
+                        group,
+                    );
+                    // Animate the icon contents so tile hover transforms stay independent.
+                    const icons = group.querySelectorAll(
+                        `.${skills.tech} > *`,
+                    );
+                    reveal(icons, group, 0.035);
+                });
                 select(`.${experience.entry}`).forEach((entry) =>
                     reveal(entry.children, entry, 0.15),
                 );
