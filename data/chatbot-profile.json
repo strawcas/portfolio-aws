@@ -50,68 +50,63 @@
     },
     "skills": {
         "languages": [
+            "Python",
             "TypeScript",
             "JavaScript",
+            "SQL",
             "PHP",
-            "Python",
             "Dart",
             "C#",
             "HTML",
             "CSS"
         ],
-        "frameworksAndLibraries": [
-            "React.js",
-            "Next.js",
-            "Node.js",
-            "Express.js",
-            "FastAPI",
-            "Pydantic",
-            "SQLAlchemy Core",
-            "Flutter",
-            "CodeIgniter",
-            "Tailwind CSS"
-        ],
-        "databasesAndPlatforms": [
-            "MongoDB",
-            "MySQL",
-            "PostgreSQL",
-            "MariaDB",
-            "Supabase",
-            "Appwrite",
-            "SQLite",
-            "Qdrant"
-        ],
-        "aiToolsAndFrameworks": [
-            "Ollama",
-            "OpenRouter",
-            "LangChain",
+        "aiEngineering": [
             "LangGraph",
+            "LangChain",
+            "Retrieval-Augmented Generation (RAG)",
+            "Model Context Protocol (MCP)",
             "Langfuse",
-            "RAG",
-            "MCP",
+            "LLM evaluation",
+            "OpenRouter",
+            "Ollama",
             "Deep Agents",
             "Claude Agent SDK"
         ],
-        "tools": [
-            "Git",
-            "uv",
-            "npm",
-            "Vite",
-            "GitHub Actions",
-            "Docker",
-            "AWS",
-            "Cloudflare",
-            "Vercel",
-            "Figma",
-            "Codex",
-            "pytest",
-            "Vitest",
-            "Playwright"
+        "webAndAppFrameworks": [
+            "FastAPI",
+            "Pydantic",
+            "React",
+            "Next.js",
+            "Node.js",
+            "Express.js",
+            "Tailwind CSS",
+            "Flutter",
+            "CodeIgniter"
         ],
-        "gameEngines": [
-            "Godot",
-            "Unity"
-        ]
+        "databasesAndDataAccess": [
+            "PostgreSQL",
+            "Supabase",
+            "SQLAlchemy Core",
+            "MongoDB",
+            "MySQL",
+            "SQLite",
+            "MariaDB",
+            "Appwrite",
+            "Qdrant"
+        ],
+        "cloudAndDevOps": [
+            "AWS Lambda",
+            "Amazon Bedrock AgentCore",
+            "AWS IAM",
+            "Docker",
+            "GitHub Actions",
+            "Git",
+            "Cloudflare",
+            "Vercel"
+        ],
+        "testing": ["pytest", "Vitest", "Playwright"],
+        "developmentTools": ["Vite", "uv", "npm", "Figma", "Codex"],
+        "gameEngines": ["Godot", "Unity"]
     },
     "recentLearning": "Joseph recently learned Langfuse, Qdrant, Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), LangGraph, and SQLAlchemy Core. Qdrant, RAG, and MCP are recent learning topics without a specific documented portfolio implementation.",
     "capabilities": [
