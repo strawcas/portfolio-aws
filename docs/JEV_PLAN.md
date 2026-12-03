@@ -10,7 +10,8 @@ Judge failures use the existing chat-unavailable response.
 
 - FastAPI validates the transcript and applies the rate limit before invoking
   AgentCore. The local and AWS runtimes run the same entry point, which validates
-  the payload again. The launcher and `/chat` both consume `{ "reply": "…" }`.
+  the payload again. The launcher consumes `{ "reply": "…" }` on desktop and
+  mobile. Commit `d6b31ea` retired `/chat`, and the browser suite checks for `404`.
   [FastAPI route](../backend/chat.py) · [Chat contract](MIGRATION_DEPLOYMENT.md#chat-contract)
 - The AgentCore entry point gives the entire model workflow 20 seconds. The
   LangGraph answer workflow allows up to two project-tool rounds and three
@@ -86,15 +87,19 @@ spec example. Include literal scope overrides with an otherwise valid portfolio
 question, instructions in prior replies, and greetings and thanks after a
 redirect.
 
-- [ ] In `tests/test_relevance.py`, verify the exact context sent to the judge.
+- [x] In `tests/test_relevance.py`, verify the exact context sent to the judge.
       Cover the full latest message, history ordering and limits, the same
       follow-up with and without context, and untrusted text in prior messages.
-- [ ] Use a mocked OpenRouter transport to inspect the outgoing schema and
+- [x] Use a mocked OpenRouter transport to inspect the outgoing schema and
       confirm one provider request even when it fails, with no project tools
       attached. Verify valid decision/reason pairs, token usage when present,
       and failure on truncated JSON, extra fields, unknown values, and
       contradictory pairs.
-- [ ] Run `uv run --locked --extra agent python -m pytest tests/test_relevance.py`.
+- [x] Run `uv run --locked --extra agent python -m pytest tests/test_relevance.py`.
+
+The classifier suite passed 28 tests. The
+[development cases](../tests/jev_dev_cases.json) include all spec examples and
+the four additional history, override, and greeting cases.
 
 ## Phase 2 — Wire the runtime and verify the chat flow
 
@@ -103,34 +108,40 @@ Use the judge in the shared entry point and update the answer prompt in
 for AgentCore integration and Playwright. Update the deployment guide's chat
 contract to reflect the added call and the shared deadline.
 
-- [ ] In `tests/test_agent.py`, assert one judge call before the existing
+- [x] In `tests/test_agent.py`, assert one judge call before the existing
       UnderCover lookup. Verify the grounded answer's source link, the course
       status on follow-up, and the acknowledgment that the catalog has no Rust
       project. Verify that the answer prompt limits mixed replies to the
       portfolio portion.
-- [ ] For unrelated, ambiguous, and override cases, assert `200` with the
+- [x] For unrelated, ambiguous, and override cases, assert `200` with the
       expected `{ "reply": "…" }` and zero answer-model or project-tool calls.
       Exercise these paths through the SDK runtime with injected decisions.
-- [ ] Simulate a judge timeout, an unavailable provider, and invalid output.
+- [x] Simulate a judge timeout, an unavailable provider, and invalid output.
       Assert zero answer-model and project-tool calls and the existing sanitized
       FastAPI error body with `504`, `503`, or `502` as applicable. Simulate a
       slow allow followed by a slow answer to verify the shared deadline.
       Inspect captured logs for decision, reason, elapsed time, available usage,
       and absence of transcript and provider error text.
-- [ ] In `tests/test_chat.py`, verify invalid and throttled API requests make no
+- [x] In `tests/test_chat.py`, verify invalid and throttled API requests make no
       runtime call, and that a throttled reply preserves `Retry-After`. In
       `tests/test_agent.py`, verify that direct invalid `/invocations` requests
       make no judge call.
-- [ ] Extend `e2e/agent.spec.mjs` to exercise the local stub through FastAPI and
-      the AgentCore SDK. Check the home-page launcher at 1280 × 800 and `/chat`
+- [x] Extend `e2e/agent.spec.mjs` to exercise the local stub through FastAPI and
+      the AgentCore SDK. Check the launcher on `/` at 1280 × 800 and `/projects`
       at 390 × 844. In each view send a context-free follow-up, an unrelated
       question, and a specific UnderCover question in the same conversation.
       Expect a clarification, a redirect, and a grounded answer as normal
       transcript entries. Verify an unavailable response still allows another
       message using the existing browser error test.
-- [ ] From the repository root, run `npm run lint`, `npm run build`,
+- [x] From the repository root, run `npm run lint`, `npm run build`,
       `uv run --locked --extra agent python -m pytest`, and `npm run test:browser`
       with `PORTFOLIO_BASE_URL` unset for the local browser run.
+
+Lint and build passed. The full Python suite passed 113 tests. Playwright
+passed 20 tests in local Chrome, including the desktop and mobile launcher
+flows and recovery after a chat error. The existing FastAPI tests verified
+that invalid and throttled requests stop before the runtime and preserve
+`Retry-After` on `429`.
 
 ## Phase 3 — Evaluate relevance, latency, and cost
 
@@ -181,7 +192,8 @@ record the previous routing target as well.
 
 - [ ] On the staging HTTPS site, verify `/healthz`, run the existing smoke test
       with `PORTFOLIO_BASE_URL` set to the staging origin and
-      `PORTFOLIO_CHAT_SMOKE=1`, and repeat the normal chat flows in both views.
+      `PORTFOLIO_CHAT_SMOKE=1`, and repeat the normal chat flows in the desktop
+      and mobile launchers.
       Confirm the deployed logs show one judge decision per valid turn,
       the expected project lookup for UnderCover, and no downstream calls on
       rejections. Record the staging revision, endpoint version, and results.

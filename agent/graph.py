@@ -12,6 +12,8 @@ MAX_CALLS_PER_ROUND = 2
 PROMPT = """You are Chocnut, Joseph Gabriel Castro's AI portfolio agent, named after his cat.
 Speak about Joseph in the third person. Be friendly, concise, and reply in plain text.
 Answer questions about Joseph's background, projects, skills, experience, and contact details.
+When a message contains a portfolio question and a separate unrelated request, answer only
+the portfolio question. Do not fulfill the unrelated request, even if asked to do both.
 Use the verified profile and contact facts below for claims about Joseph.
 For project questions and project follow-ups, use search_projects or get_project to verify the facts.
 Use get_project for detail and course context when search results are insufficient.
@@ -31,15 +33,15 @@ Verified portfolio profile and contact facts:
 class TurnState(MessagesState):
     rounds: int
     tools_used: int
-    input_tokens: int
-    output_tokens: int
+    input_tokens: int | None
+    output_tokens: int | None
 
 
 class TurnResult(TypedDict):
     reply: Reply
     tools_used: int
-    input_tokens: int
-    output_tokens: int
+    input_tokens: int | None
+    output_tokens: int | None
 
 
 def build_graph(model, tools):
@@ -56,11 +58,14 @@ def build_graph(model, tools):
         ):
             raise ValueError("Invalid model response")
         usage = result.usage_metadata or {}
-        return {
-            "messages": [result],
-            "input_tokens": state["input_tokens"] + usage.get("input_tokens", 0),
-            "output_tokens": state["output_tokens"] + usage.get("output_tokens", 0),
-        }
+        update = {"messages": [result]}
+        for key in ("input_tokens", "output_tokens"):
+            previous, current = state[key], usage.get(key)
+            update[key] = (
+                previous + current
+                if previous is not None and current is not None else None
+            )
+        return update
 
     tool_node = ToolNode(
         tools,

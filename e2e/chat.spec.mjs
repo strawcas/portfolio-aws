@@ -215,7 +215,10 @@ test("chat shows a friendly error and allows another message", async ({
     await page.route(endpoint, (route) =>
         route.fulfill({
             status,
-            json: { error: "raw provider failure" },
+            json:
+                status === 200
+                    ? { reply: "UnderCover uses LangGraph." }
+                    : { error: "raw provider failure" },
         }),
     );
     await page.goto("/");
@@ -230,4 +233,10 @@ test("chat shows a friendly error and allows another message", async ({
         /Too many messages/,
     );
     await expect(page.getByRole("textbox")).toBeEnabled();
+    status = 200;
+    await send(page, "Which project uses LangGraph?");
+    await expect(page.getByRole("log")).toContainText(
+        "UnderCover uses LangGraph.",
+    );
+    await expect(page.getByRole("alert")).toBeEmpty();
 });

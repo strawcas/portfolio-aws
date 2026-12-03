@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from langchain_core.messages import AIMessage, ToolMessage
 
 from agent.entrypoint import create_runtime
+from agent.relevance import JudgeDecision, JudgeResult
 
 
 class CatalogModel:
@@ -55,4 +56,16 @@ async def model_factory():
     yield CatalogModel()
 
 
-app = create_runtime(model_factory)
+async def catalog_judge(_model, transcript):
+    latest = transcript.messages[-1].text.casefold()
+    prior = transcript.messages[:-1]
+    if latest == "what is math?":
+        decision = JudgeDecision(decision="reject", reason="unrelated")
+    elif "course project?" in latest and not any("UnderCover" in turn.text for turn in prior):
+        decision = JudgeDecision(decision="reject", reason="needs_context")
+    else:
+        decision = JudgeDecision(decision="allow", reason="portfolio")
+    return JudgeResult(decision, {"input_tokens": 40, "output_tokens": 8, "total_tokens": 48})
+
+
+app = create_runtime(model_factory, catalog_judge)

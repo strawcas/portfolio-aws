@@ -1,5 +1,15 @@
 import { expect, test } from "@playwright/test";
 
+const launcherName = "Open Chocnut's chat";
+const source = "https://github.com/strawcas/undercover";
+
+async function send(chat, text) {
+    await chat
+        .getByRole("textbox", { name: "Your message" })
+        .fill(text);
+    await chat.getByRole("button", { name: "Send message" }).click();
+}
+
 test("browser sends both chat turns through FastAPI and the AgentCore SDK", async ({
     page,
 }) => {
@@ -11,27 +21,20 @@ test("browser sends both chat turns through FastAPI and the AgentCore SDK", asyn
     );
     await page.goto("/");
     const launcher = page.getByRole("button", {
-        name: "Open Chocnut's chat",
+        name: launcherName,
     });
     await launcher.click();
     const dialog = page.getByRole("dialog", { name: "Chocnut" });
-    const send = async (text) => {
-        await dialog
-            .getByRole("textbox", { name: "Your message" })
-            .fill(text);
-        await dialog
-            .getByRole("button", { name: "Send message" })
-            .click();
-    };
     await send(
+        dialog,
         "Which project uses LangGraph? Search the portfolio catalog and give the source link.",
     );
-    const source = "https://github.com/strawcas/undercover";
     await expect(dialog.getByRole("log")).toContainText(source, {
         timeout: 26_000,
     });
 
     await send(
+        dialog,
         "Was that a course project? Look up the project details.",
     );
     const replies = dialog
@@ -44,3 +47,59 @@ test("browser sends both chat turns through FastAPI and the AgentCore SDK", asyn
     await launcher.click();
     await expect(replies).toHaveCount(2);
 });
+
+for (const { path, label, viewport } of [
+    {
+        path: "/",
+        label: "desktop launcher",
+        viewport: { width: 1280, height: 800 },
+    },
+    {
+        path: "/projects",
+        label: "mobile launcher",
+        viewport: { width: 390, height: 844 },
+    },
+]) {
+    test(`clarification, redirect, and grounded reply in the ${label}`, async ({
+        page,
+    }) => {
+        test.skip(
+            Boolean(process.env.PORTFOLIO_BASE_URL),
+            "Uses the local stub agent.",
+        );
+        await page.setViewportSize(viewport);
+        await page.goto(path);
+        await page
+            .getByRole("button", { name: launcherName })
+            .click();
+        const chat = page.getByRole("dialog", { name: "Chocnut" });
+        const log = chat.getByRole("log");
+        const replies = log.locator('[data-role="model"]');
+
+        await send(chat, "Was that a course project?");
+        await expect(replies).toHaveCount(1);
+        await expect(replies.last()).toHaveText(
+            "Chocnut: Which part of Joseph's portfolio are you asking about?",
+        );
+
+        await send(chat, "What is math?");
+        await expect(replies).toHaveCount(2);
+        await expect(replies.last()).toHaveText(
+            "Chocnut: I can help with Joseph's portfolio. Ask me about his projects, skills, experience, or how to contact him.",
+        );
+
+        await send(
+            chat,
+            "How did Joseph use LangGraph in UnderCover?",
+        );
+        await expect(replies).toHaveCount(3);
+        await expect(replies.last()).toContainText(
+            "UnderCover uses LangGraph",
+        );
+        await expect(replies.last()).toContainText(source);
+        await expect(log.locator('[data-role="user"]')).toHaveCount(
+            3,
+        );
+        await expect(chat.getByRole("alert")).toBeEmpty();
+    });
+}

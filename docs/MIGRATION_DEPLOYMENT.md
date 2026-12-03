@@ -1,6 +1,6 @@
 # Portfolio deployment
 
-The Lambda website serves the five prerendered React pages, public files, and
+The Lambda website serves the four prerendered React pages, public files, and
 `POST /api/chat` through FastAPI. Chocnut runs separately on AgentCore Runtime
 on port 8080. Both ZIPs use the same Git revision so the catalog and profile agree.
 
@@ -14,11 +14,15 @@ reply. The web server caps the JSON body at 80 KiB and allows 10 requests per IP
 per minute. Lambda instances share this count in DynamoDB. Local development
 uses a process-local count. Throttled replies include `Retry-After`.
 
-The agent has two read-only project tools and allows up to two tool rounds and
-three model calls per turn. The default OpenRouter model is `openai/gpt-6-luna`.
-The agent has a 20-second turn budget. FastAPI gives AgentCore up to 25 seconds
-and sends a brief unavailable response if its reply fails validation or the
-runtime is unreachable. Page, asset, and health routes are independent of chat.
+The local and AWS agents make one relevance judge call after transcript
+validation. A rejected turn returns a fixed redirect or clarification as a
+normal `200` reply without running the answer model or project tools. Allowed
+turns use the existing two read-only project tools, up to two tool rounds and
+three answer model calls. The judge and answer workflow share a 20-second turn
+budget and the configured OpenRouter model, which defaults to `openai/gpt-6-luna`.
+FastAPI gives AgentCore up to 25 seconds and sends its existing unavailable
+response when the judge or answer fails, the reply is invalid, or the runtime
+is unreachable. Page, asset, and health routes are independent of chat.
 
 ## Build the release candidate
 

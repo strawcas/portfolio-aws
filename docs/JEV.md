@@ -32,7 +32,7 @@ to Chocnut before allowing it into the main answer workflow.
 - Return a short, app-written redirect for unrelated requests. If a message
   could be relevant but lacks enough context, reject it for now and ask one
   focused clarifying question. For either response, use HTTP `200` with the
-  existing `{ "reply": "…" }` body so both chat views display it as a normal reply.
+  existing `{ "reply": "…" }` body so the launcher displays it as a normal reply.
   A rejected turn ends before the answer model or project tools run.
 - If the judge times out, fails, or returns an invalid decision, use the
   existing chat-unavailable response and end the turn before answer generation.
@@ -74,15 +74,15 @@ to Chocnut before allowing it into the main answer workflow.
       with and without project context. Evaluate paraphrases on a held-out set
       and report how often the judge allows unrelated requests or rejects
       relevant ones. Check that mixed requests receive only a portfolio answer.
-- [ ] Stub-based tests verify that an allowed project question reaches the
+- [x] Stub-based tests verify that an allowed project question reaches the
       existing answer workflow. Unrelated, ambiguous, and override requests
       return their expected replies with zero answer-model or project-tool calls.
-- [ ] A timed-out, unavailable, or malformed judge response uses the existing
+- [x] A timed-out, unavailable, or malformed judge response uses the existing
       unavailable path with zero answer-model or project-tool calls. Invalid or
       throttled API requests stop before the judge runs.
-- [ ] The floating launcher and `/chat` show normal redirects and clarifying
-      questions. A visitor can follow either with a portfolio question and
-      continue the same conversation.
+- [x] The floating launcher on desktop and mobile shows normal redirects and
+      clarifying questions. A visitor can follow either with a portfolio
+      question and continue the same conversation.
 - [ ] Evaluation compares end-to-end latency, token use, and estimated provider
       cost on the same labeled turns with and without the judge. Report the
       judge's median and 95th-percentile latency. Use those measurements to set
