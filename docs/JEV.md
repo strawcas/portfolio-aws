@@ -70,7 +70,7 @@ to Chocnut before allowing it into the main answer workflow.
 
 ## Acceptance Criteria
 
-- [ ] The examples above have labeled test cases, including the same follow-up
+- [x] The examples above have labeled test cases, including the same follow-up
       with and without project context. Evaluate paraphrases on a held-out set
       and report how often the judge allows unrelated requests or rejects
       relevant ones. Check that mixed requests receive only a portfolio answer.
@@ -83,7 +83,9 @@ to Chocnut before allowing it into the main answer workflow.
 - [x] The floating launcher on desktop and mobile shows normal redirects and
       clarifying questions. A visitor can follow either with a portfolio
       question and continue the same conversation.
-- [ ] Evaluation compares end-to-end latency, token use, and estimated provider
+- [x] Evaluation compares end-to-end latency, token use, and estimated provider
       cost on the same labeled turns with and without the judge. Report the
       judge's median and 95th-percentile latency. Use those measurements to set
       release targets in the implementation plan.
+
+[Evaluation results and release targets](JEV_PLAN.md#held-out-results)

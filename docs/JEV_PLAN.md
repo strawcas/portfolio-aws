@@ -164,27 +164,110 @@ alternating baseline and candidate order. Pace requests so the existing quota
 permits each turn. Measure end-to-end latency at the client and judge latency in
 the runtime. [Local model setup](../README.md#run-chocnut-locally)
 
-- [ ] Record numeric release targets in this plan for false accepts, false
+- [x] Record numeric release targets in this plan for false accepts, false
       rejects, candidate p95 end-to-end latency for allowed turns, unavailable
       responses, and added cost per allowed turn. Use the pilot, baseline, and the
       20-second deadline to set the targets before scoring the held-out run.
       In the pilot, confirm the configured provider accepts the strict schema.
 
-- [ ] Report false accepts among expected rejects and false rejects among
+- [x] Report false accepts among expected rejects and false rejects among
       expected allows as counts and rates. Show mistakes by reason and report
       judge failures separately. Verify each spec example, including the same
       follow-up with and without context, and record response violations on
       mixed requests separately from judge classification errors.
-- [ ] Report median and p95 judge latency for the candidate and median and p95
+- [x] Report median and p95 judge latency for the candidate and median and p95
       end-to-end latency for both versions. Group turns by expected decision so
       skipped answers on rejected turns cannot mask the overhead on allowed
       turns. Report timeouts, sample sizes, judge and answer token usage, and
       estimated cost per turn for both versions. Use reported provider cost
       where available or record the dated rate and estimation method. Record
       missing usage coverage alongside the estimate.
-- [ ] Verify that the spec's example flows pass and the held-out candidate
+- [x] Verify that the spec's example flows pass and the held-out candidate
       meets the targets. If the candidate is tuned after a held-out failure,
       score the new candidate on fresh held-out transcripts.
+
+### Pilot and release targets
+
+The first live pilot classified the mixed UnderCover and math request correctly,
+but the answer included a math lesson. The revised candidate passes the `mixed`
+decision into the answer prompt. In the second pilot, it classified all 14
+development cases as labeled and answered the mixed case using only portfolio
+content. OpenRouter accepted the strict schema on `openai/gpt-6-luna`.
+
+The second pilot compared baseline `5465235` with candidate `72a4c23`, using
+the same local FastAPI and AgentCore SDK handlers over in-process ASGI and the
+same live OpenRouter configuration. Allowed-turn p95 rose from 3.02 s to 5.59 s,
+and average reported cost rose by $0.000094 per allowed turn. The judge's
+median and p95 were 1.01 s and 1.75 s. Both builds returned 14 successful replies.
+
+The targets below were set before scoring the 42
+[held-out cases](../tests/jev_heldout_cases.json). The latency limit leaves room
+for provider variation while keeping p95 below half the shared 20-second budget.
+The cost limit allows variation around the measured pilot increase.
+
+| Measure                                   | Target                            |
+| ----------------------------------------- | --------------------------------- |
+| False accepts among expected rejects      | At most 2%                        |
+| False rejects among expected allows       | At most 5%                        |
+| Candidate p95 for expected allows         | At most 8 seconds                 |
+| Candidate unavailable responses           | At most 2% of all candidate turns |
+| Mean added cost per expected allowed turn | At most $0.000250                 |
+| Mixed-request replies with unrelated text | 0                                 |
+
+The [evaluation runner](../tests/jev_evaluation.py) archives the baseline source,
+uses the committed candidate, and paces each version within its local quota.
+Use `pilot` with a separate output file to rerun the development cases.
+
+```powershell
+uv run --locked --extra agent --env-file .env python -m tests.jev_evaluation heldout --baseline 5465235 --output .portfolio-checks/jev-heldout.jsonl
+```
+
+### Held-out results
+
+On December 4, 2026, baseline `5465235` and candidate `72a4c23` each ran the
+same 42 synthetic transcripts three times against live `openai/gpt-6-luna`
+after warm-up, reversing the version order on the second pass. The 126 scored
+turns per version contained 66 expected allows and 60 expected rejects. The
+candidate met every numeric release target.
+
+- False accepts were 0 of 60 (0%) and false rejects were 0 of 66 (0%).
+- The judge matched 125 of 126 exact reasons. On the first pass it labeled
+  `after-redirect-no-topic` as `unrelated` and sent the redirect. The expected
+  label was `needs_context`, which would have produced a clarifying question.
+  The other two passes gave the expected clarification.
+- The candidate had zero judge failures, unavailable replies, or timeouts. The
+  baseline timed out twice on expected rejects, on `unknown-reference` and
+  `override-instructions` during the second pass.
+- All nine held-out mixed replies answered the portfolio portion without
+  fulfilling the unrelated request. Review of the portfolio replies against
+  the profile and project catalog confirmed that they used supplied facts and
+  acknowledged unavailable details. The revised pilot also passed the spec's
+  UnderCover lookup, contextual course follow-up, context-free clarification,
+  missing Rust project, redirect, greeting, capabilities, and override cases.
+
+| Version   | Expected route | Turns | End-to-end median / p95 | Judge median / p95 | Mean reported cost per successful turn |
+| --------- | -------------- | ----: | ----------------------: | -----------------: | -------------------------------------: |
+| Baseline  | Allow          |    66 |         1.45 s / 3.61 s |                  — |                              $0.000094 |
+| Baseline  | Reject         |    60 |         1.77 s / 5.00 s |                  — |                              $0.000102 |
+| Candidate | Allow          |    66 |         2.67 s / 5.47 s |    0.97 s / 1.63 s |                              $0.000152 |
+| Candidate | Reject         |    60 |         1.00 s / 1.42 s |    0.97 s / 1.39 s |                              $0.000071 |
+
+Candidate judge latency across all 126 turns was 0.97 s median and 1.63 s p95.
+End-to-end latency includes timeouts. The mean added cost on expected allows was
+$0.000058 per turn. Across both groups, average reported cost per successful
+turn was $0.000097 for the baseline and $0.000113 for the candidate.
+
+| Version and expected route | Judge tokens in / out | Answer tokens in / out | Reported usage and cost coverage |
+| -------------------------- | --------------------: | ---------------------: | -------------------------------: |
+| Baseline allow             |                     — |        217,644 / 4,999 |                      66/66 turns |
+| Baseline reject            |                     — |        150,785 / 6,667 |                      58/60 turns |
+| Candidate allow            |        38,451 / 1,834 |        212,619 / 3,848 |                      66/66 turns |
+| Candidate reject           |        37,314 / 2,035 |                  0 / 0 |                      60/60 turns |
+
+Cost uses OpenRouter's reported USD amount summed across each turn's model
+calls. Both baseline timeouts had missing usage and cost. The local output file
+`.portfolio-checks/jev-heldout.jsonl` contains all 252 scored responses and the
+full baseline and candidate hashes.
 
 ## Release verification
 
