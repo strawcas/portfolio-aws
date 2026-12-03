@@ -4,6 +4,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { HiDocument } from "react-icons/hi2";
 import { contactLinks } from "@/contact";
 import Navigation from "@/components/Navigation";
+import logo from "@/assets/portfolio-logo.webp?inline";
 
 export default function Header({ ref }) {
     const socialLinksRef = useRef(null);
@@ -90,7 +91,7 @@ export default function Header({ ref }) {
                     className="relative h-12 w-28 shrink-0 overflow-hidden rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-32"
                 >
                     <img
-                        src="/logo.png"
+                        src={logo}
                         alt="Joseph Gabriel Castro logo"
                         className="absolute inset-0 h-full w-full object-cover"
                     />

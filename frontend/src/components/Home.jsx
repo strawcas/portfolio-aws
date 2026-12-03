@@ -1,17 +1,16 @@
 import Header from "@/components/Header";
 import Navigation from "@/components/Navigation";
 import MagneticButton from "@/components/MagneticButton";
+import StarField from "@/components/StarField";
 import { HiArrowUpRight } from "react-icons/hi2";
 import profile from "@data/chatbot-profile.json";
 import { useEffect, useRef, useState } from "react";
-import { mountStars } from "./stars";
 
 export default function Home() {
     const headingClassName =
         "w-fit max-w-full bg-linear-to-b from-white from-20% to-[#b8bacd] bg-clip-text pb-2 text-[clamp(1.75rem,5vw,3.75rem)] leading-tight font-extrabold tracking-tight text-balance text-transparent";
 
     const headerRef = useRef(null);
-    const stars = useRef(null);
     const [showBottomNavigation, setShowBottomNavigation] =
         useState(false);
 
@@ -26,7 +25,6 @@ export default function Home() {
 
         return () => observer.disconnect();
     }, []);
-    useEffect(() => mountStars(stars.current, true), []);
 
     return (
         <>
@@ -48,12 +46,7 @@ export default function Home() {
                 `,
                 }}
             >
-                <div
-                    ref={stars}
-                    className="pointer-events-none absolute inset-0"
-                    data-star-field
-                    aria-hidden="true"
-                />
+                <StarField background />
 
                 <div
                     aria-hidden="true"

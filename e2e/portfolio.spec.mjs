@@ -271,7 +271,9 @@ test("the hero button, progress bar, and floating navigation respond to input", 
         "1",
     );
     await expect(
-        page.locator("[data-star-field] .shooting-star"),
+        page
+            .locator("[data-star-field] .shooting-star")
+            .filter({ visible: true }),
     ).toHaveCount(0);
 });
 
@@ -365,22 +367,62 @@ test("the reduced-motion particle sphere renders and accepts drag and keyboard i
     expect((await canvas.screenshot()).equals(focused)).toBe(false);
 });
 
-test("shooting stars spawn, clean up, and stay still with reduced motion", async ({
+test("the homepage logo and stars render with JavaScript blocked", async ({
     page,
 }) => {
+    await page.route("**/*.js", (route) => route.abort());
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+
+    const logo = page.getByAltText("Joseph Gabriel Castro logo");
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveAttribute(
+        "src",
+        /^data:image\/webp;base64,/,
+    );
+    expect(
+        await logo.evaluate((image) => image.naturalWidth),
+    ).toBeGreaterThan(0);
+
+    const field = page.locator("[data-star-field]");
+    expect(
+        await field.evaluate(
+            (element) =>
+                getComputedStyle(element, "::before").backgroundImage,
+        ),
+    ).toContain("radial-gradient");
+    const firstStar = field.locator(".shooting-star").first();
+    await expect(firstStar).toHaveCSS(
+        "animation-name",
+        "shooting-star-flight",
+    );
+    await expect(firstStar).toHaveCSS("animation-delay", "-0.18s");
+});
+
+test("shooting stars animate and respect reduced motion", async ({
+    page,
+}) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/testing");
     const stars = page.locator("[data-star-field] .shooting-star");
-    const first = await stars
-        .first()
-        .elementHandle({ timeout: 4000 });
-    await expect
-        .poll(() => first.evaluate((star) => star.isConnected))
-        .toBe(false);
+    const isMoving = await stars.first().evaluate(async (star) => {
+        const [flight] = star.getAnimations();
+        if (!flight) return false;
+        await flight.ready;
+        const start = flight.currentTime;
+        await new Promise((resolve) =>
+            requestAnimationFrame(() =>
+                requestAnimationFrame(resolve),
+            ),
+        );
+        return flight.currentTime > start;
+    });
+    expect(isMoving).toBe(true);
     await page.emulateMedia({
         reducedMotion: "reduce",
         colorScheme: "light",
     });
-    await expect(stars).toHaveCount(0);
+    await expect(stars.filter({ visible: true })).toHaveCount(0);
     const stillStar = page.locator("main > .shooting-star");
     await expect(stillStar).toBeVisible();
     await expect(stillStar).toHaveCSS(

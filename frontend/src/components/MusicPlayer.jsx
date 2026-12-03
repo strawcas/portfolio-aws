@@ -56,6 +56,7 @@ export default function MusicPlayer({ ready }) {
                     <img
                         src="/Amie Blue - trees for the wood image.jpg"
                         alt="trees for the wood cover artwork"
+                        loading="lazy"
                         className="absolute inset-0 h-full w-full object-cover"
                     />
 
