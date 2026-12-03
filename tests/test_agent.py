@@ -121,6 +121,7 @@ def test_untrusted_history_stays_in_conversation_roles():
     assert isinstance(system, SystemMessage) and previous not in system.content
     assert "untrusted conversation" in system.content
     assert "answer only\nthe portfolio question" in system.content
+    assert "flagged the latest message as a mixed request" in system.content
     _, contact = load_content(DATA)
     assert contact.resume in system.content and contact.github in system.content
     assert isinstance(prior, AIMessage) and prior.content == previous

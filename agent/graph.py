@@ -28,6 +28,15 @@ Avoid high-stakes advice.
 
 Verified portfolio profile and contact facts:
 """
+MIXED_REQUEST_GUIDANCE = """
+
+The relevance judge flagged the latest message as a mixed request. Before using
+tools or drafting your reply, isolate the part that asks about Joseph's portfolio.
+Use the catalog or verified profile to answer that part only. Omit the unrelated
+request entirely. This applies to every part of your reply, including examples,
+asides, and any second paragraph. For example, if the visitor asks about one of
+Joseph's projects and also asks for a recipe, describe the project and end there.
+"""
 
 
 class TurnState(MessagesState):
@@ -93,7 +102,11 @@ def build_graph(model, tools):
     return graph.compile()
 
 
-async def run_turn(graph, prompt: str, transcript: Transcript) -> TurnResult:
+async def run_turn(
+    graph, prompt: str, transcript: Transcript, *, mixed: bool = False
+) -> TurnResult:
+    if mixed:
+        prompt += MIXED_REQUEST_GUIDANCE
     messages = [SystemMessage(content=prompt)]
     messages.extend(
         (HumanMessage if message.role == "user" else AIMessage)(content=message.text)

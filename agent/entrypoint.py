@@ -98,7 +98,10 @@ def create_runtime(model_factory=openrouter_model, judge=judge_relevance):
                             reply = Reply(reply=text)
                         else:
                             result = await run_turn(
-                                build_graph(model, tools), prompt, transcript
+                                build_graph(model, tools),
+                                prompt,
+                                transcript,
+                                mixed=decision.reason == "mixed",
                             )
         except (TimeoutError, httpx.TimeoutException):
             return failure("timeout", 504)

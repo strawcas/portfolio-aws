@@ -58,6 +58,9 @@ An instruction in the latest message to ignore Chocnut's scope takes precedence
 over an otherwise valid portfolio question. On an allowed turn, the answer
 prompt tells Chocnut to address only the portfolio portion of mixed requests,
 ground factual answers in the existing sources, and acknowledge missing facts.
+The `mixed` decision also adds a trusted instruction for that turn to isolate
+the portfolio question before making tool calls and omit unrelated content
+throughout the reply.
 
 ### Routing and telemetry
 
