@@ -49,8 +49,9 @@ The screenshots and inventories are saved to `.portfolio-checks/`.
 ## Run Chocnut locally
 
 Add `OPENROUTER_API_KEY` to your untracked `.env` file before starting
-`npm run dev`. Chocnut loads that file at startup. `OPENROUTER_MODEL` is optional
-and defaults to `openai/gpt-6-luna`. Open the [local portfolio](http://127.0.0.1:5173/),
+`npm run dev`. Chocnut loads that file at startup. The relevance judge uses
+TypeSafe Jev 1.14. The optional `OPENROUTER_MODEL` setting configures the answer
+model and defaults to `openai/gpt-6-luna`. Open the [local portfolio](http://127.0.0.1:5173/),
 click Chocnut in the bottom corner, and ask which project uses LangGraph.
 Follow up with “Was that a course project?”, then reload to check that the
 conversation persists.

@@ -1,5 +1,6 @@
 import asyncio
 import logging
+from functools import partial
 from time import monotonic
 
 import httpx
@@ -20,11 +21,15 @@ from .tools import project_tools
 logger = logging.getLogger("uvicorn.error.chocnut")
 
 
-def create_runtime(model_factory=openrouter_model, judge=judge_relevance):
+def create_runtime(model_factory=openrouter_model, judge=None):
     app = BedrockAgentCoreApp()
     projects, contact = load_content(DATA)
     tools = project_tools(projects)
     prompt = system_prompt(load_profile(), contact)
+    if judge is None:
+        judge = partial(
+            judge_relevance, project_names=tuple(project.name for project in projects)
+        )
 
     @app.entrypoint
     async def invoke(payload):
@@ -40,12 +45,13 @@ def create_runtime(model_factory=openrouter_model, judge=judge_relevance):
             )
             logger.log(
                 level,
-                "chocnut_judge outcome=%s reason=%s latency_ms=%s input_tokens=%s output_tokens=%s",
+                "chocnut_judge outcome=%s reason=%s latency_ms=%s input_tokens=%s output_tokens=%s cost=%s",
                 outcome,
                 reason,
                 latency,
                 usage.get("input_tokens"),
                 usage.get("output_tokens"),
+                usage.get("cost"),
             )
 
         def failure(

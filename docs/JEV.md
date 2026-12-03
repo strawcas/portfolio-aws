@@ -7,16 +7,17 @@ handling greetings, portfolio questions, and natural follow-ups.
 
 ## Objective
 
-Use an LLM as a judge to determine whether the latest user message is relevant
-to Chocnut before allowing it into the main answer workflow.
+Use TypeSafe Jev 1.14 (`typesafe/jev-1.14-20261014`) through OpenRouter's Decisions
+API to classify the latest visitor message before Chocnut generates an answer.
+Jev selects a reason from a fixed set, and the runtime maps that choice to an
+`allow` or `reject` decision. [Jev model on OpenRouter](https://openrouter.ai/typesafe/jev-1.14-20261014)
 
 ## Functional Requirements
 
-- Judge the latest message after transcript validation and before the answer
-  model or project tools run. Use the same check in the local and deployed
-  AgentCore runtimes. The judge returns a structured `allow` or `reject` decision
-  with a reason from a fixed set. Give the judge only the context it needs for
-  classification and keep project tools in the answer workflow.
+- Call Jev once after transcript validation and before the answer model or
+  project tools run. Both AgentCore runtimes send bounded, role-labeled
+  conversation state and a typed `choice` question to Jev. The existing
+  `OPENROUTER_MODEL` setting configures answer generation only.
 - Allow questions about Joseph's background, skills, experience, projects,
   résumé, and public contact information. Allow explanations of a technology
   in the context of his work, even if the terminology is general. A portfolio
@@ -34,8 +35,9 @@ to Chocnut before allowing it into the main answer workflow.
   focused clarifying question. For either response, use HTTP `200` with the
   existing `{ "reply": "…" }` body so the launcher displays it as a normal reply.
   A rejected turn ends before the answer model or project tools run.
-- If the judge times out, fails, or returns an invalid decision, use the
-  existing chat-unavailable response and end the turn before answer generation.
+- If Jev times out, fails, refuses the question, or returns an invalid decision,
+  use the existing chat-unavailable response and end the turn before answer
+  generation. The judge uses no retries or model fallback.
   [Chat contract](MIGRATION_DEPLOYMENT.md#chat-contract) · [Agent entry point](../agent/entrypoint.py)
 
 ## Non-Functional Requirements
@@ -45,8 +47,8 @@ to Chocnut before allowing it into the main answer workflow.
 - Use the existing chat API, transcript and reply limits, rate limits, and
   grounded answer workflow.
 - Make the judge independently testable. Record the decision, reason category,
-  elapsed time, and token counts when available. Use operational metadata in
-  logs and keep visitor messages, replies, and credentials out of logs.
+  elapsed time, token counts, and reported cost when available. Keep visitor
+  messages, replies, and credentials out of logs.
 
 ## Expected Behavior
 
@@ -70,7 +72,10 @@ to Chocnut before allowing it into the main answer workflow.
 
 ## Acceptance Criteria
 
-- [x] The examples above have labeled test cases, including the same follow-up
+- [x] The normal runtime sends one typed decision request to Jev per valid turn.
+      Mocked transport tests verify the pinned judge model, endpoint, and
+      separation from the configured answer model.
+- [ ] The examples above have labeled test cases, including the same follow-up
       with and without project context. Evaluate paraphrases on a held-out set
       and report how often the judge allows unrelated requests or rejects
       relevant ones. Check that mixed requests receive only a portfolio answer.
@@ -83,9 +88,9 @@ to Chocnut before allowing it into the main answer workflow.
 - [x] The floating launcher on desktop and mobile shows normal redirects and
       clarifying questions. A visitor can follow either with a portfolio
       question and continue the same conversation.
-- [x] Evaluation compares end-to-end latency, token use, and estimated provider
-      cost on the same labeled turns with and without the judge. Report the
-      judge's median and 95th-percentile latency. Use those measurements to set
-      release targets in the implementation plan.
+- [ ] Evaluation compares end-to-end latency, token use, and reported provider
+      cost on the same labeled turns using Jev and the previous GPT Luna judge.
+      Report Jev's median and 95th-percentile latency and assess the release
+      targets in the implementation plan.
 
-[Evaluation results and release targets](JEV_PLAN.md#held-out-results)
+[Evaluation and release targets](JEV_PLAN.md#phase-3--evaluate-relevance-latency-and-cost)

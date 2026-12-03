@@ -14,12 +14,13 @@ reply. The web server caps the JSON body at 80 KiB and allows 10 requests per IP
 per minute. Lambda instances share this count in DynamoDB. Local development
 uses a process-local count. Throttled replies include `Retry-After`.
 
-The local and AWS agents make one relevance judge call after transcript
-validation. A rejected turn returns a fixed redirect or clarification as a
-normal `200` reply without running the answer model or project tools. Allowed
-turns use the existing two read-only project tools, up to two tool rounds and
-three answer model calls. The judge and answer workflow share a 20-second turn
-budget and the configured OpenRouter model, which defaults to `openai/gpt-6-luna`.
+The local and AWS agents use TypeSafe Jev 1.14 (`typesafe/jev-1.14-20261014`)
+through OpenRouter's Decisions API for one relevance check per validated turn.
+A rejected turn returns a fixed redirect or clarification as a normal `200`
+reply before the answer workflow. Allowed turns use the existing two read-only
+project tools, up to two tool rounds and three answer model calls. Jev and the
+answer workflow share a 20-second turn budget. `OPENROUTER_MODEL` configures
+the answer model and defaults to `openai/gpt-6-luna`.
 FastAPI gives AgentCore up to 25 seconds and sends its existing unavailable
 response when the judge or answer fails, the reply is invalid, or the runtime
 is unreachable. Page, asset, and health routes are independent of chat.

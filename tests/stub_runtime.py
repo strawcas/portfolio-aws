@@ -65,7 +65,7 @@ async def catalog_judge(_model, transcript):
         decision = JudgeDecision(decision="reject", reason="needs_context")
     else:
         decision = JudgeDecision(decision="allow", reason="portfolio")
-    return JudgeResult(decision, {"input_tokens": 40, "output_tokens": 8, "total_tokens": 48})
+    return JudgeResult(decision, {"input_tokens": 40, "output_tokens": 8})
 
 
 app = create_runtime(model_factory, catalog_judge)

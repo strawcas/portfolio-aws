@@ -67,8 +67,15 @@ def worker():
     class JudgeLog(logging.Handler):
         def emit(self, record):
             if record.msg.startswith("chocnut_judge "):
-                outcome, reason, latency, _input, _output = record.args
+                outcome, reason, latency, input_tokens, output_tokens, *cost = record.args
                 judge.update(outcome=outcome, reason=reason, latency_ms=latency)
+                # Chat-based judges emit usage through the callback. Jev uses the SDK directly.
+                if cost and input_tokens is not None and output_tokens is not None:
+                    calls.append({
+                        "input_tokens": input_tokens,
+                        "output_tokens": output_tokens,
+                        "cost": cost[0],
+                    })
 
     @asynccontextmanager
     async def model_factory():

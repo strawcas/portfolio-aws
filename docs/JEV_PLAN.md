@@ -1,7 +1,8 @@
-# Chocnut relevance judge implementation plan
+# Chocnut Jev relevance judge implementation plan
 
-Implement the relevance gate in the [JEV spec](JEV.md). Chocnut will answer
-portfolio questions, greetings, capability questions, and contextual follow-ups.
+Implement the relevance gate from the [JEV spec](JEV.md) with TypeSafe Jev.
+Chocnut will answer portfolio questions, greetings, capability questions, and
+contextual follow-ups.
 Unrelated requests will receive a redirect, and unresolved references will get a
 clarifying question. Both replies use the existing `POST /api/chat` contract.
 Judge failures use the existing chat-unavailable response.
@@ -17,30 +18,30 @@ Judge failures use the existing chat-unavailable response.
   LangGraph answer workflow allows up to two project-tool rounds and three
   answer-model calls. One judge call will share that same 20-second budget.
   [Runtime](../agent/entrypoint.py) · [Answer workflow](../agent/graph.py)
-- Start with the configured OpenRouter model and the existing no-retry and
-  provider settings. Verify that the selected model and provider accept strict
-  JSON Schema before release. Use the measured quality, latency, and cost to
-  decide whether a separate judge model is needed.
-  [Model configuration](../agent/model.py)
+- Pin the relevance judge to `typesafe/jev-1.14-20261014` on OpenRouter's
+  Decisions API. Jev uses the existing OpenRouter credential and transport.
+  `OPENROUTER_MODEL` configures answer generation and defaults to
+  `openai/gpt-6-luna`. [Model configuration](../agent/model.py) · [OpenRouter Jev model](https://openrouter.ai/typesafe/jev-1.14-20261014)
 
 ## Design
 
 ### Judge input and output
 
-Add `agent/relevance.py` for the prompt, context selection, response validation,
-and one judge call. Use a fixed system prompt and a separate message containing
-the full, validated latest visitor message and recent history as role-labeled
-data. Start with up to four prior messages and a 6,400-character history
-budget, taking a contiguous suffix of complete messages. This budget fits one
-maximum-length question and reply. Tune it on the phase 3 development cases.
-Keep the profile, catalog, and project tools in the answer workflow.
+In `agent/relevance.py`, send Jev the full validated visitor message and bounded
+role-labeled history in `state`. Keep up to four prior messages and a 6,400-character
+history budget, taking a contiguous suffix of complete messages. The trusted
+choice instructions include public project names so Jev can recognize a
+portfolio reference without an explicit mention of Joseph. The answer workflow
+uses the profile, project details, and project tools.
 [Transcript and reply models](../portfolio_shared/chat.py)
 
-Use OpenRouter's `json_schema` response format with strict mode. Validate the
-raw response as a JSON object using a strict Pydantic model with two required
-fields, `decision` and `reason`. Enforce the pairs below locally and reject
-extra fields, unknown values, and incomplete or malformed responses. Use only
-the validated pair and numeric usage metadata in the runtime.
+Ask one `choice` question with the six reason labels below through the
+OpenRouter SDK at `POST /api/alpha/decisions`. Require TypeSafe routing, deny
+data collection, and disable retries and fallback. Accept a single `relevance`
+choice from the pinned model and map it to `allow` or `reject` in code. A
+refusal, an unknown choice, a wrong model or answer type, or a malformed
+response ends the turn as unavailable. Use the validated decision and numeric
+usage metadata in the runtime. [Judge implementation](../agent/relevance.py)
 
 | Decision | Reason           | Meaning and next step                                        |
 | -------- | ---------------- | ------------------------------------------------------------ |
@@ -75,9 +76,9 @@ then returns its current unavailable message. Both rejection and judge failure
 end the turn before any answer-model or project-tool call.
 [Runtime](../agent/entrypoint.py) · [Agent client](../backend/agent_client.py)
 
-Log the judge outcome, validated reason when available, elapsed time, and
-reported input and output tokens. For failures, use fixed categories and the
-existing sanitized status handling. Keep judge metrics distinct from answer
+Log the judge outcome, validated reason when available, elapsed time, reported
+input and output tokens, and provider cost when present. For failures, use fixed
+categories and the existing sanitized status handling. Keep judge metrics distinct from answer
 usage and total turn latency so evaluation can account for each call. Represent
 missing usage as unavailable. Exclude visitor text, prior replies, raw model
 output, exception details, and credentials from logs. Keep LangSmith tracing
@@ -93,11 +94,10 @@ redirect.
 - [x] In `tests/test_relevance.py`, verify the exact context sent to the judge.
       Cover the full latest message, history ordering and limits, the same
       follow-up with and without context, and untrusted text in prior messages.
-- [x] Use a mocked OpenRouter transport to inspect the outgoing schema and
-      confirm one provider request even when it fails, with no project tools
-      attached. Verify valid decision/reason pairs, token usage when present,
-      and failure on truncated JSON, extra fields, unknown values, and
-      contradictory pairs.
+- [x] Use a mocked OpenRouter transport to verify the pinned model, bounded
+      state, typed choice, and provider settings. Verify one request even on a
+      provider failure. Check usage, cost, refusals, malformed responses,
+      unknown choices, wrong models, and extra or missing answers.
 - [x] Run `uv run --locked --extra agent python -m pytest tests/test_relevance.py`.
 
 The classifier suite passed 28 tests. The
@@ -116,6 +116,9 @@ contract to reflect the added call and the shared deadline.
       status on follow-up, and the acknowledgment that the catalog has no Rust
       project. Verify that the answer prompt limits mixed replies to the
       portfolio portion.
+- [x] In the default runtime's transport test, verify Jev runs first even with
+      an `OPENROUTER_MODEL` override. An allow leads to a chat completion using
+      the configured answer model. A reject sends only the Decisions request.
 - [x] For unrelated, ambiguous, and override cases, assert `200` with the
       expected `{ "reply": "…" }` and zero answer-model or project-tool calls.
       Exercise these paths through the SDK runtime with injected decisions.
@@ -140,7 +143,8 @@ contract to reflect the added call and the shared deadline.
       `uv run --locked --extra agent python -m pytest`, and `npm run test:browser`
       with `PORTFOLIO_BASE_URL` unset for the local browser run.
 
-Lint and build passed. The full Python suite passed 113 tests. Playwright
+The full Python suite passed 113 tests. The site lint and build checks passed
+during the original judge implementation. Playwright
 passed 20 tests in local Chrome, including the desktop and mobile launcher
 flows and recovery after a chat error. The existing FastAPI tests verified
 that invalid and throttled requests stop before the runtime and preserve
@@ -148,45 +152,48 @@ that invalid and throttled requests stop before the runtime and preserve
 
 ## Phase 3 — Evaluate relevance, latency, and cost
 
-Use the labeled spec examples for development. Prepare a held-out set of at
-least 40 distinct synthetic transcripts before tuning the prompt on the dev
-set. Include scoped and unrelated questions, mixed requests, overrides,
-contextual pairs, and long transcripts near the history limit. Freeze the labels
-before scoring. Check the final replies for grounding and portfolio-only answers
-on mixed requests. Keep this evaluation separate from the stub-based checks.
+Compare the Jev revision with the previous GPT Luna judge at `72a4c23`. Use
+the same answer model and local chat API for both versions. Run the 14
+development cases as a pilot, then score three paired passes of the 42 labeled
+held-out transcripts after warm-up. Reverse the version order on the second
+pass. Pace requests within the local quota and use the same token and cost
+accounting for both judges. [Local model setup](../README.md#run-chocnut-locally)
 
-Compare the revision before the gate with the candidate through the local chat
-API and a real provider. Start with a pilot on the development cases, then run
-the held-out comparison after setting release targets. Record both revision
-hashes. Use identical labeled transcripts, answer model, provider configuration,
-and test environment. Run three paired passes on the held-out set after warm-up,
-alternating baseline and candidate order. Pace requests so the existing quota
-permits each turn. Measure end-to-end latency at the client and judge latency in
-the runtime. [Local model setup](../README.md#run-chocnut-locally)
+- [ ] Confirm OpenRouter returns the pinned Jev model and all development cases
+      reach their expected route and reply behavior.
+- [ ] Report false accepts, false rejects, reason mismatches, judge failures,
+      and mixed-reply violations on the held-out cases. Review portfolio replies
+      for grounded facts and acknowledgment of missing details.
+- [ ] Report median and p95 judge and end-to-end latency, timeouts, input and
+      output tokens, and mean per-turn cost by expected route for both versions.
+      Include provider usage coverage and the revision hashes.
+- [ ] Check the Jev candidate against the release targets. If tuning is needed
+      after the held-out run, evaluate the revised candidate on fresh transcripts.
 
-- [x] Record numeric release targets in this plan for false accepts, false
-      rejects, candidate p95 end-to-end latency for allowed turns, unavailable
-      responses, and added cost per allowed turn. Use the pilot, baseline, and the
-      20-second deadline to set the targets before scoring the held-out run.
-      In the pilot, confirm the configured provider accepts the strict schema.
+### Release targets
 
-- [x] Report false accepts among expected rejects and false rejects among
-      expected allows as counts and rates. Show mistakes by reason and report
-      judge failures separately. Verify each spec example, including the same
-      follow-up with and without context, and record response violations on
-      mixed requests separately from judge classification errors.
-- [x] Report median and p95 judge latency for the candidate and median and p95
-      end-to-end latency for both versions. Group turns by expected decision so
-      skipped answers on rejected turns cannot mask the overhead on allowed
-      turns. Report timeouts, sample sizes, judge and answer token usage, and
-      estimated cost per turn for both versions. Use reported provider cost
-      where available or record the dated rate and estimation method. Record
-      missing usage coverage alongside the estimate.
-- [x] Verify that the spec's example flows pass and the held-out candidate
-      meets the targets. If the candidate is tuned after a held-out failure,
-      score the new candidate on fresh held-out transcripts.
+Carry forward the numeric targets from the earlier evaluation. Measure the Jev
+cost change against the previous GPT Luna judge. Both evaluations use the same
+[held-out cases](../tests/jev_heldout_cases.json).
 
-### Pilot and release targets
+| Measure                                   | Target                            |
+| ----------------------------------------- | --------------------------------- |
+| False accepts among expected rejects      | At most 2%                        |
+| False rejects among expected allows       | At most 5%                        |
+| Candidate p95 for expected allows         | At most 8 seconds                 |
+| Candidate unavailable responses           | At most 2% of all candidate turns |
+| Mean added cost per expected allowed turn | At most $0.000250                 |
+| Mixed-request replies with unrelated text | 0                                 |
+
+The [evaluation runner](../tests/jev_evaluation.py) archives the baseline and uses
+the current committed runtime as the candidate. Use `pilot` and a separate
+output file for the development comparison.
+
+```powershell
+uv run --locked --extra agent --env-file .env python -m tests.jev_evaluation heldout --baseline 72a4c23 --output .portfolio-checks/jev-1.14-heldout.jsonl
+```
+
+### Previous GPT Luna judge pilot
 
 The first live pilot classified the mixed UnderCover and math request correctly,
 but the answer included a math lesson. The revised candidate passes the `mixed`
@@ -200,29 +207,7 @@ same live OpenRouter configuration. Allowed-turn p95 rose from 3.02 s to 5.59 s,
 and average reported cost rose by $0.000094 per allowed turn. The judge's
 median and p95 were 1.01 s and 1.75 s. Both builds returned 14 successful replies.
 
-The targets below were set before scoring the 42
-[held-out cases](../tests/jev_heldout_cases.json). The latency limit leaves room
-for provider variation while keeping p95 below half the shared 20-second budget.
-The cost limit allows variation around the measured pilot increase.
-
-| Measure                                   | Target                            |
-| ----------------------------------------- | --------------------------------- |
-| False accepts among expected rejects      | At most 2%                        |
-| False rejects among expected allows       | At most 5%                        |
-| Candidate p95 for expected allows         | At most 8 seconds                 |
-| Candidate unavailable responses           | At most 2% of all candidate turns |
-| Mean added cost per expected allowed turn | At most $0.000250                 |
-| Mixed-request replies with unrelated text | 0                                 |
-
-The [evaluation runner](../tests/jev_evaluation.py) archives the baseline source,
-uses the committed candidate, and paces each version within its local quota.
-Use `pilot` with a separate output file to rerun the development cases.
-
-```powershell
-uv run --locked --extra agent --env-file .env python -m tests.jev_evaluation heldout --baseline 5465235 --output .portfolio-checks/jev-heldout.jsonl
-```
-
-### Held-out results
+### Previous GPT Luna judge held-out results
 
 On December 4, 2026, baseline `5465235` and candidate `72a4c23` each ran the
 same 42 synthetic transcripts three times against live `openai/gpt-6-luna`

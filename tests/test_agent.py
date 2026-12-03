@@ -213,7 +213,7 @@ def test_judge_failures_use_the_sanitized_fastapi_response(mode, status, outcome
             pytest.fail("The runtime must cancel a slow judge")
         if mode == "provider":
             raise OpenRouterError(private_text, httpx.Response(503, text=private_text))
-        raise InvalidJudgeResponse({"input_tokens": 40, "output_tokens": 8, "total_tokens": 48})
+        raise InvalidJudgeResponse({"input_tokens": 40, "output_tokens": 8})
 
     with TestClient(entrypoint.create_runtime(factory, judge)) as runtime:
         def forward(request):
