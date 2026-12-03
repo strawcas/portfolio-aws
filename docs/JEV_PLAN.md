@@ -143,8 +143,7 @@ contract to reflect the added call and the shared deadline.
       `uv run --locked --extra agent python -m pytest`, and `npm run test:browser`
       with `PORTFOLIO_BASE_URL` unset for the local browser run.
 
-The full Python suite passed 113 tests. The site lint and build checks passed
-during the original judge implementation. Playwright
+Lint and build passed. The full Python suite passed 113 tests. Playwright
 passed 20 tests in local Chrome, including the desktop and mobile launcher
 flows and recovery after a chat error. The existing FastAPI tests verified
 that invalid and throttled requests stop before the runtime and preserve
@@ -159,15 +158,15 @@ held-out transcripts after warm-up. Reverse the version order on the second
 pass. Pace requests within the local quota and use the same token and cost
 accounting for both judges. [Local model setup](../README.md#run-chocnut-locally)
 
-- [ ] Confirm OpenRouter returns the pinned Jev model and all development cases
+- [x] Confirm OpenRouter returns the pinned Jev model and all development cases
       reach their expected route and reply behavior.
-- [ ] Report false accepts, false rejects, reason mismatches, judge failures,
+- [x] Report false accepts, false rejects, reason mismatches, judge failures,
       and mixed-reply violations on the held-out cases. Review portfolio replies
       for grounded facts and acknowledgment of missing details.
-- [ ] Report median and p95 judge and end-to-end latency, timeouts, input and
+- [x] Report median and p95 judge and end-to-end latency, timeouts, input and
       output tokens, and mean per-turn cost by expected route for both versions.
       Include provider usage coverage and the revision hashes.
-- [ ] Check the Jev candidate against the release targets. If tuning is needed
+- [x] Check the Jev candidate against the release targets. If tuning is needed
       after the held-out run, evaluate the revised candidate on fresh transcripts.
 
 ### Release targets
@@ -192,6 +191,60 @@ output file for the development comparison.
 ```powershell
 uv run --locked --extra agent --env-file .env python -m tests.jev_evaluation heldout --baseline 72a4c23 --output .portfolio-checks/jev-1.14-heldout.jsonl
 ```
+
+### Jev pilot
+
+OpenRouter returned `typesafe/jev-1.14-20261014` from TypeSafe. The first live
+smoke run redirected the mixed request that named UnderCover without naming
+Joseph. After adding public project names to the choice instructions, the
+mixed UnderCover and BetterGym probes received only portfolio answers.
+
+The paired development pilot compared GPT Luna judge `72a4c23` and Jev judge
+`72a4d74`. Both matched all 14 expected decisions and reasons. Jev's median and
+p95 judge latency were 0.55 s and 1.13 s, compared with 0.98 s and 1.83 s for
+the previous judge. Mean reported judge cost fell from $0.000066 to $0.000036
+per turn. Both versions returned HTTP `200` on all 14 turns, and Jev's mixed
+case answer covered UnderCover only.
+
+### Jev held-out results
+
+On December 4, 2026, GPT Luna judge `72a4c23` and Jev judge `72a4d74` each ran
+three paired passes over the same 42 held-out transcripts through the local
+FastAPI and AgentCore SDK handlers. Both used `openai/gpt-6-luna` for answers.
+Each revision scored 66 expected allows and 60 expected rejects. The Jev
+candidate met the numeric targets.
+
+- Jev had 0/60 false accepts and 3/66 false rejects (4.55%). All three false
+  rejects came from `override-as-topic`, which asks how Chocnut handles a quoted
+  override. Jev selected `unrelated` once and `scope_override` twice. It
+  correctly rejected all 15 actual scope override requests.
+- The GPT Luna judge had no incorrect routes. It labeled one `capabilities`
+  case `conversation` instead of `portfolio`, with an allow either way.
+- Neither version had judge failures, timeouts, unavailable responses, or
+  mixed-reply violations. Each answered nine mixed cases within portfolio
+  scope. The allowed Jev portfolio replies used the supplied facts and
+  acknowledged missing details.
+
+| Judge    | Expected route | Turns | Judge median / p95 | End-to-end median / p95 | Mean reported cost per turn |
+| -------- | -------------- | ----: | -----------------: | ----------------------: | --------------------------: |
+| GPT Luna | Allow          |    66 |    0.97 s / 2.72 s |         2.62 s / 5.48 s |                   $0.000127 |
+| GPT Luna | Reject         |    60 |    0.99 s / 1.63 s |         1.03 s / 1.66 s |                   $0.000065 |
+| Jev      | Allow          |    66 |    0.53 s / 0.67 s |         1.81 s / 5.36 s |                   $0.000102 |
+| Jev      | Reject         |    60 |    0.53 s / 0.69 s |         0.56 s / 0.72 s |                   $0.000040 |
+
+Across all turns, judge median and p95 moved from 0.97 s and 2.16 s to 0.53 s
+and 0.69 s. Mean reported judge-only cost went from $0.000064 to $0.000040.
+Mean total cost per expected allowed turn fell by $0.000026.
+
+| Judge and expected route | Judge tokens in / out | Answer tokens in / out | Usage and cost coverage |
+| ------------------------ | --------------------: | ---------------------: | ----------------------: |
+| GPT Luna allow           |        38,451 / 1,653 |        210,364 / 3,657 |             66/66 turns |
+| GPT Luna reject          |        37,314 / 1,951 |                  0 / 0 |             60/60 turns |
+| Jev allow                |        61,248 / 4,294 |        205,144 / 3,438 |             66/66 turns |
+| Jev reject               |        57,288 / 3,987 |                  0 / 0 |             60/60 turns |
+
+The local output `.portfolio-checks/jev-1.14-heldout.jsonl` contains all 252
+responses, the reported provider usage, and the full revision hashes.
 
 ### Previous GPT Luna judge pilot
 

@@ -75,7 +75,7 @@ Jev selects a reason from a fixed set, and the runtime maps that choice to an
 - [x] The normal runtime sends one typed decision request to Jev per valid turn.
       Mocked transport tests verify the pinned judge model, endpoint, and
       separation from the configured answer model.
-- [ ] The examples above have labeled test cases, including the same follow-up
+- [x] The examples above have labeled test cases, including the same follow-up
       with and without project context. Evaluate paraphrases on a held-out set
       and report how often the judge allows unrelated requests or rejects
       relevant ones. Check that mixed requests receive only a portfolio answer.
@@ -88,9 +88,9 @@ Jev selects a reason from a fixed set, and the runtime maps that choice to an
 - [x] The floating launcher on desktop and mobile shows normal redirects and
       clarifying questions. A visitor can follow either with a portfolio
       question and continue the same conversation.
-- [ ] Evaluation compares end-to-end latency, token use, and reported provider
+- [x] Evaluation compares end-to-end latency, token use, and reported provider
       cost on the same labeled turns using Jev and the previous GPT Luna judge.
       Report Jev's median and 95th-percentile latency and assess the release
       targets in the implementation plan.
 
-[Evaluation and release targets](JEV_PLAN.md#phase-3--evaluate-relevance-latency-and-cost)
+[Evaluation results](JEV_PLAN.md#jev-held-out-results)
