@@ -38,12 +38,14 @@ import {
     SiLanggraph,
     SiModelcontextprotocol,
     SiClaude,
+    SiClaudecode,
     SiPytest,
     SiVitest,
 } from "react-icons/si";
 import { FaAws, FaCss3Alt } from "react-icons/fa";
 import {
     TbBrandCSharp,
+    TbBrandGoogle,
     TbBrandOpenai,
     TbActivity,
     TbBoxMultiple,
@@ -171,6 +173,8 @@ const groups = [
             ["npm", SiNpm, "#ed9b83"],
             ["Figma", SiFigma, "#b89be8"],
             ["Codex", TbBrandOpenai, "#eeeaf6"],
+            ["Claude Code", SiClaudecode, "#ed9b83"],
+            ["Google Antigravity", TbBrandGoogle, "#8eb9f1"],
         ],
     },
 ];

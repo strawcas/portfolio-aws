@@ -196,7 +196,15 @@
             "Vercel"
         ],
         "testing": ["pytest", "Vitest", "Playwright"],
-        "developmentTools": ["Vite", "uv", "npm", "Figma", "Codex"],
+        "developmentTools": [
+            "Vite",
+            "uv",
+            "npm",
+            "Figma",
+            "Codex",
+            "Claude Code",
+            "Google Antigravity"
+        ],
         "gameEngines": ["Godot", "Unity"]
     },
     "recentLearning": "Joseph studied agentic RAG, agent memory, and responsible AI delivery in his FDE coursework. He has also been learning Qdrant. UnderCover applies document retrieval and MCP to give the claim agent access to policy and claims guidance.",
