@@ -1,0 +1,1205 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to main content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f1e6]:
+    - generic:
+      - generic: "How to properly write and format a Cover Letter: : r/CoverLetters"
+      - banner [ref=f1e10]:
+        - navigation [ref=f1e11]:
+          - link "Home" [ref=f1e15] [cursor=pointer]:
+            - /url: https://www.reddit.com/
+          - search [ref=f1e33]:
+            - generic [ref=f1e35]:
+              - generic "Remove r/CoverLetters filter and expand search to all of Reddit" [ref=f1e41] [cursor=pointer]:
+                - button [pressed] [ref=f1e42]:
+                  - generic [aria-hidden] [ref=f1e46]: r/CoverLetters
+              - textbox "Remove r/CoverLetters filter and expand search to all of Reddit" [ref=f1e52]:
+                - /placeholder: Search in ⁨r/CoverLetters⁩
+          - generic [ref=f1e53]:
+            - link "Sign Up" [ref=f1e59] [cursor=pointer]:
+              - /url: https://www.reddit.com/register/
+            - link "Log In" [ref=f1e65] [cursor=pointer]:
+              - /url: https://www.reddit.com/login/
+            - button "Expand user menu" [ref=f1e72] [cursor=pointer]
+      - generic [ref=f1e78]:
+        - generic [ref=f1e79]:
+          - generic [ref=f1e80]:
+            - generic:
+              - generic:
+                - link "Skip to Sign up" [ref=f1e81] [cursor=pointer]:
+                  - /url: "#left-sidebar-container"
+                - link "Skip to Right Sidebar" [ref=f1e82] [cursor=pointer]:
+                  - /url: "#right-sidebar-container"
+          - generic [ref=f1e83]:
+            - main [ref=f1e84]:
+              - 'generic "How to properly write and format a Cover Letter: : r/CoverLetters"'
+              - generic [ref=f1e85]:
+                - generic [ref=f1e86]:
+                  - generic [ref=f1e87]:
+                    - button "Back" [ref=f1e89] [cursor=pointer]
+                    - link "Go to CoverLetters" [ref=f1e97] [cursor=pointer]:
+                      - /url: https://www.reddit.com/r/CoverLetters/
+                    - group [ref=f1e102]:
+                      - generic [ref=f1e103]:
+                        - link "r/CoverLetters" [ref=f1e107] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/CoverLetters/
+                        - generic [aria-hidden] [ref=f1e108]: •
+                        - time [ref=f1e110]: 3y ago
+                      - 'link "Author: dancedanidance" [ref=f1e116] [cursor=pointer]':
+                        - /url: https://www.reddit.com/user/dancedanidance/
+                        - generic [ref=f1e117]: u/dancedanidance
+                  - button "Open user actions" [ref=f1e122] [cursor=pointer]
+                - generic [ref=f1e128]:
+                  - 'heading "Post Title: How to properly write and format a Cover Letter:" [level=1] [ref=f1e129]': "How to properly write and format a Cover Letter:"
+                  - 'link "Flair: Information/Resource" [ref=f1e132] [cursor=pointer]':
+                    - /url: /r/CoverLetters/?f=flair_name%3A%22Information%2FResource%22
+                    - 'generic "Flair: Information/Resource" [ref=f1e134]': Information/Resource
+                - generic [ref=f1e140]:
+                  - generic [ref=f1e141]:
+                    - generic [ref=f1e142]:
+                      - list [ref=f1e144] [cursor=pointer]:
+                        - listitem [ref=f1e145]:
+                          - figure [ref=f1e146]:
+                            - img "r/CoverLetters - How to properly write and format a Cover Letter:" [ref=f1e147]
+                      - group [ref=f1e152]:
+                        - button "Page 1 (Current page)" [ref=f1e154] [cursor=pointer]
+                        - button "Page 2" [ref=f1e156] [cursor=pointer]
+                    - generic [ref=f1e159]:
+                      - button "Previous page" [disabled]
+                    - button "Next page" [ref=f1e162] [cursor=pointer]
+                  - generic [ref=f1e167]: Item 1 of 2
+                - paragraph [ref=f1e172]: Let me know if you have any tips for cover letters! They are the hardest part of the job application easily!
+                - generic "Actions available for this post" [ref=f1e174]:
+                  - generic [ref=f1e177]:
+                    - button "Upvote" [ref=f1e178] [cursor=pointer]
+                    - generic [ref=f1e183]: "83"
+                    - button "Downvote" [ref=f1e185] [cursor=pointer]
+                  - button "62 Go to comments" [ref=f1e190] [cursor=pointer]:
+                    - generic [ref=f1e191]: "62"
+                    - generic [ref=f1e197]: Go to comments
+                  - button "Share" [ref=f1e201] [cursor=pointer]
+              - 'generic "We''re hiring Backend Chat Support. • Fully remote, work from home • Shift: 4 PM to 12 AM • Flexible, fair, performance-oriented payment system: the better you perform, the more you earn • Training provided Apply in 2 minutes and book a short intro call." [ref=f1e208]':
+                - generic [ref=f1e209]:
+                  - 'link "Advertisement: We''re hiring Backend Chat Support. • Fully remote, work from home • Shift: 4 PM to 12 AM • Flexible, fair, performance-oriented payment system: the better you perform, the more you earn • Training provided Apply in 2 minutes and book a short intro call." [ref=f1e210] [cursor=pointer]':
+                    - /url: https://alb.reddit.com/cr?za=MVua_q_pPTHflPw6dKE5KJnQlXlKCartU_qUmSiatLJn1nqYeQ6HEJqGVDsIGE9iOqXiTfM8NVa2Xv78O94G1xvVIFLUHHt2-AODGurnkGTZOAoAwyR8dOXLa0F8-p1lpKl3Hw1TxuXKM4Qlj04ncOuVIm74kuAJsaiiDsMA0YT_yepjOfZwCSO1Rj34Yv3Uxo0nf4dRZ2T8QAQ72aAma6-uhN3kv361M64gaVHjk7PvLeizYwuGdVrsDR9IgBC-ys6XVKtntvw5ZceSzNawEF2E7Ik42Dio6ngJUme2jkQH5KVyoDOZdKILA1E9vCVcIIZXWUXvRWUj2HueQqzXP9zOeSzxEScCUB-Z-md1XFU7eMm9AfpWYmEvwTNZ8eRlw1MEjguVO0BnCbfmtE_Y4M3h5vRLKVAYrS9mqOatLkJQBVvPBQgqupHUcuYZ-V5LbWc53K4O9IpHWaWYdia33ihtzsfy2YX2J-h9b0qNlsOGXnzWKzDclES-pu5vBzA_JLooe2FmtqgdnB3k1TV8uOmATeUw4kaAHCnWC3M0BdVNek6fL-2SqRGl0x5Q7TEPYUquQfz4zy-pLkJ8KGujvS-toiM6An2OaI3U27G_us6a7p-7ybuSMVm3w6gaqtTJhrNwkNtDaDJOySSxrBis_oZpaHESQUHahaFaVXwbhr-sWCMsNiarTLycXznohWV3czceTQw&zp=j7nhbAOrs3uO_710RZPvMiB-fsTLHVy9GgG1oZyFk0-LM8dwqyH7pgUBL3sg64LEvg-7q3iu_r3LWMZh0HbkFXxG3sPXe3zi2BqWYZgLDteVePhIlo126DFujJLmLZ_jNjebq_Jq1b70WdUl-Jv_qamcalPrdPxFRAFCitnKph_e9BJXgH2zaX85zKUzB69xP24Natq6N5oJqlkgMuEQprioPczt3PV5anw2bOLZYJ0GPCrlqCeEuG_UUCfmTcfvYtryAaHYD4Qugz1D8AogTkYXTfJO
+                  - generic [ref=f1e211]:
+                    - generic [ref=f1e212]:
+                      - link "Entire-Insurance-572" [ref=f1e215] [cursor=pointer]:
+                        - /url: /user/Entire-Insurance-572/
+                        - img "u/Entire-Insurance-572 avatar" [ref=f1e218]
+                      - generic [ref=f1e220]: •
+                      - link "Ad" [ref=f1e222] [cursor=pointer]:
+                        - /url: /user/Entire-Insurance-572/
+                      - link [ref=f1e224] [cursor=pointer]:
+                        - /url: https://alb.reddit.com/cr?za=MVua_q_pPTHflPw6dKE5KJnQlXlKCartU_qUmSiatLJn1nqYeQ6HEJqGVDsIGE9iOqXiTfM8NVa2Xv78O94G1xvVIFLUHHt2-AODGurnkGTZOAoAwyR8dOXLa0F8-p1lpKl3Hw1TxuXKM4Qlj04ncOuVIm74kuAJsaiiDsMA0YT_yepjOfZwCSO1Rj34Yv3Uxo0nf4dRZ2T8QAQ72aAma6-uhN3kv361M64gaVHjk7PvLeizYwuGdVrsDR9IgBC-ys6XVKtntvw5ZceSzNawEF2E7Ik42Dio6ngJUme2jkQH5KVyoDOZdKILA1E9vCVcIIZXWUXvRWUj2HueQqzXP9zOeSzxEScCUB-Z-md1XFU7eMm9AfpWYmEvwTNZ8eRlw1MEjguVO0BnCbfmtE_Y4M3h5vRLKVAYrS9mqOatLkJQBVvPBQgqupHUcuYZ-V5LbWc53K4O9IpHWaWYdia33ihtzsfy2YX2J-h9b0qNlsOGXnzWKzDclES-pu5vBzA_JLooe2FmtqgdnB3k1TV8uOmATeUw4kaAHCnWC3M0BdVNek6fL-2SqRGl0x5Q7TEPYUquQfz4zy-pLkJ8KGujvS-toiM6An2OaI3U27G_us6a7p-7ybuSMVm3w6gaqtTJhrNwkNtDaDJOySSxrBis_oZpaHESQUHahaFaVXwbhr-sWCMsNiarTLycXznohWV3czceTQw&zp=j7nhbAOrs3uO_710RZPvMiB-fsTLHVy9GgG1oZyFk0-LM8dwqyH7pgUBL3sg64LEvg-7q3iu_r3LWMZh0HbkFXxG3sPXe3zi2BqWYZgLDteVePhIlo126DFujJLmLZ_jNjebq_Jq1b70WdUl-Jv_qamcalPrdPxFRAFCitnKph_e9BJXgH2zaX85zKUzB69xP24Natq6N5oJqlkgMuEQprioPczt3PV5anw2bOLZYJ0GPCrlqCeEuG_UUCfmTcfvYtryAaHYD4Qugz1D8AogTkYXTfJO
+                    - button "Open user actions" [ref=f1e230] [cursor=pointer]
+                  - generic [ref=f1e236]:
+                    - generic [ref=f1e237]:
+                      - 'link "We''re hiring Backend Chat Support. • Fully remote, work from home • Shift: 4 PM to 12 AM • Flexible, fair, performance-oriented payment system: the better you perform, the more you earn • Training provided Apply in 2 minutes and book a short intro call." [ref=f1e239] [cursor=pointer]':
+                        - /url: https://alb.reddit.com/cr?za=MVua_q_pPTHflPw6dKE5KJnQlXlKCartU_qUmSiatLJn1nqYeQ6HEJqGVDsIGE9iOqXiTfM8NVa2Xv78O94G1xvVIFLUHHt2-AODGurnkGTZOAoAwyR8dOXLa0F8-p1lpKl3Hw1TxuXKM4Qlj04ncOuVIm74kuAJsaiiDsMA0YT_yepjOfZwCSO1Rj34Yv3Uxo0nf4dRZ2T8QAQ72aAma6-uhN3kv361M64gaVHjk7PvLeizYwuGdVrsDR9IgBC-ys6XVKtntvw5ZceSzNawEF2E7Ik42Dio6ngJUme2jkQH5KVyoDOZdKILA1E9vCVcIIZXWUXvRWUj2HueQqzXP9zOeSzxEScCUB-Z-md1XFU7eMm9AfpWYmEvwTNZ8eRlw1MEjguVO0BnCbfmtE_Y4M3h5vRLKVAYrS9mqOatLkJQBVvPBQgqupHUcuYZ-V5LbWc53K4O9IpHWaWYdia33ihtzsfy2YX2J-h9b0qNlsOGXnzWKzDclES-pu5vBzA_JLooe2FmtqgdnB3k1TV8uOmATeUw4kaAHCnWC3M0BdVNek6fL-2SqRGl0x5Q7TEPYUquQfz4zy-pLkJ8KGujvS-toiM6An2OaI3U27G_us6a7p-7ybuSMVm3w6gaqtTJhrNwkNtDaDJOySSxrBis_oZpaHESQUHahaFaVXwbhr-sWCMsNiarTLycXznohWV3czceTQw&zp=j7nhbAOrs3uO_710RZPvMiB-fsTLHVy9GgG1oZyFk0-LM8dwqyH7pgUBL3sg64LEvg-7q3iu_r3LWMZh0HbkFXxG3sPXe3zi2BqWYZgLDteVePhIlo126DFujJLmLZ_jNjebq_Jq1b70WdUl-Jv_qamcalPrdPxFRAFCitnKph_e9BJXgH2zaX85zKUzB69xP24Natq6N5oJqlkgMuEQprioPczt3PV5anw2bOLZYJ0GPCrlqCeEuG_UUCfmTcfvYtryAaHYD4Qugz1D8AogTkYXTfJO
+                      - generic [ref=f1e240]:
+                        - link [ref=f1e241] [cursor=pointer]:
+                          - /url: https://alb.reddit.com/cr?za=MVua_q_pPTHflPw6dKE5KJnQlXlKCartU_qUmSiatLJn1nqYeQ6HEJqGVDsIGE9iOqXiTfM8NVa2Xv78O94G1xvVIFLUHHt2-AODGurnkGTZOAoAwyR8dOXLa0F8-p1lpKl3Hw1TxuXKM4Qlj04ncOuVIm74kuAJsaiiDsMA0YT_yepjOfZwCSO1Rj34Yv3Uxo0nf4dRZ2T8QAQ72aAma6-uhN3kv361M64gaVHjk7PvLeizYwuGdVrsDR9IgBC-ys6XVKtntvw5ZceSzNawEF2E7Ik42Dio6ngJUme2jkQH5KVyoDOZdKILA1E9vCVcIIZXWUXvRWUj2HueQqzXP9zOeSzxEScCUB-Z-md1XFU7eMm9AfpWYmEvwTNZ8eRlw1MEjguVO0BnCbfmtE_Y4M3h5vRLKVAYrS9mqOatLkJQBVvPBQgqupHUcuYZ-V5LbWc53K4O9IpHWaWYdia33ihtzsfy2YX2J-h9b0qNlsOGXnzWKzDclES-pu5vBzA_JLooe2FmtqgdnB3k1TV8uOmATeUw4kaAHCnWC3M0BdVNek6fL-2SqRGl0x5Q7TEPYUquQfz4zy-pLkJ8KGujvS-toiM6An2OaI3U27G_us6a7p-7ybuSMVm3w6gaqtTJhrNwkNtDaDJOySSxrBis_oZpaHESQUHahaFaVXwbhr-sWCMsNiarTLycXznohWV3czceTQw&zp=j7nhbAOrs3uO_710RZPvMiB-fsTLHVy9GgG1oZyFk0-LM8dwqyH7pgUBL3sg64LEvg-7q3iu_r3LWMZh0HbkFXxG3sPXe3zi2BqWYZgLDteVePhIlo126DFujJLmLZ_jNjebq_Jq1b70WdUl-Jv_qamcalPrdPxFRAFCitnKph_e9BJXgH2zaX85zKUzB69xP24Natq6N5oJqlkgMuEQprioPczt3PV5anw2bOLZYJ0GPCrlqCeEuG_UUCfmTcfvYtryAaHYD4Qugz1D8AogTkYXTfJO
+                        - generic [ref=f1e242]:
+                          - link "Contact Us" [ref=f1e243] [cursor=pointer]:
+                            - /url: https://alb.reddit.com/cr?za=MVua_q_pPTHflPw6dKE5KJnQlXlKCartU_qUmSiatLJn1nqYeQ6HEJqGVDsIGE9iOqXiTfM8NVa2Xv78O94G1xvVIFLUHHt2-AODGurnkGTZOAoAwyR8dOXLa0F8-p1lpKl3Hw1TxuXKM4Qlj04ncOuVIm74kuAJsaiiDsMA0YT_yepjOfZwCSO1Rj34Yv3Uxo0nf4dRZ2T8QAQ72aAma6-uhN3kv361M64gaVHjk7PvLeizYwuGdVrsDR9IgBC-ys6XVKtntvw5ZceSzNawEF2E7Ik42Dio6ngJUme2jkQH5KVyoDOZdKILA1E9vCVcIIZXWUXvRWUj2HueQqzXP9zOeSzxEScCUB-Z-md1XFU7eMm9AfpWYmEvwTNZ8eRlw1MEjguVO0BnCbfmtE_Y4M3h5vRLKVAYrS9mqOatLkJQBVvPBQgqupHUcuYZ-V5LbWc53K4O9IpHWaWYdia33ihtzsfy2YX2J-h9b0qNlsOGXnzWKzDclES-pu5vBzA_JLooe2FmtqgdnB3k1TV8uOmATeUw4kaAHCnWC3M0BdVNek6fL-2SqRGl0x5Q7TEPYUquQfz4zy-pLkJ8KGujvS-toiM6An2OaI3U27G_us6a7p-7ybuSMVm3w6gaqtTJhrNwkNtDaDJOySSxrBis_oZpaHESQUHahaFaVXwbhr-sWCMsNiarTLycXznohWV3czceTQw&zp=j7nhbAOrs3uO_710RZPvMiB-fsTLHVy9GgG1oZyFk0-LM8dwqyH7pgUBL3sg64LEvg-7q3iu_r3LWMZh0HbkFXxG3sPXe3zi2BqWYZgLDteVePhIlo126DFujJLmLZ_jNjebq_Jq1b70WdUl-Jv_qamcalPrdPxFRAFCitnKph_e9BJXgH2zaX85zKUzB69xP24Natq6N5oJqlkgMuEQprioPczt3PV5anw2bOLZYJ0GPCrlqCeEuG_UUCfmTcfvYtryAaHYD4Qugz1D8AogTkYXTfJO
+                          - link "hiringphilippines.careers" [ref=f1e247] [cursor=pointer]:
+                            - /url: https://alb.reddit.com/cr?za=MVua_q_pPTHflPw6dKE5KJnQlXlKCartU_qUmSiatLJn1nqYeQ6HEJqGVDsIGE9iOqXiTfM8NVa2Xv78O94G1xvVIFLUHHt2-AODGurnkGTZOAoAwyR8dOXLa0F8-p1lpKl3Hw1TxuXKM4Qlj04ncOuVIm74kuAJsaiiDsMA0YT_yepjOfZwCSO1Rj34Yv3Uxo0nf4dRZ2T8QAQ72aAma6-uhN3kv361M64gaVHjk7PvLeizYwuGdVrsDR9IgBC-ys6XVKtntvw5ZceSzNawEF2E7Ik42Dio6ngJUme2jkQH5KVyoDOZdKILA1E9vCVcIIZXWUXvRWUj2HueQqzXP9zOeSzxEScCUB-Z-md1XFU7eMm9AfpWYmEvwTNZ8eRlw1MEjguVO0BnCbfmtE_Y4M3h5vRLKVAYrS9mqOatLkJQBVvPBQgqupHUcuYZ-V5LbWc53K4O9IpHWaWYdia33ihtzsfy2YX2J-h9b0qNlsOGXnzWKzDclES-pu5vBzA_JLooe2FmtqgdnB3k1TV8uOmATeUw4kaAHCnWC3M0BdVNek6fL-2SqRGl0x5Q7TEPYUquQfz4zy-pLkJ8KGujvS-toiM6An2OaI3U27G_us6a7p-7ybuSMVm3w6gaqtTJhrNwkNtDaDJOySSxrBis_oZpaHESQUHahaFaVXwbhr-sWCMsNiarTLycXznohWV3czceTQw&zp=j7nhbAOrs3uO_710RZPvMiB-fsTLHVy9GgG1oZyFk0-LM8dwqyH7pgUBL3sg64LEvg-7q3iu_r3LWMZh0HbkFXxG3sPXe3zi2BqWYZgLDteVePhIlo126DFujJLmLZ_jNjebq_Jq1b70WdUl-Jv_qamcalPrdPxFRAFCitnKph_e9BJXgH2zaX85zKUzB69xP24Natq6N5oJqlkgMuEQprioPczt3PV5anw2bOLZYJ0GPCrlqCeEuG_UUCfmTcfvYtryAaHYD4Qugz1D8AogTkYXTfJO
+                    - link [ref=f1e250] [cursor=pointer]:
+                      - /url: https://alb.reddit.com/cr?za=MVua_q_pPTHflPw6dKE5KJnQlXlKCartU_qUmSiatLJn1nqYeQ6HEJqGVDsIGE9iOqXiTfM8NVa2Xv78O94G1xvVIFLUHHt2-AODGurnkGTZOAoAwyR8dOXLa0F8-p1lpKl3Hw1TxuXKM4Qlj04ncOuVIm74kuAJsaiiDsMA0YT_yepjOfZwCSO1Rj34Yv3Uxo0nf4dRZ2T8QAQ72aAma6-uhN3kv361M64gaVHjk7PvLeizYwuGdVrsDR9IgBC-ys6XVKtntvw5ZceSzNawEF2E7Ik42Dio6ngJUme2jkQH5KVyoDOZdKILA1E9vCVcIIZXWUXvRWUj2HueQqzXP9zOeSzxEScCUB-Z-md1XFU7eMm9AfpWYmEvwTNZ8eRlw1MEjguVO0BnCbfmtE_Y4M3h5vRLKVAYrS9mqOatLkJQBVvPBQgqupHUcuYZ-V5LbWc53K4O9IpHWaWYdia33ihtzsfy2YX2J-h9b0qNlsOGXnzWKzDclES-pu5vBzA_JLooe2FmtqgdnB3k1TV8uOmATeUw4kaAHCnWC3M0BdVNek6fL-2SqRGl0x5Q7TEPYUquQfz4zy-pLkJ8KGujvS-toiM6An2OaI3U27G_us6a7p-7ybuSMVm3w6gaqtTJhrNwkNtDaDJOySSxrBis_oZpaHESQUHahaFaVXwbhr-sWCMsNiarTLycXznohWV3czceTQw&zp=j7nhbAOrs3uO_710RZPvMiB-fsTLHVy9GgG1oZyFk0-LM8dwqyH7pgUBL3sg64LEvg-7q3iu_r3LWMZh0HbkFXxG3sPXe3zi2BqWYZgLDteVePhIlo126DFujJLmLZ_jNjebq_Jq1b70WdUl-Jv_qamcalPrdPxFRAFCitnKph_e9BJXgH2zaX85zKUzB69xP24Natq6N5oJqlkgMuEQprioPczt3PV5anw2bOLZYJ0GPCrlqCeEuG_UUCfmTcfvYtryAaHYD4Qugz1D8AogTkYXTfJO
+                      - 'img "Thumbnail image: We''re hiring Backend Chat Support. • Fully remote, work from home • Shift: 4 PM to 12 AM • Flexible, fair, performance-oriented payment system: the better you perform, the more you earn • Training provided Apply in 2 minutes and book a short intro call." [ref=f1e251]'
+              - generic [ref=f1e253]:
+                - generic:
+                  - generic [ref=f1e254]:
+                    - button "Button to add a comment" [disabled]:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - textbox [disabled]:
+                                  - /placeholder: Join the conversation
+                  - generic [ref=f1e259]:
+                    - generic [ref=f1e261]:
+                      - generic [aria-hidden] [ref=f1e262]: "Sort by:"
+                      - button "Sort by Best" [ref=f1e267] [cursor=pointer]:
+                        - generic [ref=f1e268]: Best
+                    - button "Search Comments Expand comment search" [ref=f1e276] [cursor=pointer]:
+                      - generic [ref=f1e277]: Search Comments
+                      - generic [ref=f1e284]: Expand comment search
+              - region "Comments" [ref=f1e287]:
+                - heading "Comments Section" [level=1] [ref=f1e288]
+                - article "Comment from dontknowdontcare17 1 year ago" [ref=f1e290]:
+                  - generic [ref=f1e291] [cursor=pointer]:
+                    - link "dontknowdontcare17's profile --- avatar" [ref=f1e297]:
+                      - /url: https://www.reddit.com/user/dontknowdontcare17/
+                      - img "u/dontknowdontcare17 avatar" [ref=f1e300]
+                    - generic [ref=f1e304]:
+                      - link "dontknowdontcare17's profile" [ref=f1e308]:
+                        - /url: https://www.reddit.com/user/dontknowdontcare17/
+                        - generic [ref=f1e309]: dontknowdontcare17
+                      - generic [aria-hidden] [ref=f1e311]: •
+                      - link [ref=f1e313]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/ndskvpf/
+                        - time [ref=f1e315]: 1y ago
+                  - generic [ref=f1e317]:
+                    - generic [ref=f1e320]:
+                      - paragraph [ref=f1e321]: No one is reading cover letters.. not sure why they still ask them.
+                      - paragraph [ref=f1e322]:
+                        - text: If you want to stand better to try to reach out to the
+                        - link "hiring manager" [ref=f1e325] [cursor=pointer]:
+                          - /url: /search/?q=hiring+manager+cover+letter&cId=de2252ea-88de-424b-b580-c817306032ce&iId=b0786535-f8f7-4f33-8261-17f7674855a6
+                        - text: of the position. Some tools like
+                        - link "pitchmeai chrome extension" [ref=f1e331] [cursor=pointer]:
+                          - /url: /search/?q=pitchmeai+chrome+extension&cId=a1782d1b-6f78-4f9d-ab61-3b26a9f9237a&iId=6b3b5c45-2e69-4787-b926-1ed58e1078ed
+                        - text: does it for you
+                    - 'article "Comment thread level 1: Reply from Own_Signature149 10 months ago" [ref=f1e339]':
+                      - generic [ref=f1e340] [cursor=pointer]:
+                        - link "Own_Signature149's profile --- avatar" [ref=f1e346]:
+                          - /url: https://www.reddit.com/user/Own_Signature149/
+                          - img "u/Own_Signature149 avatar" [ref=f1e349]
+                        - generic [ref=f1e353]:
+                          - link "Own_Signature149's profile" [ref=f1e357]:
+                            - /url: https://www.reddit.com/user/Own_Signature149/
+                            - generic [ref=f1e358]: Own_Signature149
+                          - generic [aria-hidden] [ref=f1e360]: •
+                          - link [ref=f1e362]:
+                            - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/o3t5v5i/
+                            - time [ref=f1e364]: 10mo ago
+                      - paragraph [ref=f1e370]: We use them as a test - but you're right, the content typically doesn't reveal much more than what you could find out during an interview. But requesting one in the hiring process is a huge tool - can applicants follow directions, expend a little energy, closely read the hiring protocol and follow through with requests - these things are leading indicators of traits we need in our cafe. There is a huge amount of competition for these spaces so naturally we really want people who are motivated to go the extra mile. They also reveal attitude and maturity levels if you request them of younger members. And they are fun to read - you get to ask better questions during the interview about the applicant's past and skill sets mentioned.
+                - article "Comment from DistantGravel 10 months ago" [ref=f1e374]:
+                  - generic [ref=f1e375] [cursor=pointer]:
+                    - link "DistantGravel's profile --- avatar" [ref=f1e381]:
+                      - /url: https://www.reddit.com/user/DistantGravel/
+                    - generic [ref=f1e391]:
+                      - link "DistantGravel's profile" [ref=f1e395]:
+                        - /url: https://www.reddit.com/user/DistantGravel/
+                        - generic [ref=f1e396]: DistantGravel
+                      - generic [aria-hidden] [ref=f1e398]: •
+                      - link [ref=f1e400]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/o5v9y8z/
+                        - time [ref=f1e402]: 10mo ago
+                  - generic [ref=f1e404]:
+                    - paragraph [ref=f1e408]:
+                      - text: "I kept writing essays until I realized hiring managers mostly want clarity and relevance. This helped me understand how to structure it without overthinking every sentence:"
+                      - link "simple cover letter structure that made it click" [ref=f1e409] [cursor=pointer]:
+                        - /url: https://www.reddit.com/r/resumes/comments/155wmk3/comment/o5v9nz7/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
+                    - 'article "Comment thread level 1: Reply from Royal_Signature3926 7 months ago" [ref=f1e414]':
+                      - generic [ref=f1e415] [cursor=pointer]:
+                        - link "Royal_Signature3926's profile --- avatar" [ref=f1e421]:
+                          - /url: https://www.reddit.com/user/Royal_Signature3926/
+                          - img "u/Royal_Signature3926 avatar" [ref=f1e424]
+                        - generic [ref=f1e428]:
+                          - link "Royal_Signature3926's profile" [ref=f1e432]:
+                            - /url: https://www.reddit.com/user/Royal_Signature3926/
+                            - generic [ref=f1e433]: Royal_Signature3926
+                          - generic [aria-hidden] [ref=f1e435]: •
+                          - link [ref=f1e437]:
+                            - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/oiemikk/
+                            - time [ref=f1e439]: 7mo ago
+                      - paragraph [ref=f1e445]: That's a resume, not a cover letter. :/
+                - article "Comment from 3vening_Switch 9 months ago" [ref=f1e449]:
+                  - generic [ref=f1e450] [cursor=pointer]:
+                    - link "3vening_Switch's profile --- avatar" [ref=f1e456]:
+                      - /url: https://www.reddit.com/user/3vening_Switch/
+                    - generic [ref=f1e466]:
+                      - link "3vening_Switch's profile" [ref=f1e470]:
+                        - /url: https://www.reddit.com/user/3vening_Switch/
+                        - generic [ref=f1e471]: 3vening_Switch
+                      - generic [aria-hidden] [ref=f1e473]: •
+                      - link [ref=f1e475]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/o60tjad/
+                        - time [ref=f1e477]: 9mo ago
+                  - paragraph [ref=f1e483]:
+                    - text: "Cover letters stressed me out too until I checked this comparison sheet, helped me structure mine fast:"
+                    - link "https://docs.google.com/spreadsheets/d/e/2PACX-1vSVWlHNYcIrSaPoOH9wIrLsN9MbQt8w9YRsoxS0GR-kX4aMk82ygNpmaPHyJHK-ZAncYJWi_-_LSBTa/pubhtml" [ref=f1e484] [cursor=pointer]:
+                      - /url: https://docs.google.com/spreadsheets/d/e/2PACX-1vSVWlHNYcIrSaPoOH9wIrLsN9MbQt8w9YRsoxS0GR-kX4aMk82ygNpmaPHyJHK-ZAncYJWi_-_LSBTa/pubhtml
+                - article "Comment from RocinanteRift1 8 months ago" [ref=f1e488]:
+                  - generic [ref=f1e489] [cursor=pointer]:
+                    - link "RocinanteRift1's profile --- avatar" [ref=f1e495]:
+                      - /url: https://www.reddit.com/user/RocinanteRift1/
+                    - generic [ref=f1e505]:
+                      - link "RocinanteRift1's profile" [ref=f1e509]:
+                        - /url: https://www.reddit.com/user/RocinanteRift1/
+                        - generic [ref=f1e510]: RocinanteRift1
+                      - generic [aria-hidden] [ref=f1e512]: •
+                      - link [ref=f1e514]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/of6rdy2/
+                        - time [ref=f1e516]: 8mo ago
+                  - generic [ref=f1e521]:
+                    - paragraph [ref=f1e522]:
+                      - text: cover letters were easily the worst part of applications for me too. During a brutal stretch of classes + internship deadlines, I kept staring at blank docs longer than it took to finish the resume itself lol. The thing that finally helped was going through the
+                      - link "ProResumeHelp wiki" [ref=f1e525] [cursor=pointer]:
+                        - /url: /search/?q=ProResumeHelp+wiki+cover+letter&cId=2dd2f48a-f52e-4f84-8bca-c71a52e332df&iId=c49137cc-ea0d-43ce-afc1-181e22f43225
+                      - text: "first:"
+                      - link "https://www.reddit.com/r/Pro_ResumeHelp/wiki/index/" [ref=f1e529] [cursor=pointer]:
+                        - /url: https://www.reddit.com/r/Pro_ResumeHelp/wiki/index/
+                    - paragraph [ref=f1e530]:
+                      - text: Their examples for the opening paragraph and the
+                      - link "employer-specific middle section" [ref=f1e533] [cursor=pointer]:
+                        - /url: /search/?q=cover+letter+employer-specific+middle+section&cId=9dbc2f1e-02d0-486d-9216-d51aaeaa7998&iId=7a980a81-cdb8-4378-a1c5-9c91603a30e8
+                      - text: gave me a way better starting point than the generic drafts I was getting elsewhere. I used that structure with their cover letter help after, and it made tailoring each application way faster without sounding robotic.
+                - article "Comment from Harbor_4Vanta 7 months ago" [ref=f1e540]:
+                  - generic [ref=f1e541] [cursor=pointer]:
+                    - link "Harbor_4Vanta's profile --- avatar" [ref=f1e547]:
+                      - /url: https://www.reddit.com/user/Harbor_4Vanta/
+                    - generic [ref=f1e557]:
+                      - link "Harbor_4Vanta's profile" [ref=f1e561]:
+                        - /url: https://www.reddit.com/user/Harbor_4Vanta/
+                        - generic [ref=f1e562]: Harbor_4Vanta
+                      - generic [aria-hidden] [ref=f1e564]: •
+                      - link [ref=f1e566]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/okf0asx/
+                        - time [ref=f1e568]: 7mo ago
+                      - generic [aria-hidden] [ref=f1e569]: •
+                      - generic [ref=f1e570]:
+                        - text: Edited
+                        - time [ref=f1e572]: 7mo ago
+                  - generic [ref=f1e577]:
+                    - paragraph [ref=f1e578]: Cover letters are weird because everyone says “be professional” and then half the templates online sound like they were written by a robot HR manager in 2009. The biggest improvement for me was treating them more like a short explanation of why I fit the role instead of trying to sound insanely formal.
+                    - paragraph [ref=f1e579]: "I usually keep mine super direct now: quick intro + role one or two specific things I’ve done why I care about that company/job short closing"
+                    - paragraph [ref=f1e580]:
+                      - text: AI tools help for structure, though I still rewrite everything because generic cover letters are painfully obvious. Last semester while juggling applications and coursework, I even used
+                      - link "one helper after finding this Reddit thread to help organize drafts faster" [ref=f1e581] [cursor=pointer]:
+                        - /url: https://www.reddit.com/r/GetGraduation/comments/1t4fsbb/i_tested_speedy_paper_during_one_of_my_worst/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
+                - article "Comment from JackofPhoenixs 3 years ago" [ref=f1e585]:
+                  - generic [ref=f1e586] [cursor=pointer]:
+                    - link "JackofPhoenixs's profile --- avatar" [ref=f1e592]:
+                      - /url: https://www.reddit.com/user/JackofPhoenixs/
+                      - img "u/JackofPhoenixs avatar" [ref=f1e595]
+                    - generic [ref=f1e599]:
+                      - link "JackofPhoenixs's profile" [ref=f1e603]:
+                        - /url: https://www.reddit.com/user/JackofPhoenixs/
+                        - generic [ref=f1e604]: JackofPhoenixs
+                      - generic [aria-hidden] [ref=f1e606]: •
+                      - link [ref=f1e608]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/ky27fug/
+                        - time [ref=f1e610]: 3y ago
+                  - generic [ref=f1e612]:
+                    - paragraph [ref=f1e616]: Thank you for this, I just used this template to apply for a Summer Externship! Wish me luck!
+                    - 'article "Comment thread level 1: Reply from dancedanidance 3 years ago" [ref=f1e621]':
+                      - generic [ref=f1e622] [cursor=pointer]:
+                        - link "dancedanidance's profile --- avatar" [ref=f1e628]:
+                          - /url: https://www.reddit.com/user/dancedanidance/
+                        - generic [ref=f1e638]:
+                          - link "dancedanidance's profile" [ref=f1e642]:
+                            - /url: https://www.reddit.com/user/dancedanidance/
+                            - generic [ref=f1e643]: dancedanidance
+                          - generic "Comment distinguished as the original poster" [ref=f1e647]: OP
+                          - generic [aria-hidden] [ref=f1e648]: •
+                          - link [ref=f1e650]:
+                            - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/ky3hzfy/
+                            - time [ref=f1e652]: 3y ago
+                      - generic [ref=f1e654]:
+                        - paragraph [ref=f1e658]: All the best, Jack! 🙏
+                        - 'article "Comment thread level 2: Reply from JackofPhoenixs 3 years ago" [ref=f1e663]':
+                          - generic [ref=f1e664] [cursor=pointer]:
+                            - link "JackofPhoenixs's profile --- avatar" [ref=f1e670]:
+                              - /url: https://www.reddit.com/user/JackofPhoenixs/
+                              - img "u/JackofPhoenixs avatar" [ref=f1e673]
+                            - generic [ref=f1e677]:
+                              - link "JackofPhoenixs's profile" [ref=f1e681]:
+                                - /url: https://www.reddit.com/user/JackofPhoenixs/
+                                - generic [ref=f1e682]: JackofPhoenixs
+                              - generic [aria-hidden] [ref=f1e684]: •
+                              - link [ref=f1e686]:
+                                - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/kzdl8zk/
+                                - time [ref=f1e688]: 3y ago
+                          - generic [ref=f1e690]:
+                            - paragraph [ref=f1e694]: I GOT IT!!
+                            - button "5 more replies" [ref=f1e701] [cursor=pointer]:
+                              - generic [ref=f1e706]:
+                                - generic [ref=f1e707]: "5"
+                                - text: more replies
+                - article "Comment from BeamJobs 3 years ago" [ref=f1e709]:
+                  - generic [ref=f1e710] [cursor=pointer]:
+                    - link "BeamJobs's profile --- avatar" [ref=f1e716]:
+                      - /url: https://www.reddit.com/user/BeamJobs/
+                      - img "u/BeamJobs avatar" [ref=f1e719]
+                    - generic [ref=f1e723]:
+                      - link "BeamJobs's profile" [ref=f1e727]:
+                        - /url: https://www.reddit.com/user/BeamJobs/
+                        - generic [ref=f1e728]: BeamJobs
+                      - generic [aria-hidden] [ref=f1e730]: •
+                      - link [ref=f1e732]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/kzvo4vk/
+                        - time [ref=f1e734]: 3y ago
+                  - generic [ref=f1e736]:
+                    - generic [ref=f1e739]:
+                      - paragraph [ref=f1e740]:
+                        - text: Hey
+                        - link "u/dancedanidance" [ref=f1e741] [cursor=pointer]:
+                          - /url: /user/dancedanidance/
+                        - text: ","
+                      - paragraph [ref=f1e742]: Cover letters require some work, but we're glad you're willing to put in the effort to help get an early edge when applying for jobs.
+                      - paragraph [ref=f1e743]: "For starters, pat yourself on the back for your great formatting. You've included all the important sections in your example. If you haven't started writing yet, here are a few helpful tips:"
+                      - list [ref=f1e744]:
+                        - listitem [ref=f1e745]:
+                          - paragraph [ref=f1e746]: Study the job description. You can find all sorts of buried treasure here. From pain points to expectations, you can get an idea of what the company wants from prospective employees.
+                        - listitem [ref=f1e747]:
+                          - paragraph [ref=f1e748]: Highlight some skills and experience you left off of your resume. No one likes listening to a broken record, so get creative and showcase all those important things you might've left off your resume.
+                        - listitem [ref=f1e749]:
+                          - paragraph [ref=f1e750]: Metrics matter. We won't lie—we love numbers. So do employers. Back your statements up with real-life results using eye-catching statistics to show how your contributions saved a company time or money.
+                      - paragraph [ref=f1e751]: You can do this on your own—or save a ton of time with an AI cover letter generator. Just double-check that everything we recommend ends up in the final draft.
+                      - paragraph [ref=f1e752]: Let us know if this makes sense. If you still have questions, we have a few other tricks up our sleeves. 🙂
+                    - 'article "Comment thread level 1: Reply from AdTurbulent7525 5 months ago" [ref=f1e757]':
+                      - generic [ref=f1e758] [cursor=pointer]:
+                        - link "AdTurbulent7525's profile --- avatar" [ref=f1e764]:
+                          - /url: https://www.reddit.com/user/AdTurbulent7525/
+                          - img "u/AdTurbulent7525 avatar" [ref=f1e767]
+                        - generic [ref=f1e771]:
+                          - link "AdTurbulent7525's profile" [ref=f1e775]:
+                            - /url: https://www.reddit.com/user/AdTurbulent7525/
+                            - generic [ref=f1e776]: AdTurbulent7525
+                          - generic [aria-hidden] [ref=f1e778]: •
+                          - link [ref=f1e780]:
+                            - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/otybxbk/
+                            - time [ref=f1e782]: 5mo ago
+                      - generic [ref=f1e784]:
+                        - paragraph [ref=f1e788]: This is AI >:(
+                        - 'article "Comment thread level 2: Reply from cabberage 4 months ago" [ref=f1e793]':
+                          - generic [ref=f1e794] [cursor=pointer]:
+                            - link "cabberage's profile --- avatar" [ref=f1e800]:
+                              - /url: https://www.reddit.com/user/cabberage/
+                              - img "u/cabberage avatar" [ref=f1e803]
+                            - generic [ref=f1e807]:
+                              - link "cabberage's profile" [ref=f1e811]:
+                                - /url: https://www.reddit.com/user/cabberage/
+                                - generic [ref=f1e812]: cabberage
+                              - generic [aria-hidden] [ref=f1e814]: •
+                              - link [ref=f1e816]:
+                                - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/p2r0mwm/
+                                - time [ref=f1e818]: 4mo ago
+                          - generic [ref=f1e823]:
+                            - paragraph [ref=f1e824]: All those em-dashes, the numbered list... chatgpt wrote this shit
+                            - paragraph [ref=f1e825]: I'm so sick of AI and sick of people suggesting it. I don't agree with using it at all
+                - generic "Stay Ahead with Arrow Premium Account. Join now for free." [ref=f1e829]:
+                  - generic [ref=f1e830]:
+                    - 'link "Advertisement: Stay Ahead with Arrow Premium Account. Join now for free." [ref=f1e831] [cursor=pointer]':
+                      - /url: https://alb.reddit.com/cr?za=eKdNsKpS6zaFzAfD6f_3PQmq2AH_rgy0pbGhHTy81xs3ne1lpG01i9jh91rKbazb_tFhYSYXdYWX7XI7OlXY_mPisBoVWvXdNo2OcgXaJ3EQDfJxrEmRkH5Kpq-nNymivnpyKlnScOx55FBPouKeLKIGrchsxyfH-8oVkGkHTuo9Glmy1u10uI7uun0zuyZ4tLti0W7AYIzXX7W_iLD7iscL6KDRbuZGBA9_bwF0yHqCuz5RtYotUmncNSkUxDrhT65QrmeY6z6XH8bxt7c-9LPaQRsQ5LBwyUKRoCj0VEJWTMJZUh-w3-I_YqRprPDZNkXiWvzv9fj0YpvTBe8dgGmUWDtqpdzGdp1owQRWdc83-qjxNjCDrtgRTLFfWYdXlJ58AVqL6uRmkMNwcj8Y02iPj3g4xH-4KxSPllyGObad3b9WAyqE60DTDSgWE8CJtuE1MElivGnmUhjsPAo97-d1Yl3RafCpYK9Zm2rNyB_I-XllDpaPQgycdslweH_n-pYxiIVht8x1JJ4RPmNLZat_56bDpLRI_oa3egPJPw1POzMeQImbHtQ1dQRWh6PxNeO4etgvk_6jzKxuje6tVbaMinIiZhRWfr1aBUxnQoiX_QUTcXiiR5XVI5h8rBFhCKIvjoTGe5FIXWtVGICG0Jrqe6h5A6Jw8X-SONbd47Z9REPYK_vN38yUt84Dico-O1OYDw&zp=Xiom72wmqi7StO2s9LpNZAMZR8jQTYQxe7z0e0svapup4NSSyRUn9FhUBqt_VGgs7-dI5BhultyXHvQBJxNqNrD0ugQVlid-LzbrTAXkO-V5vhGhcKGOV9OA96HGdeOxY0vi2SChINc02nD6IC4DiXT4j-EH4y_OPdH_o-NEfu4LZE3lB6twMS7flZj-W2nWHDVA2BlZH78KNt9RrNQ-8nOJSyewi0G7HCehL36NhGAm6PaymT9JWncFzTPwECF6JiBqlL4ujkKuiaZf-5Of6_9c-Ue86TeoZQBetqr_4eq6Z2xLEQyjfZlkuFj-CSWX-VQm-gpDrhPbXVLZNKt5VQjbmWR93_KKe6ZDRnrA5e2ZnrgGcNyP9GH8df0saDprGrpophYK332SKd0uqqzV3AYQggRRdQJfgjwpHtRtA6Ulvl1pSxt0jNkkIvrvX5cpCxnmp-C9ebBqL594r6nK3eM5ckY81XNRAeUdNi5qxZmtnqUa6YW8XyjfuZTS9pZ1
+                    - generic [ref=f1e832]:
+                      - generic [ref=f1e833]:
+                        - link "u/ArrowComponents" [ref=f1e836] [cursor=pointer]:
+                          - /url: /user/ArrowComponents/
+                          - img "u/ArrowComponents avatar" [ref=f1e839]
+                        - generic [ref=f1e841]: •
+                        - link "Ad" [ref=f1e843] [cursor=pointer]:
+                          - /url: /user/ArrowComponents/
+                        - link [ref=f1e845] [cursor=pointer]:
+                          - /url: https://alb.reddit.com/cr?za=eKdNsKpS6zaFzAfD6f_3PQmq2AH_rgy0pbGhHTy81xs3ne1lpG01i9jh91rKbazb_tFhYSYXdYWX7XI7OlXY_mPisBoVWvXdNo2OcgXaJ3EQDfJxrEmRkH5Kpq-nNymivnpyKlnScOx55FBPouKeLKIGrchsxyfH-8oVkGkHTuo9Glmy1u10uI7uun0zuyZ4tLti0W7AYIzXX7W_iLD7iscL6KDRbuZGBA9_bwF0yHqCuz5RtYotUmncNSkUxDrhT65QrmeY6z6XH8bxt7c-9LPaQRsQ5LBwyUKRoCj0VEJWTMJZUh-w3-I_YqRprPDZNkXiWvzv9fj0YpvTBe8dgGmUWDtqpdzGdp1owQRWdc83-qjxNjCDrtgRTLFfWYdXlJ58AVqL6uRmkMNwcj8Y02iPj3g4xH-4KxSPllyGObad3b9WAyqE60DTDSgWE8CJtuE1MElivGnmUhjsPAo97-d1Yl3RafCpYK9Zm2rNyB_I-XllDpaPQgycdslweH_n-pYxiIVht8x1JJ4RPmNLZat_56bDpLRI_oa3egPJPw1POzMeQImbHtQ1dQRWh6PxNeO4etgvk_6jzKxuje6tVbaMinIiZhRWfr1aBUxnQoiX_QUTcXiiR5XVI5h8rBFhCKIvjoTGe5FIXWtVGICG0Jrqe6h5A6Jw8X-SONbd47Z9REPYK_vN38yUt84Dico-O1OYDw&zp=Xiom72wmqi7StO2s9LpNZAMZR8jQTYQxe7z0e0svapup4NSSyRUn9FhUBqt_VGgs7-dI5BhultyXHvQBJxNqNrD0ugQVlid-LzbrTAXkO-V5vhGhcKGOV9OA96HGdeOxY0vi2SChINc02nD6IC4DiXT4j-EH4y_OPdH_o-NEfu4LZE3lB6twMS7flZj-W2nWHDVA2BlZH78KNt9RrNQ-8nOJSyewi0G7HCehL36NhGAm6PaymT9JWncFzTPwECF6JiBqlL4ujkKuiaZf-5Of6_9c-Ue86TeoZQBetqr_4eq6Z2xLEQyjfZlkuFj-CSWX-VQm-gpDrhPbXVLZNKt5VQjbmWR93_KKe6ZDRnrA5e2ZnrgGcNyP9GH8df0saDprGrpophYK332SKd0uqqzV3AYQggRRdQJfgjwpHtRtA6Ulvl1pSxt0jNkkIvrvX5cpCxnmp-C9ebBqL594r6nK3eM5ckY81XNRAeUdNi5qxZmtnqUa6YW8XyjfuZTS9pZ1
+                      - button "Open user actions" [ref=f1e851] [cursor=pointer]
+                    - generic [ref=f1e857]:
+                      - generic [ref=f1e858]:
+                        - link "Stay Ahead with Arrow Premium Account. Join now for free." [ref=f1e860] [cursor=pointer]:
+                          - /url: https://alb.reddit.com/cr?za=eKdNsKpS6zaFzAfD6f_3PQmq2AH_rgy0pbGhHTy81xs3ne1lpG01i9jh91rKbazb_tFhYSYXdYWX7XI7OlXY_mPisBoVWvXdNo2OcgXaJ3EQDfJxrEmRkH5Kpq-nNymivnpyKlnScOx55FBPouKeLKIGrchsxyfH-8oVkGkHTuo9Glmy1u10uI7uun0zuyZ4tLti0W7AYIzXX7W_iLD7iscL6KDRbuZGBA9_bwF0yHqCuz5RtYotUmncNSkUxDrhT65QrmeY6z6XH8bxt7c-9LPaQRsQ5LBwyUKRoCj0VEJWTMJZUh-w3-I_YqRprPDZNkXiWvzv9fj0YpvTBe8dgGmUWDtqpdzGdp1owQRWdc83-qjxNjCDrtgRTLFfWYdXlJ58AVqL6uRmkMNwcj8Y02iPj3g4xH-4KxSPllyGObad3b9WAyqE60DTDSgWE8CJtuE1MElivGnmUhjsPAo97-d1Yl3RafCpYK9Zm2rNyB_I-XllDpaPQgycdslweH_n-pYxiIVht8x1JJ4RPmNLZat_56bDpLRI_oa3egPJPw1POzMeQImbHtQ1dQRWh6PxNeO4etgvk_6jzKxuje6tVbaMinIiZhRWfr1aBUxnQoiX_QUTcXiiR5XVI5h8rBFhCKIvjoTGe5FIXWtVGICG0Jrqe6h5A6Jw8X-SONbd47Z9REPYK_vN38yUt84Dico-O1OYDw&zp=Xiom72wmqi7StO2s9LpNZAMZR8jQTYQxe7z0e0svapup4NSSyRUn9FhUBqt_VGgs7-dI5BhultyXHvQBJxNqNrD0ugQVlid-LzbrTAXkO-V5vhGhcKGOV9OA96HGdeOxY0vi2SChINc02nD6IC4DiXT4j-EH4y_OPdH_o-NEfu4LZE3lB6twMS7flZj-W2nWHDVA2BlZH78KNt9RrNQ-8nOJSyewi0G7HCehL36NhGAm6PaymT9JWncFzTPwECF6JiBqlL4ujkKuiaZf-5Of6_9c-Ue86TeoZQBetqr_4eq6Z2xLEQyjfZlkuFj-CSWX-VQm-gpDrhPbXVLZNKt5VQjbmWR93_KKe6ZDRnrA5e2ZnrgGcNyP9GH8df0saDprGrpophYK332SKd0uqqzV3AYQggRRdQJfgjwpHtRtA6Ulvl1pSxt0jNkkIvrvX5cpCxnmp-C9ebBqL594r6nK3eM5ckY81XNRAeUdNi5qxZmtnqUa6YW8XyjfuZTS9pZ1
+                        - generic [ref=f1e861]:
+                          - link [ref=f1e862] [cursor=pointer]:
+                            - /url: https://alb.reddit.com/cr?za=eKdNsKpS6zaFzAfD6f_3PQmq2AH_rgy0pbGhHTy81xs3ne1lpG01i9jh91rKbazb_tFhYSYXdYWX7XI7OlXY_mPisBoVWvXdNo2OcgXaJ3EQDfJxrEmRkH5Kpq-nNymivnpyKlnScOx55FBPouKeLKIGrchsxyfH-8oVkGkHTuo9Glmy1u10uI7uun0zuyZ4tLti0W7AYIzXX7W_iLD7iscL6KDRbuZGBA9_bwF0yHqCuz5RtYotUmncNSkUxDrhT65QrmeY6z6XH8bxt7c-9LPaQRsQ5LBwyUKRoCj0VEJWTMJZUh-w3-I_YqRprPDZNkXiWvzv9fj0YpvTBe8dgGmUWDtqpdzGdp1owQRWdc83-qjxNjCDrtgRTLFfWYdXlJ58AVqL6uRmkMNwcj8Y02iPj3g4xH-4KxSPllyGObad3b9WAyqE60DTDSgWE8CJtuE1MElivGnmUhjsPAo97-d1Yl3RafCpYK9Zm2rNyB_I-XllDpaPQgycdslweH_n-pYxiIVht8x1JJ4RPmNLZat_56bDpLRI_oa3egPJPw1POzMeQImbHtQ1dQRWh6PxNeO4etgvk_6jzKxuje6tVbaMinIiZhRWfr1aBUxnQoiX_QUTcXiiR5XVI5h8rBFhCKIvjoTGe5FIXWtVGICG0Jrqe6h5A6Jw8X-SONbd47Z9REPYK_vN38yUt84Dico-O1OYDw&zp=Xiom72wmqi7StO2s9LpNZAMZR8jQTYQxe7z0e0svapup4NSSyRUn9FhUBqt_VGgs7-dI5BhultyXHvQBJxNqNrD0ugQVlid-LzbrTAXkO-V5vhGhcKGOV9OA96HGdeOxY0vi2SChINc02nD6IC4DiXT4j-EH4y_OPdH_o-NEfu4LZE3lB6twMS7flZj-W2nWHDVA2BlZH78KNt9RrNQ-8nOJSyewi0G7HCehL36NhGAm6PaymT9JWncFzTPwECF6JiBqlL4ujkKuiaZf-5Of6_9c-Ue86TeoZQBetqr_4eq6Z2xLEQyjfZlkuFj-CSWX-VQm-gpDrhPbXVLZNKt5VQjbmWR93_KKe6ZDRnrA5e2ZnrgGcNyP9GH8df0saDprGrpophYK332SKd0uqqzV3AYQggRRdQJfgjwpHtRtA6Ulvl1pSxt0jNkkIvrvX5cpCxnmp-C9ebBqL594r6nK3eM5ckY81XNRAeUdNi5qxZmtnqUa6YW8XyjfuZTS9pZ1
+                          - generic [ref=f1e863]:
+                            - link "Sign Up" [ref=f1e864] [cursor=pointer]:
+                              - /url: https://alb.reddit.com/cr?za=eKdNsKpS6zaFzAfD6f_3PQmq2AH_rgy0pbGhHTy81xs3ne1lpG01i9jh91rKbazb_tFhYSYXdYWX7XI7OlXY_mPisBoVWvXdNo2OcgXaJ3EQDfJxrEmRkH5Kpq-nNymivnpyKlnScOx55FBPouKeLKIGrchsxyfH-8oVkGkHTuo9Glmy1u10uI7uun0zuyZ4tLti0W7AYIzXX7W_iLD7iscL6KDRbuZGBA9_bwF0yHqCuz5RtYotUmncNSkUxDrhT65QrmeY6z6XH8bxt7c-9LPaQRsQ5LBwyUKRoCj0VEJWTMJZUh-w3-I_YqRprPDZNkXiWvzv9fj0YpvTBe8dgGmUWDtqpdzGdp1owQRWdc83-qjxNjCDrtgRTLFfWYdXlJ58AVqL6uRmkMNwcj8Y02iPj3g4xH-4KxSPllyGObad3b9WAyqE60DTDSgWE8CJtuE1MElivGnmUhjsPAo97-d1Yl3RafCpYK9Zm2rNyB_I-XllDpaPQgycdslweH_n-pYxiIVht8x1JJ4RPmNLZat_56bDpLRI_oa3egPJPw1POzMeQImbHtQ1dQRWh6PxNeO4etgvk_6jzKxuje6tVbaMinIiZhRWfr1aBUxnQoiX_QUTcXiiR5XVI5h8rBFhCKIvjoTGe5FIXWtVGICG0Jrqe6h5A6Jw8X-SONbd47Z9REPYK_vN38yUt84Dico-O1OYDw&zp=Xiom72wmqi7StO2s9LpNZAMZR8jQTYQxe7z0e0svapup4NSSyRUn9FhUBqt_VGgs7-dI5BhultyXHvQBJxNqNrD0ugQVlid-LzbrTAXkO-V5vhGhcKGOV9OA96HGdeOxY0vi2SChINc02nD6IC4DiXT4j-EH4y_OPdH_o-NEfu4LZE3lB6twMS7flZj-W2nWHDVA2BlZH78KNt9RrNQ-8nOJSyewi0G7HCehL36NhGAm6PaymT9JWncFzTPwECF6JiBqlL4ujkKuiaZf-5Of6_9c-Ue86TeoZQBetqr_4eq6Z2xLEQyjfZlkuFj-CSWX-VQm-gpDrhPbXVLZNKt5VQjbmWR93_KKe6ZDRnrA5e2ZnrgGcNyP9GH8df0saDprGrpophYK332SKd0uqqzV3AYQggRRdQJfgjwpHtRtA6Ulvl1pSxt0jNkkIvrvX5cpCxnmp-C9ebBqL594r6nK3eM5ckY81XNRAeUdNi5qxZmtnqUa6YW8XyjfuZTS9pZ1
+                            - link "arrow.com" [ref=f1e868] [cursor=pointer]:
+                              - /url: https://alb.reddit.com/cr?za=eKdNsKpS6zaFzAfD6f_3PQmq2AH_rgy0pbGhHTy81xs3ne1lpG01i9jh91rKbazb_tFhYSYXdYWX7XI7OlXY_mPisBoVWvXdNo2OcgXaJ3EQDfJxrEmRkH5Kpq-nNymivnpyKlnScOx55FBPouKeLKIGrchsxyfH-8oVkGkHTuo9Glmy1u10uI7uun0zuyZ4tLti0W7AYIzXX7W_iLD7iscL6KDRbuZGBA9_bwF0yHqCuz5RtYotUmncNSkUxDrhT65QrmeY6z6XH8bxt7c-9LPaQRsQ5LBwyUKRoCj0VEJWTMJZUh-w3-I_YqRprPDZNkXiWvzv9fj0YpvTBe8dgGmUWDtqpdzGdp1owQRWdc83-qjxNjCDrtgRTLFfWYdXlJ58AVqL6uRmkMNwcj8Y02iPj3g4xH-4KxSPllyGObad3b9WAyqE60DTDSgWE8CJtuE1MElivGnmUhjsPAo97-d1Yl3RafCpYK9Zm2rNyB_I-XllDpaPQgycdslweH_n-pYxiIVht8x1JJ4RPmNLZat_56bDpLRI_oa3egPJPw1POzMeQImbHtQ1dQRWh6PxNeO4etgvk_6jzKxuje6tVbaMinIiZhRWfr1aBUxnQoiX_QUTcXiiR5XVI5h8rBFhCKIvjoTGe5FIXWtVGICG0Jrqe6h5A6Jw8X-SONbd47Z9REPYK_vN38yUt84Dico-O1OYDw&zp=Xiom72wmqi7StO2s9LpNZAMZR8jQTYQxe7z0e0svapup4NSSyRUn9FhUBqt_VGgs7-dI5BhultyXHvQBJxNqNrD0ugQVlid-LzbrTAXkO-V5vhGhcKGOV9OA96HGdeOxY0vi2SChINc02nD6IC4DiXT4j-EH4y_OPdH_o-NEfu4LZE3lB6twMS7flZj-W2nWHDVA2BlZH78KNt9RrNQ-8nOJSyewi0G7HCehL36NhGAm6PaymT9JWncFzTPwECF6JiBqlL4ujkKuiaZf-5Of6_9c-Ue86TeoZQBetqr_4eq6Z2xLEQyjfZlkuFj-CSWX-VQm-gpDrhPbXVLZNKt5VQjbmWR93_KKe6ZDRnrA5e2ZnrgGcNyP9GH8df0saDprGrpophYK332SKd0uqqzV3AYQggRRdQJfgjwpHtRtA6Ulvl1pSxt0jNkkIvrvX5cpCxnmp-C9ebBqL594r6nK3eM5ckY81XNRAeUdNi5qxZmtnqUa6YW8XyjfuZTS9pZ1
+                      - link [ref=f1e871] [cursor=pointer]:
+                        - /url: https://alb.reddit.com/cr?za=eKdNsKpS6zaFzAfD6f_3PQmq2AH_rgy0pbGhHTy81xs3ne1lpG01i9jh91rKbazb_tFhYSYXdYWX7XI7OlXY_mPisBoVWvXdNo2OcgXaJ3EQDfJxrEmRkH5Kpq-nNymivnpyKlnScOx55FBPouKeLKIGrchsxyfH-8oVkGkHTuo9Glmy1u10uI7uun0zuyZ4tLti0W7AYIzXX7W_iLD7iscL6KDRbuZGBA9_bwF0yHqCuz5RtYotUmncNSkUxDrhT65QrmeY6z6XH8bxt7c-9LPaQRsQ5LBwyUKRoCj0VEJWTMJZUh-w3-I_YqRprPDZNkXiWvzv9fj0YpvTBe8dgGmUWDtqpdzGdp1owQRWdc83-qjxNjCDrtgRTLFfWYdXlJ58AVqL6uRmkMNwcj8Y02iPj3g4xH-4KxSPllyGObad3b9WAyqE60DTDSgWE8CJtuE1MElivGnmUhjsPAo97-d1Yl3RafCpYK9Zm2rNyB_I-XllDpaPQgycdslweH_n-pYxiIVht8x1JJ4RPmNLZat_56bDpLRI_oa3egPJPw1POzMeQImbHtQ1dQRWh6PxNeO4etgvk_6jzKxuje6tVbaMinIiZhRWfr1aBUxnQoiX_QUTcXiiR5XVI5h8rBFhCKIvjoTGe5FIXWtVGICG0Jrqe6h5A6Jw8X-SONbd47Z9REPYK_vN38yUt84Dico-O1OYDw&zp=Xiom72wmqi7StO2s9LpNZAMZR8jQTYQxe7z0e0svapup4NSSyRUn9FhUBqt_VGgs7-dI5BhultyXHvQBJxNqNrD0ugQVlid-LzbrTAXkO-V5vhGhcKGOV9OA96HGdeOxY0vi2SChINc02nD6IC4DiXT4j-EH4y_OPdH_o-NEfu4LZE3lB6twMS7flZj-W2nWHDVA2BlZH78KNt9RrNQ-8nOJSyewi0G7HCehL36NhGAm6PaymT9JWncFzTPwECF6JiBqlL4ujkKuiaZf-5Of6_9c-Ue86TeoZQBetqr_4eq6Z2xLEQyjfZlkuFj-CSWX-VQm-gpDrhPbXVLZNKt5VQjbmWR93_KKe6ZDRnrA5e2ZnrgGcNyP9GH8df0saDprGrpophYK332SKd0uqqzV3AYQggRRdQJfgjwpHtRtA6Ulvl1pSxt0jNkkIvrvX5cpCxnmp-C9ebBqL594r6nK3eM5ckY81XNRAeUdNi5qxZmtnqUa6YW8XyjfuZTS9pZ1
+                        - 'img "Thumbnail image: Stay Ahead with Arrow Premium Account. Join now for free." [ref=f1e872]'
+                - article "Comment from Liibradoo 2 years ago" [ref=f1e874]:
+                  - generic [ref=f1e882] [cursor=pointer]:
+                    - link "Liibradoo's profile" [ref=f1e886]:
+                      - /url: https://www.reddit.com/user/Liibradoo/
+                      - generic [ref=f1e887]: Liibradoo
+                    - generic [aria-hidden] [ref=f1e889]: •
+                    - link [ref=f1e891]:
+                      - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/mtt5h4c/
+                      - time [ref=f1e893]: 2y ago
+                - article "Comment from Admirable-Excuse-711 1 year ago" [ref=f1e896]:
+                  - generic [ref=f1e897] [cursor=pointer]:
+                    - link "Admirable-Excuse-711's profile --- avatar" [ref=f1e903]:
+                      - /url: https://www.reddit.com/user/Admirable-Excuse-711/
+                    - generic [ref=f1e913]:
+                      - link "Admirable-Excuse-711's profile" [ref=f1e917]:
+                        - /url: https://www.reddit.com/user/Admirable-Excuse-711/
+                        - generic [ref=f1e918]: Admirable-Excuse-711
+                      - generic [aria-hidden] [ref=f1e920]: •
+                      - link [ref=f1e922]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/n9u411r/
+                        - time [ref=f1e924]: 1y ago
+                  - generic [ref=f1e926]:
+                    - paragraph [ref=f1e930]: nice guide but why the latin?
+                    - generic [ref=f1e933]:
+                      - 'article "Comment thread level 1: Reply from Ellestice123 1 year ago" [ref=f1e935]':
+                        - generic [ref=f1e936] [cursor=pointer]:
+                          - link "Ellestice123's profile --- avatar" [ref=f1e942]:
+                            - /url: https://www.reddit.com/user/Ellestice123/
+                          - generic [ref=f1e952]:
+                            - link "Ellestice123's profile" [ref=f1e956]:
+                              - /url: https://www.reddit.com/user/Ellestice123/
+                              - generic [ref=f1e957]: Ellestice123
+                            - generic [aria-hidden] [ref=f1e959]: •
+                            - link [ref=f1e961]:
+                              - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/ngouwzp/
+                              - time [ref=f1e963]: 1y ago
+                        - paragraph [ref=f1e969]: that text is a very common stand in for any text that the end user is supposed to fill out in a template or asset
+                      - 'article "Comment thread level 1: Reply from Aiskenbar 1 year ago" [ref=f1e973]':
+                        - generic [ref=f1e974] [cursor=pointer]:
+                          - link "Aiskenbar's profile --- avatar" [ref=f1e980]:
+                            - /url: https://www.reddit.com/user/Aiskenbar/
+                          - generic [ref=f1e990]:
+                            - link "Aiskenbar's profile" [ref=f1e994]:
+                              - /url: https://www.reddit.com/user/Aiskenbar/
+                              - generic [ref=f1e995]: Aiskenbar
+                            - generic [aria-hidden] [ref=f1e997]: •
+                            - link [ref=f1e999]:
+                              - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/ngplkhd/
+                              - time [ref=f1e1001]: 1y ago
+                        - paragraph [ref=f1e1007]:
+                          - text: "It's called Lorem ipsum text:"
+                          - link [ref=f1e1008] [cursor=pointer]:
+                            - /url: https://en.wikipedia.org/wiki/Lorem_ipsum
+                            - strong [ref=f1e1009]: https://en.wikipedia.org/wiki/Lorem_ipsum
+                - article "Comment from prahna04 9 months ago" [ref=f1e1013]:
+                  - generic [ref=f1e1014] [cursor=pointer]:
+                    - link "prahna04's profile --- avatar" [ref=f1e1020]:
+                      - /url: https://www.reddit.com/user/prahna04/
+                    - generic [ref=f1e1030]:
+                      - link "prahna04's profile" [ref=f1e1034]:
+                        - /url: https://www.reddit.com/user/prahna04/
+                        - generic [ref=f1e1035]: prahna04
+                      - generic [aria-hidden] [ref=f1e1037]: •
+                      - link [ref=f1e1039]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/o6ow8jn/
+                        - time [ref=f1e1041]: 9mo ago
+                  - paragraph [ref=f1e1047]: thanks for the help!
+                - article "Comment from [deleted] 2 years ago" [ref=f1e1051]:
+                  - generic "[deleted] 2y ago" [ref=f1e1052] [cursor=pointer]:
+                    - generic [ref=f1e1066]:
+                      - generic [ref=f1e1067]: "[deleted]"
+                      - generic [aria-hidden] [ref=f1e1070]: •
+                      - link [ref=f1e1072]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/mkue9aa/
+                        - time [ref=f1e1074]: 2y ago
+                  - generic [ref=f1e1076]:
+                    - paragraph [ref=f1e1080]: Comment removed by moderator
+                    - 'article "Comment thread level 1: Reply from aohallx 2 years ago" [ref=f1e1085]':
+                      - generic [ref=f1e1086] [cursor=pointer]:
+                        - link "aohallx's profile --- avatar" [ref=f1e1092]:
+                          - /url: https://www.reddit.com/user/aohallx/
+                          - img "u/aohallx avatar" [ref=f1e1095]
+                        - generic [ref=f1e1099]:
+                          - link "aohallx's profile" [ref=f1e1103]:
+                            - /url: https://www.reddit.com/user/aohallx/
+                            - generic [ref=f1e1104]: aohallx
+                          - generic [aria-hidden] [ref=f1e1106]: •
+                          - link [ref=f1e1108]:
+                            - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/mlhq1by/
+                            - time [ref=f1e1110]: 2y ago
+                      - paragraph [ref=f1e1116]: bot
+                - article "Comment from [deleted] 5 months ago" [ref=f1e1120]:
+                  - generic "[deleted] 5mo ago" [ref=f1e1121] [cursor=pointer]:
+                    - generic [ref=f1e1128]:
+                      - generic [ref=f1e1129]: "[deleted]"
+                      - generic [aria-hidden] [ref=f1e1132]: •
+                      - link [ref=f1e1134]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/ovfiyb5/
+                        - time [ref=f1e1136]: 5mo ago
+                - article "Comment from [deleted] 3 years ago" [ref=f1e1139]:
+                  - generic "[deleted] 3y ago" [ref=f1e1140] [cursor=pointer]:
+                    - generic [ref=f1e1154]:
+                      - generic [ref=f1e1155]: "[deleted]"
+                      - generic [aria-hidden] [ref=f1e1158]: •
+                      - time [ref=f1e1160]: 3y ago
+                  - generic [ref=f1e1162]:
+                    - paragraph [ref=f1e1166]: Comment deleted by user
+                    - 'article "Comment thread level 1: Reply from DesiredEyes 3 years ago" [ref=f1e1171]':
+                      - generic [ref=f1e1172] [cursor=pointer]:
+                        - link "DesiredEyes's profile --- avatar" [ref=f1e1178]:
+                          - /url: https://www.reddit.com/user/DesiredEyes/
+                        - generic [ref=f1e1188]:
+                          - link "DesiredEyes's profile" [ref=f1e1192]:
+                            - /url: https://www.reddit.com/user/DesiredEyes/
+                            - generic [ref=f1e1193]: DesiredEyes
+                          - generic [aria-hidden] [ref=f1e1195]: •
+                          - link [ref=f1e1197]:
+                            - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/comment/kxj9cij/
+                            - time [ref=f1e1199]: 3y ago
+                      - paragraph [ref=f1e1205]: 10000% agreed using ai to make one now, which I will be posting here for some critique as this job is almost life and death for me lol xd
+            - generic [ref=f1e1208]:
+              - generic [ref=f1e1209]:
+                - complementary "People also ask about section" [ref=f1e1210]:
+                  - heading "People also ask about section" [level=1] [ref=f1e1211]
+                  - generic [ref=f1e1212]: People also ask about
+                  - generic [ref=f1e1217]:
+                    - link "Tips for writing and formatting cover letters" [ref=f1e1219] [cursor=pointer]:
+                      - /url: https://www.reddit.com/answers/24cb51f9-389c-4e6b-b706-f96848eddc4e/?q=Tips+for+writing+and+formatting+cover+letters&source=PDP&ep=pdp_unit&relatedPostId=t3_1bjm1fu
+                    - link "Common mistakes in cover letters" [ref=f1e1228] [cursor=pointer]:
+                      - /url: https://www.reddit.com/answers/ea079bd2-7dce-401c-bc7c-76873dc75a34/?q=Common+mistakes+in+cover+letters&source=PDP&ep=pdp_unit&relatedPostId=t3_1bjm1fu
+                    - link "Best opening lines for cover letters" [ref=f1e1237] [cursor=pointer]:
+                      - /url: https://www.reddit.com/answers/49322905-2134-4ab5-982a-8492cab15202/?q=Best+opening+lines+for+cover+letters&source=PDP&ep=pdp_unit&relatedPostId=t3_1bjm1fu
+                - generic [ref=f1e1245]:
+                  - complementary "Related Posts Section" [ref=f1e1246]:
+                    - heading "Related Posts Section" [level=1] [ref=f1e1247]: More posts you may like
+                    - generic [ref=f1e1248]: Related posts
+                    - list [ref=f1e1254]:
+                      - listitem [ref=f1e1255]:
+                        - generic [ref=f1e1256]:
+                          - generic [ref=f1e1257]:
+                            - link "How to actually format a cover letter" [ref=f1e1258] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/ResumeCoverLetterTips/comments/1x2m1nx/how_to_actually_format_a_cover_letter/
+                            - generic [ref=f1e1261]:
+                              - generic [ref=f1e1264]:
+                                - link "r/ResumeCoverLetterTips" [ref=f1e1265] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/ResumeCoverLetterTips/
+                                - generic [aria-hidden] [ref=f1e1270]: •
+                                - time [ref=f1e1272]: 2mo ago
+                              - link [ref=f1e1274] [cursor=pointer]:
+                                - /url: /r/ResumeCoverLetterTips/comments/1x2m1nx/how_to_actually_format_a_cover_letter/
+                                - heading "List item post - How to actually format a cover letter" [level=3] [ref=f1e1277]: How to actually format a cover letter
+                            - generic [ref=f1e1279]:
+                              - generic [ref=f1e1280]: "4"
+                              - text: upvotes ·
+                              - generic [ref=f1e1281]: "5"
+                              - text: comments
+                          - separator [ref=f1e1282]
+                      - listitem [ref=f1e1283]:
+                        - generic [ref=f1e1285]:
+                          - generic:
+                            - 'link "Advertisement: Long agent runs going off the rails? Muse Spark holds context through each step." [ref=f1e1286] [cursor=pointer]':
+                              - /url: https://alb.reddit.com/cr?za=8jjw1NlrIAwQec7EB3Gxoft1G3EqnYJauw9jg09Q3MBvbBMLzzeYtw90YImykvMJXEudXA411TXrMLNAB6b0-S5TIMZ5sW8ThkyNpDTmwW4OjuzQttFCD4K9UGJnRkJ9BkynCXez8KkEj-UXlqwh8G3vdR6PqVvzYHqw-todbnNmWvDq9q1T3v4z_CqyWwhpAS7UkU_AB503SBP92egW6YEbMvmKUoP3472ZgeYTPDK8u1GjZcqqfHkYiYk_iJwIs_fSCc1kV7c4n2SpyzgV6Rpg-If4oBT4t2Dplgopob9wuDQk5HLImq9nFD-2GBuQkX0Zja3K8zOAWggNpZ3xKcjtvS5Lr_SB_5rpmDVd3IeILpVQx04QBouXrWyibLQr83UMtFZlRhxtn7ViqTgZGGrOerErawFQU3U6T9SXyZjJ_fC4s6aeM2mG18UvV7nzTOtyQ2tKhfqgieWLpctez4OcXKBL_VzF8IjKn6FnpKZvyTcn9BFnwwKYAk46p3A3Gv5I3jkAkwdXbByOwYkVXdK7TXdJa9TDyvxu9454L1n6LlXe5UQp-6yd5BHZdE23wFvFX2FFVAfjHvtoSwUpi-_kS_CJ6N-dKxhfMRCuMagdGThrkd24PbtIos40X-8nkBufYECVoeV_EsdqxrHR5ipUtDi94pzyU2hYIIAJ1KPVsHALx4ibLCwHrCwp19OFsVfWEg&zp=mxa8T01rRWNRXXPuO1879W6J0T-FK7JXHAFDT7qj77o5SQyAI4u5rrdipCCDSnkIDAPQpG0TLlHv8MmBcVyoGj6ywEtzzJUptLfagLslek4K5sBxMweRG8Kd-HcZtoO42ZyhzaTAbT8jUCuMjetjmboUUN9TMNPD6wu6ETqEFYqciY6akoxeM7-mcaIopTq6cGl1YxnzZi4nPgvvNEcHykTCHdTEFsjdzn0_QWiM-AyoTUCJZj2Xf9XrW_5tXjR3Qoz94Vfg99dAiZD5EfltYzrTVASC0Z2kiKGAZgbAWgay2M6pc8P9lEb0rMcud_Er8ggWU8D0CcS4UaEK49vzDiSlLhIxjEWQ0_Z8e_v11qOpPSqRBwO6blYQA22hKrKQgIxadD8DmCRUxwCqelrMy9qS3-AXpQJ_xaSLGbumiHTvknAaTgmuOWATeep42Ht0hXdHjlvmZhoWA3Lr67uFSi1tjsAxnkxE5qIFlkWEFXD18Z6Gzr3Pse-QGeGd-_WcXSjRvtYIUfi3Vr6u5-KsFspaEY5fgQyVHkkO5T2rLnpDUdQ4OYU2UL4FyUF7HZ0cY2-PTqYMEC20mL-mlybX4G0zJolxiVYm1oPP0MRcf7jsnalBdvK6db-RnxvTqm1EzP_Ca15gQiB5KWlBRWyRQUWjP2sFBN8Hm18ekykpMtbqvlGn8A
+                            - generic [ref=f1e1287]:
+                              - generic [ref=f1e1288]:
+                                - generic [ref=f1e1289]:
+                                  - generic [ref=f1e1290]:
+                                    - generic [ref=f1e1291]:
+                                      - link "u/MetaforDevelopers avatar MetaforDevelopers" [ref=f1e1294] [cursor=pointer]:
+                                        - /url: /user/MetaforDevelopers/
+                                        - img "u/MetaforDevelopers avatar" [ref=f1e1297]
+                                        - generic [ref=f1e1298]: MetaforDevelopers
+                                      - generic [ref=f1e1299]: •
+                                      - link "Ad" [ref=f1e1301] [cursor=pointer]:
+                                        - /url: /user/MetaforDevelopers/
+                                      - link [ref=f1e1303] [cursor=pointer]:
+                                        - /url: https://alb.reddit.com/cr?za=8jjw1NlrIAwQec7EB3Gxoft1G3EqnYJauw9jg09Q3MBvbBMLzzeYtw90YImykvMJXEudXA411TXrMLNAB6b0-S5TIMZ5sW8ThkyNpDTmwW4OjuzQttFCD4K9UGJnRkJ9BkynCXez8KkEj-UXlqwh8G3vdR6PqVvzYHqw-todbnNmWvDq9q1T3v4z_CqyWwhpAS7UkU_AB503SBP92egW6YEbMvmKUoP3472ZgeYTPDK8u1GjZcqqfHkYiYk_iJwIs_fSCc1kV7c4n2SpyzgV6Rpg-If4oBT4t2Dplgopob9wuDQk5HLImq9nFD-2GBuQkX0Zja3K8zOAWggNpZ3xKcjtvS5Lr_SB_5rpmDVd3IeILpVQx04QBouXrWyibLQr83UMtFZlRhxtn7ViqTgZGGrOerErawFQU3U6T9SXyZjJ_fC4s6aeM2mG18UvV7nzTOtyQ2tKhfqgieWLpctez4OcXKBL_VzF8IjKn6FnpKZvyTcn9BFnwwKYAk46p3A3Gv5I3jkAkwdXbByOwYkVXdK7TXdJa9TDyvxu9454L1n6LlXe5UQp-6yd5BHZdE23wFvFX2FFVAfjHvtoSwUpi-_kS_CJ6N-dKxhfMRCuMagdGThrkd24PbtIos40X-8nkBufYECVoeV_EsdqxrHR5ipUtDi94pzyU2hYIIAJ1KPVsHALx4ibLCwHrCwp19OFsVfWEg&zp=mxa8T01rRWNRXXPuO1879W6J0T-FK7JXHAFDT7qj77o5SQyAI4u5rrdipCCDSnkIDAPQpG0TLlHv8MmBcVyoGj6ywEtzzJUptLfagLslek4K5sBxMweRG8Kd-HcZtoO42ZyhzaTAbT8jUCuMjetjmboUUN9TMNPD6wu6ETqEFYqciY6akoxeM7-mcaIopTq6cGl1YxnzZi4nPgvvNEcHykTCHdTEFsjdzn0_QWiM-AyoTUCJZj2Xf9XrW_5tXjR3Qoz94Vfg99dAiZD5EfltYzrTVASC0Z2kiKGAZgbAWgay2M6pc8P9lEb0rMcud_Er8ggWU8D0CcS4UaEK49vzDiSlLhIxjEWQ0_Z8e_v11qOpPSqRBwO6blYQA22hKrKQgIxadD8DmCRUxwCqelrMy9qS3-AXpQJ_xaSLGbumiHTvknAaTgmuOWATeep42Ht0hXdHjlvmZhoWA3Lr67uFSi1tjsAxnkxE5qIFlkWEFXD18Z6Gzr3Pse-QGeGd-_WcXSjRvtYIUfi3Vr6u5-KsFspaEY5fgQyVHkkO5T2rLnpDUdQ4OYU2UL4FyUF7HZ0cY2-PTqYMEC20mL-mlybX4G0zJolxiVYm1oPP0MRcf7jsnalBdvK6db-RnxvTqm1EzP_Ca15gQiB5KWlBRWyRQUWjP2sFBN8Hm18ekykpMtbqvlGn8A
+                                    - button "Open user actions" [ref=f1e1309] [cursor=pointer]
+                                  - link "Long agent runs going off the rails? Muse Spark holds context through each step." [ref=f1e1316] [cursor=pointer]:
+                                    - /url: https://alb.reddit.com/cr?za=8jjw1NlrIAwQec7EB3Gxoft1G3EqnYJauw9jg09Q3MBvbBMLzzeYtw90YImykvMJXEudXA411TXrMLNAB6b0-S5TIMZ5sW8ThkyNpDTmwW4OjuzQttFCD4K9UGJnRkJ9BkynCXez8KkEj-UXlqwh8G3vdR6PqVvzYHqw-todbnNmWvDq9q1T3v4z_CqyWwhpAS7UkU_AB503SBP92egW6YEbMvmKUoP3472ZgeYTPDK8u1GjZcqqfHkYiYk_iJwIs_fSCc1kV7c4n2SpyzgV6Rpg-If4oBT4t2Dplgopob9wuDQk5HLImq9nFD-2GBuQkX0Zja3K8zOAWggNpZ3xKcjtvS5Lr_SB_5rpmDVd3IeILpVQx04QBouXrWyibLQr83UMtFZlRhxtn7ViqTgZGGrOerErawFQU3U6T9SXyZjJ_fC4s6aeM2mG18UvV7nzTOtyQ2tKhfqgieWLpctez4OcXKBL_VzF8IjKn6FnpKZvyTcn9BFnwwKYAk46p3A3Gv5I3jkAkwdXbByOwYkVXdK7TXdJa9TDyvxu9454L1n6LlXe5UQp-6yd5BHZdE23wFvFX2FFVAfjHvtoSwUpi-_kS_CJ6N-dKxhfMRCuMagdGThrkd24PbtIos40X-8nkBufYECVoeV_EsdqxrHR5ipUtDi94pzyU2hYIIAJ1KPVsHALx4ibLCwHrCwp19OFsVfWEg&zp=mxa8T01rRWNRXXPuO1879W6J0T-FK7JXHAFDT7qj77o5SQyAI4u5rrdipCCDSnkIDAPQpG0TLlHv8MmBcVyoGj6ywEtzzJUptLfagLslek4K5sBxMweRG8Kd-HcZtoO42ZyhzaTAbT8jUCuMjetjmboUUN9TMNPD6wu6ETqEFYqciY6akoxeM7-mcaIopTq6cGl1YxnzZi4nPgvvNEcHykTCHdTEFsjdzn0_QWiM-AyoTUCJZj2Xf9XrW_5tXjR3Qoz94Vfg99dAiZD5EfltYzrTVASC0Z2kiKGAZgbAWgay2M6pc8P9lEb0rMcud_Er8ggWU8D0CcS4UaEK49vzDiSlLhIxjEWQ0_Z8e_v11qOpPSqRBwO6blYQA22hKrKQgIxadD8DmCRUxwCqelrMy9qS3-AXpQJ_xaSLGbumiHTvknAaTgmuOWATeep42Ht0hXdHjlvmZhoWA3Lr67uFSi1tjsAxnkxE5qIFlkWEFXD18Z6Gzr3Pse-QGeGd-_WcXSjRvtYIUfi3Vr6u5-KsFspaEY5fgQyVHkkO5T2rLnpDUdQ4OYU2UL4FyUF7HZ0cY2-PTqYMEC20mL-mlybX4G0zJolxiVYm1oPP0MRcf7jsnalBdvK6db-RnxvTqm1EzP_Ca15gQiB5KWlBRWyRQUWjP2sFBN8Hm18ekykpMtbqvlGn8A
+                                    - generic "Long agent runs going off the rails? Muse Spark holds context through each step." [ref=f1e1317]
+                                - link [ref=f1e1320] [cursor=pointer]:
+                                  - /url: /user/MetaforDevelopers/comments/1x62ke2/long_agent_runs_going_off_the_rails_muse_spark/?p=1&impressionid=6430677987133243425
+                                  - generic:
+                                    - 'img "Thumbnail image: Long agent runs going off the rails? Muse Spark holds context through each step." [ref=f1e1321]'
+                                    - generic "Play video"
+                              - generic [ref=f1e1322]:
+                                - link [ref=f1e1323] [cursor=pointer]:
+                                  - /url: https://alb.reddit.com/cr?za=8jjw1NlrIAwQec7EB3Gxoft1G3EqnYJauw9jg09Q3MBvbBMLzzeYtw90YImykvMJXEudXA411TXrMLNAB6b0-S5TIMZ5sW8ThkyNpDTmwW4OjuzQttFCD4K9UGJnRkJ9BkynCXez8KkEj-UXlqwh8G3vdR6PqVvzYHqw-todbnNmWvDq9q1T3v4z_CqyWwhpAS7UkU_AB503SBP92egW6YEbMvmKUoP3472ZgeYTPDK8u1GjZcqqfHkYiYk_iJwIs_fSCc1kV7c4n2SpyzgV6Rpg-If4oBT4t2Dplgopob9wuDQk5HLImq9nFD-2GBuQkX0Zja3K8zOAWggNpZ3xKcjtvS5Lr_SB_5rpmDVd3IeILpVQx04QBouXrWyibLQr83UMtFZlRhxtn7ViqTgZGGrOerErawFQU3U6T9SXyZjJ_fC4s6aeM2mG18UvV7nzTOtyQ2tKhfqgieWLpctez4OcXKBL_VzF8IjKn6FnpKZvyTcn9BFnwwKYAk46p3A3Gv5I3jkAkwdXbByOwYkVXdK7TXdJa9TDyvxu9454L1n6LlXe5UQp-6yd5BHZdE23wFvFX2FFVAfjHvtoSwUpi-_kS_CJ6N-dKxhfMRCuMagdGThrkd24PbtIos40X-8nkBufYECVoeV_EsdqxrHR5ipUtDi94pzyU2hYIIAJ1KPVsHALx4ibLCwHrCwp19OFsVfWEg&zp=mxa8T01rRWNRXXPuO1879W6J0T-FK7JXHAFDT7qj77o5SQyAI4u5rrdipCCDSnkIDAPQpG0TLlHv8MmBcVyoGj6ywEtzzJUptLfagLslek4K5sBxMweRG8Kd-HcZtoO42ZyhzaTAbT8jUCuMjetjmboUUN9TMNPD6wu6ETqEFYqciY6akoxeM7-mcaIopTq6cGl1YxnzZi4nPgvvNEcHykTCHdTEFsjdzn0_QWiM-AyoTUCJZj2Xf9XrW_5tXjR3Qoz94Vfg99dAiZD5EfltYzrTVASC0Z2kiKGAZgbAWgay2M6pc8P9lEb0rMcud_Er8ggWU8D0CcS4UaEK49vzDiSlLhIxjEWQ0_Z8e_v11qOpPSqRBwO6blYQA22hKrKQgIxadD8DmCRUxwCqelrMy9qS3-AXpQJ_xaSLGbumiHTvknAaTgmuOWATeep42Ht0hXdHjlvmZhoWA3Lr67uFSi1tjsAxnkxE5qIFlkWEFXD18Z6Gzr3Pse-QGeGd-_WcXSjRvtYIUfi3Vr6u5-KsFspaEY5fgQyVHkkO5T2rLnpDUdQ4OYU2UL4FyUF7HZ0cY2-PTqYMEC20mL-mlybX4G0zJolxiVYm1oPP0MRcf7jsnalBdvK6db-RnxvTqm1EzP_Ca15gQiB5KWlBRWyRQUWjP2sFBN8Hm18ekykpMtbqvlGn8A
+                                - generic [ref=f1e1324]:
+                                  - link "dev.meta.ai" [ref=f1e1326] [cursor=pointer]:
+                                    - /url: https://alb.reddit.com/cr?za=8jjw1NlrIAwQec7EB3Gxoft1G3EqnYJauw9jg09Q3MBvbBMLzzeYtw90YImykvMJXEudXA411TXrMLNAB6b0-S5TIMZ5sW8ThkyNpDTmwW4OjuzQttFCD4K9UGJnRkJ9BkynCXez8KkEj-UXlqwh8G3vdR6PqVvzYHqw-todbnNmWvDq9q1T3v4z_CqyWwhpAS7UkU_AB503SBP92egW6YEbMvmKUoP3472ZgeYTPDK8u1GjZcqqfHkYiYk_iJwIs_fSCc1kV7c4n2SpyzgV6Rpg-If4oBT4t2Dplgopob9wuDQk5HLImq9nFD-2GBuQkX0Zja3K8zOAWggNpZ3xKcjtvS5Lr_SB_5rpmDVd3IeILpVQx04QBouXrWyibLQr83UMtFZlRhxtn7ViqTgZGGrOerErawFQU3U6T9SXyZjJ_fC4s6aeM2mG18UvV7nzTOtyQ2tKhfqgieWLpctez4OcXKBL_VzF8IjKn6FnpKZvyTcn9BFnwwKYAk46p3A3Gv5I3jkAkwdXbByOwYkVXdK7TXdJa9TDyvxu9454L1n6LlXe5UQp-6yd5BHZdE23wFvFX2FFVAfjHvtoSwUpi-_kS_CJ6N-dKxhfMRCuMagdGThrkd24PbtIos40X-8nkBufYECVoeV_EsdqxrHR5ipUtDi94pzyU2hYIIAJ1KPVsHALx4ibLCwHrCwp19OFsVfWEg&zp=mxa8T01rRWNRXXPuO1879W6J0T-FK7JXHAFDT7qj77o5SQyAI4u5rrdipCCDSnkIDAPQpG0TLlHv8MmBcVyoGj6ywEtzzJUptLfagLslek4K5sBxMweRG8Kd-HcZtoO42ZyhzaTAbT8jUCuMjetjmboUUN9TMNPD6wu6ETqEFYqciY6akoxeM7-mcaIopTq6cGl1YxnzZi4nPgvvNEcHykTCHdTEFsjdzn0_QWiM-AyoTUCJZj2Xf9XrW_5tXjR3Qoz94Vfg99dAiZD5EfltYzrTVASC0Z2kiKGAZgbAWgay2M6pc8P9lEb0rMcud_Er8ggWU8D0CcS4UaEK49vzDiSlLhIxjEWQ0_Z8e_v11qOpPSqRBwO6blYQA22hKrKQgIxadD8DmCRUxwCqelrMy9qS3-AXpQJ_xaSLGbumiHTvknAaTgmuOWATeep42Ht0hXdHjlvmZhoWA3Lr67uFSi1tjsAxnkxE5qIFlkWEFXD18Z6Gzr3Pse-QGeGd-_WcXSjRvtYIUfi3Vr6u5-KsFspaEY5fgQyVHkkO5T2rLnpDUdQ4OYU2UL4FyUF7HZ0cY2-PTqYMEC20mL-mlybX4G0zJolxiVYm1oPP0MRcf7jsnalBdvK6db-RnxvTqm1EzP_Ca15gQiB5KWlBRWyRQUWjP2sFBN8Hm18ekykpMtbqvlGn8A
+                                  - link "Learn More" [ref=f1e1327] [cursor=pointer]:
+                                    - /url: https://alb.reddit.com/cr?za=8jjw1NlrIAwQec7EB3Gxoft1G3EqnYJauw9jg09Q3MBvbBMLzzeYtw90YImykvMJXEudXA411TXrMLNAB6b0-S5TIMZ5sW8ThkyNpDTmwW4OjuzQttFCD4K9UGJnRkJ9BkynCXez8KkEj-UXlqwh8G3vdR6PqVvzYHqw-todbnNmWvDq9q1T3v4z_CqyWwhpAS7UkU_AB503SBP92egW6YEbMvmKUoP3472ZgeYTPDK8u1GjZcqqfHkYiYk_iJwIs_fSCc1kV7c4n2SpyzgV6Rpg-If4oBT4t2Dplgopob9wuDQk5HLImq9nFD-2GBuQkX0Zja3K8zOAWggNpZ3xKcjtvS5Lr_SB_5rpmDVd3IeILpVQx04QBouXrWyibLQr83UMtFZlRhxtn7ViqTgZGGrOerErawFQU3U6T9SXyZjJ_fC4s6aeM2mG18UvV7nzTOtyQ2tKhfqgieWLpctez4OcXKBL_VzF8IjKn6FnpKZvyTcn9BFnwwKYAk46p3A3Gv5I3jkAkwdXbByOwYkVXdK7TXdJa9TDyvxu9454L1n6LlXe5UQp-6yd5BHZdE23wFvFX2FFVAfjHvtoSwUpi-_kS_CJ6N-dKxhfMRCuMagdGThrkd24PbtIos40X-8nkBufYECVoeV_EsdqxrHR5ipUtDi94pzyU2hYIIAJ1KPVsHALx4ibLCwHrCwp19OFsVfWEg&zp=mxa8T01rRWNRXXPuO1879W6J0T-FK7JXHAFDT7qj77o5SQyAI4u5rrdipCCDSnkIDAPQpG0TLlHv8MmBcVyoGj6ywEtzzJUptLfagLslek4K5sBxMweRG8Kd-HcZtoO42ZyhzaTAbT8jUCuMjetjmboUUN9TMNPD6wu6ETqEFYqciY6akoxeM7-mcaIopTq6cGl1YxnzZi4nPgvvNEcHykTCHdTEFsjdzn0_QWiM-AyoTUCJZj2Xf9XrW_5tXjR3Qoz94Vfg99dAiZD5EfltYzrTVASC0Z2kiKGAZgbAWgay2M6pc8P9lEb0rMcud_Er8ggWU8D0CcS4UaEK49vzDiSlLhIxjEWQ0_Z8e_v11qOpPSqRBwO6blYQA22hKrKQgIxadD8DmCRUxwCqelrMy9qS3-AXpQJ_xaSLGbumiHTvknAaTgmuOWATeep42Ht0hXdHjlvmZhoWA3Lr67uFSi1tjsAxnkxE5qIFlkWEFXD18Z6Gzr3Pse-QGeGd-_WcXSjRvtYIUfi3Vr6u5-KsFspaEY5fgQyVHkkO5T2rLnpDUdQ4OYU2UL4FyUF7HZ0cY2-PTqYMEC20mL-mlybX4G0zJolxiVYm1oPP0MRcf7jsnalBdvK6db-RnxvTqm1EzP_Ca15gQiB5KWlBRWyRQUWjP2sFBN8Hm18ekykpMtbqvlGn8A
+                        - separator [ref=f1e1330]
+                      - listitem [ref=f1e1331]:
+                        - generic [ref=f1e1332]:
+                          - generic [ref=f1e1333]:
+                            - link "After 10 years of helping people write cover letters, here’s my guide to what actually works" [ref=f1e1334] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/jobsearchhacks/comments/1kq801b/after_10_years_of_helping_people_write_cover/
+                            - generic [ref=f1e1337]:
+                              - generic [ref=f1e1340]:
+                                - link "r/jobsearchhacks" [ref=f1e1341] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/jobsearchhacks/
+                                - generic [aria-hidden] [ref=f1e1346]: •
+                                - time [ref=f1e1348]: 2y ago
+                              - link [ref=f1e1350] [cursor=pointer]:
+                                - /url: /r/jobsearchhacks/comments/1kq801b/after_10_years_of_helping_people_write_cover/
+                                - heading "List item post - After 10 years of helping people write cover letters, here’..." [level=3] [ref=f1e1353]: After 10 years of helping people write cover letters, here’s my guide to what actually works
+                            - generic [ref=f1e1355]:
+                              - generic [ref=f1e1356]: 2K
+                              - text: upvotes ·
+                              - generic [ref=f1e1357]: "196"
+                              - text: comments
+                          - separator [ref=f1e1358]
+                      - listitem [ref=f1e1359]:
+                        - generic [ref=f1e1360]:
+                          - generic [ref=f1e1361]:
+                            - link "How to make a cover letter" [ref=f1e1362] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/howto/comments/1bh4w0c/how_to_make_a_cover_letter/
+                            - generic [ref=f1e1365]:
+                              - generic [ref=f1e1368]:
+                                - link "r/howto" [ref=f1e1369] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/howto/
+                                - generic [aria-hidden] [ref=f1e1374]: •
+                                - time [ref=f1e1376]: 3y ago
+                              - link [ref=f1e1378] [cursor=pointer]:
+                                - /url: /r/howto/comments/1bh4w0c/how_to_make_a_cover_letter/
+                                - heading "List item post - How to make a cover letter" [level=3] [ref=f1e1381]: How to make a cover letter
+                            - generic [ref=f1e1383]:
+                              - generic [ref=f1e1384]: "2"
+                              - text: upvotes ·
+                              - generic [ref=f1e1385]: "1"
+                              - text: comment
+                          - separator [ref=f1e1386]
+                      - listitem
+                      - listitem [ref=f1e1387]:
+                        - generic [ref=f1e1388]:
+                          - generic [ref=f1e1389]:
+                            - link "How to create a cover letter" [ref=f1e1390] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/PHJobs/comments/1c57mzp/how_to_create_a_cover_letter/
+                            - generic [ref=f1e1393]:
+                              - generic [ref=f1e1396]:
+                                - link "r/PHJobs" [ref=f1e1397] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/PHJobs/
+                                - generic [aria-hidden] [ref=f1e1402]: •
+                                - time [ref=f1e1404]: 3y ago
+                              - link [ref=f1e1406] [cursor=pointer]:
+                                - /url: /r/PHJobs/comments/1c57mzp/how_to_create_a_cover_letter/
+                                - heading "List item post - How to create a cover letter" [level=3] [ref=f1e1409]: How to create a cover letter
+                            - generic [ref=f1e1411]:
+                              - generic [ref=f1e1412]: "2"
+                              - text: upvotes ·
+                              - generic [ref=f1e1413]: "6"
+                              - text: comments
+                          - separator [ref=f1e1414]
+                      - listitem [ref=f1e1415]:
+                        - generic [ref=f1e1416]:
+                          - generic [ref=f1e1417]:
+                            - link "How do you write a strong postdoc cover letter when changing research fields?" [ref=f1e1418] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/postdoc/comments/1uxzepm/how_do_you_write_a_strong_postdoc_cover_letter/
+                            - generic [ref=f1e1421]:
+                              - generic [ref=f1e1424]:
+                                - link "r/postdoc" [ref=f1e1425] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/postdoc/
+                                - generic [aria-hidden] [ref=f1e1432]: •
+                                - time [ref=f1e1434]: 5mo ago
+                              - link [ref=f1e1436] [cursor=pointer]:
+                                - /url: /r/postdoc/comments/1uxzepm/how_do_you_write_a_strong_postdoc_cover_letter/
+                                - heading "List item post - How do you write a strong postdoc cover letter when changin..." [level=3] [ref=f1e1439]: How do you write a strong postdoc cover letter when changing research fields?
+                            - generic [ref=f1e1441]:
+                              - generic [ref=f1e1442]: "9"
+                              - text: upvotes ·
+                              - generic [ref=f1e1443]: "5"
+                              - text: comments
+                          - separator [ref=f1e1444]
+                      - listitem [ref=f1e1445]:
+                        - generic [ref=f1e1446]:
+                          - generic [ref=f1e1447]:
+                            - link "How I write a cover letter now (went from zero replies to actual interviews)" [ref=f1e1448] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/ResumeTips/comments/1wmn9pf/how_i_write_a_cover_letter_now_went_from_zero/
+                            - generic [ref=f1e1451]:
+                              - generic [ref=f1e1454]:
+                                - link "r/ResumeTips" [ref=f1e1455] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/ResumeTips/
+                                - generic [aria-hidden] [ref=f1e1462]: •
+                                - time [ref=f1e1464]: 2mo ago
+                              - link [ref=f1e1466] [cursor=pointer]:
+                                - /url: /r/ResumeTips/comments/1wmn9pf/how_i_write_a_cover_letter_now_went_from_zero/
+                                - heading "List item post - How I write a cover letter now (went from zero replies to a..." [level=3] [ref=f1e1469]: How I write a cover letter now (went from zero replies to actual interviews)
+                            - generic [ref=f1e1471]:
+                              - generic [ref=f1e1472]: "300"
+                              - text: upvotes ·
+                              - generic [ref=f1e1473]: "86"
+                              - text: comments
+                          - separator [ref=f1e1474]
+                      - listitem [ref=f1e1475]:
+                        - generic [ref=f1e1476]:
+                          - generic [ref=f1e1477]:
+                            - link "How to format Cover Letter?" [ref=f1e1478] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/jobsearchhacks/comments/1t6idwt/how_to_format_cover_letter/
+                            - generic [ref=f1e1481]:
+                              - generic [ref=f1e1484]:
+                                - link "r/jobsearchhacks" [ref=f1e1485] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/jobsearchhacks/
+                                - generic [aria-hidden] [ref=f1e1490]: •
+                                - time [ref=f1e1492]: 7mo ago
+                              - link [ref=f1e1494] [cursor=pointer]:
+                                - /url: /r/jobsearchhacks/comments/1t6idwt/how_to_format_cover_letter/
+                                - heading "List item post - How to format Cover Letter?" [level=3] [ref=f1e1497]: How to format Cover Letter?
+                            - generic [ref=f1e1499]:
+                              - generic [ref=f1e1500]: "3"
+                              - text: upvotes ·
+                              - generic [ref=f1e1501]: "8"
+                              - text: comments
+                          - separator [ref=f1e1502]
+                      - listitem [ref=f1e1503]:
+                        - generic [ref=f1e1504]:
+                          - generic [ref=f1e1505]:
+                            - link "I use this simple Cover letter template every time and it keeps getting me interviews (template + cover letter example)" [ref=f1e1506] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/ResumeCoverLetterTips/comments/1kmi936/i_use_this_simple_cover_letter_template_every/
+                            - generic [ref=f1e1509]:
+                              - generic [ref=f1e1512]:
+                                - link "r/ResumeCoverLetterTips" [ref=f1e1513] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/ResumeCoverLetterTips/
+                                - generic [aria-hidden] [ref=f1e1518]: •
+                                - time [ref=f1e1520]: 2y ago
+                              - link [ref=f1e1522] [cursor=pointer]:
+                                - /url: /r/ResumeCoverLetterTips/comments/1kmi936/i_use_this_simple_cover_letter_template_every/
+                                - heading "List item post - I use this simple Cover letter template every time and it k..." [level=3] [ref=f1e1525]: I use this simple Cover letter template every time and it keeps getting me interviews (template + cover letter example)
+                            - generic [ref=f1e1527]:
+                              - generic [ref=f1e1528]: "203"
+                              - text: upvotes ·
+                              - generic [ref=f1e1529]: "98"
+                              - text: comments
+                          - separator [ref=f1e1530]
+                      - listitem
+                      - listitem [ref=f1e1531]:
+                        - generic [ref=f1e1532]:
+                          - generic [ref=f1e1533]:
+                            - link "My Guide To Writing A Killer Cover Letter" [ref=f1e1534] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/datascience/comments/tag8l5/my_guide_to_writing_a_killer_cover_letter/
+                            - generic [ref=f1e1536]:
+                              - generic [ref=f1e1537]:
+                                - generic [ref=f1e1540]:
+                                  - link "r/datascience" [ref=f1e1541] [cursor=pointer]:
+                                    - /url: https://www.reddit.com/r/datascience/
+                                  - generic [aria-hidden] [ref=f1e1546]: •
+                                  - time [ref=f1e1548]: 5y ago
+                                - link [ref=f1e1550] [cursor=pointer]:
+                                  - /url: /r/datascience/comments/tag8l5/my_guide_to_writing_a_killer_cover_letter/
+                                  - heading "List item post - My Guide To Writing A Killer Cover Letter" [level=3] [ref=f1e1553]: My Guide To Writing A Killer Cover Letter
+                              - link "r/datascience - My Guide To Writing A Killer Cover Letter" [ref=f1e1556] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/datascience/comments/tag8l5/my_guide_to_writing_a_killer_cover_letter/
+                                - img "r/datascience - My Guide To Writing A Killer Cover Letter" [ref=f1e1557]
+                            - generic [ref=f1e1559]:
+                              - generic [ref=f1e1560]: 1.8K
+                              - text: upvotes ·
+                              - generic [ref=f1e1561]: "148"
+                              - text: comments
+                          - separator [ref=f1e1562]
+                      - listitem [ref=f1e1563]:
+                        - generic [ref=f1e1564]:
+                          - generic [ref=f1e1565]:
+                            - link "Best cover letter templates and real examples that get responses (Free Google Docs Download)" [ref=f1e1566] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/ResumeTips/comments/1xsmk6x/best_cover_letter_templates_and_real_examples/
+                            - generic [ref=f1e1568]:
+                              - generic [ref=f1e1569]:
+                                - generic [ref=f1e1572]:
+                                  - link "r/ResumeTips" [ref=f1e1573] [cursor=pointer]:
+                                    - /url: https://www.reddit.com/r/ResumeTips/
+                                  - generic [aria-hidden] [ref=f1e1580]: •
+                                  - time [ref=f1e1582]: 19d ago
+                                - link [ref=f1e1584] [cursor=pointer]:
+                                  - /url: /r/ResumeTips/comments/1xsmk6x/best_cover_letter_templates_and_real_examples/
+                                  - heading "List item post - Best cover letter templates and real examples that get resp..." [level=3] [ref=f1e1587]: Best cover letter templates and real examples that get responses (Free Google Docs Download)
+                              - link "r/ResumeTips - Best cover letter templates and real examples that get responses (Free Google Docs Download)" [ref=f1e1590] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/ResumeTips/comments/1xsmk6x/best_cover_letter_templates_and_real_examples/
+                                - img "r/ResumeTips - Best cover letter templates and real examples that get responses (Free Google Docs Download)" [ref=f1e1591]
+                            - generic [ref=f1e1593]:
+                              - generic [ref=f1e1594]: "106"
+                              - text: upvotes ·
+                              - generic [ref=f1e1595]: "12"
+                              - text: comments
+                          - separator [ref=f1e1596]
+                      - listitem [ref=f1e1597]:
+                        - generic [ref=f1e1598]:
+                          - generic [ref=f1e1599]:
+                            - link "How important is it to use a \"formal\" heading on a cover letter? Is this considered outdated (for a creative role)?" [ref=f1e1600] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/recruitinghell/comments/t6c21z/how_important_is_it_to_use_a_formal_heading_on_a/
+                            - generic [ref=f1e1603]:
+                              - generic [ref=f1e1606]:
+                                - link "r/recruitinghell" [ref=f1e1607] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/recruitinghell/
+                                - generic [aria-hidden] [ref=f1e1612]: •
+                                - time [ref=f1e1614]: 5y ago
+                              - link [ref=f1e1616] [cursor=pointer]:
+                                - /url: /r/recruitinghell/comments/t6c21z/how_important_is_it_to_use_a_formal_heading_on_a/
+                                - heading "List item post - How important is it to use a \"formal\" heading on a cover le..." [level=3] [ref=f1e1619]: How important is it to use a "formal" heading on a cover letter? Is this considered outdated (for a creative role)?
+                            - generic [ref=f1e1621]:
+                              - generic [ref=f1e1622]: "1"
+                              - text: upvote ·
+                              - generic [ref=f1e1623]: "16"
+                              - text: comments
+                          - separator [ref=f1e1624]
+                      - listitem [ref=f1e1625]:
+                        - generic [ref=f1e1626]:
+                          - generic [ref=f1e1627]:
+                            - link "y'all writing cover letters?" [ref=f1e1628] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/cscareerquestionsuk/comments/1v5pzv7/yall_writing_cover_letters/
+                            - generic [ref=f1e1631]:
+                              - generic [ref=f1e1634]:
+                                - link "r/cscareerquestionsuk" [ref=f1e1635] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/cscareerquestionsuk/
+                                - generic [aria-hidden] [ref=f1e1642]: •
+                                - time [ref=f1e1644]: 4mo ago
+                              - link [ref=f1e1646] [cursor=pointer]:
+                                - /url: /r/cscareerquestionsuk/comments/1v5pzv7/yall_writing_cover_letters/
+                                - heading "List item post - y'all writing cover letters?" [level=3] [ref=f1e1649]: y'all writing cover letters?
+                            - generic [ref=f1e1651]:
+                              - generic [ref=f1e1652]: "3"
+                              - text: upvotes ·
+                              - generic [ref=f1e1653]: "23"
+                              - text: comments
+                          - separator [ref=f1e1654]
+                      - listitem [ref=f1e1655]:
+                        - generic [ref=f1e1656]:
+                          - generic [ref=f1e1657]:
+                            - link "Header for Cover Letter?" [ref=f1e1658] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/CoverLetters/comments/1itkpm9/header_for_cover_letter/
+                            - generic [ref=f1e1661]:
+                              - generic [ref=f1e1664]:
+                                - link "r/CoverLetters" [ref=f1e1665] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/CoverLetters/
+                                - generic [aria-hidden] [ref=f1e1670]: •
+                                - time [ref=f1e1672]: 2y ago
+                              - link [ref=f1e1674] [cursor=pointer]:
+                                - /url: /r/CoverLetters/comments/1itkpm9/header_for_cover_letter/
+                                - heading "List item post - Header for Cover Letter?" [level=3] [ref=f1e1677]: Header for Cover Letter?
+                            - generic [ref=f1e1679]:
+                              - generic [ref=f1e1680]: "4"
+                              - text: upvotes ·
+                              - generic [ref=f1e1681]: "8"
+                              - text: comments
+                          - separator [ref=f1e1682]
+                      - listitem [ref=f1e1683]:
+                        - generic [ref=f1e1684]:
+                          - generic [ref=f1e1685]:
+                            - link "Margins for Resume & Cover Letter" [ref=f1e1686] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/resumes/comments/1hszq3g/margins_for_resume_cover_letter/
+                            - generic [ref=f1e1689]:
+                              - generic [ref=f1e1692]:
+                                - link "r/resumes" [ref=f1e1693] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/resumes/
+                                - generic [aria-hidden] [ref=f1e1698]: •
+                                - time [ref=f1e1700]: 2y ago
+                              - link [ref=f1e1702] [cursor=pointer]:
+                                - /url: /r/resumes/comments/1hszq3g/margins_for_resume_cover_letter/
+                                - heading "List item post - Margins for Resume & Cover Letter" [level=3] [ref=f1e1705]: Margins for Resume & Cover Letter
+                            - generic [ref=f1e1707]:
+                              - generic [ref=f1e1708]: "1"
+                              - text: upvote ·
+                              - generic [ref=f1e1709]: "5"
+                              - text: comments
+                          - separator [ref=f1e1710]
+                      - listitem [ref=f1e1711]:
+                        - generic [ref=f1e1712]:
+                          - generic [ref=f1e1713]:
+                            - link "What's the point of cover letters nowadays??" [ref=f1e1714] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/askSingapore/comments/1vajp20/whats_the_point_of_cover_letters_nowadays/
+                            - generic [ref=f1e1717]:
+                              - generic [ref=f1e1720]:
+                                - link "r/askSingapore" [ref=f1e1721] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/askSingapore/
+                                - generic [aria-hidden] [ref=f1e1726]: •
+                                - time [ref=f1e1728]: 4mo ago
+                              - link [ref=f1e1730] [cursor=pointer]:
+                                - /url: /r/askSingapore/comments/1vajp20/whats_the_point_of_cover_letters_nowadays/
+                                - heading "List item post - What's the point of cover letters nowadays??" [level=3] [ref=f1e1733]: What's the point of cover letters nowadays??
+                            - generic [ref=f1e1735]:
+                              - generic [ref=f1e1736]: "134"
+                              - text: upvotes ·
+                              - generic [ref=f1e1737]: "59"
+                              - text: comments
+                          - separator [ref=f1e1738]
+                      - listitem [ref=f1e1739]:
+                        - generic [ref=f1e1740]:
+                          - generic [ref=f1e1741]:
+                            - link "Ideal Cover Letter templates?" [ref=f1e1742] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/jobsearchhacks/comments/1x0ksbi/ideal_cover_letter_templates/
+                            - generic [ref=f1e1745]:
+                              - generic [ref=f1e1748]:
+                                - link "r/jobsearchhacks" [ref=f1e1749] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/jobsearchhacks/
+                                - generic [aria-hidden] [ref=f1e1754]: •
+                                - time [ref=f1e1756]: 2mo ago
+                              - link [ref=f1e1758] [cursor=pointer]:
+                                - /url: /r/jobsearchhacks/comments/1x0ksbi/ideal_cover_letter_templates/
+                                - heading "List item post - Ideal Cover Letter templates?" [level=3] [ref=f1e1761]: Ideal Cover Letter templates?
+                            - generic [ref=f1e1763]:
+                              - generic [ref=f1e1764]: "5"
+                              - text: upvotes ·
+                              - generic [ref=f1e1765]: "12"
+                              - text: comments
+                          - separator [ref=f1e1766]
+                      - listitem [ref=f1e1767]:
+                        - generic [ref=f1e1768]:
+                          - generic [ref=f1e1769]:
+                            - link "Cover Letters! Discussion (including what I love about them) and template" [ref=f1e1770] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/EngineeringResumes/comments/1azypoi/cover_letters_discussion_including_what_i_love/
+                            - generic [ref=f1e1772]:
+                              - generic [ref=f1e1773]:
+                                - generic [ref=f1e1776]:
+                                  - link "r/EngineeringResumes" [ref=f1e1777] [cursor=pointer]:
+                                    - /url: https://www.reddit.com/r/EngineeringResumes/
+                                  - generic [aria-hidden] [ref=f1e1782]: •
+                                  - time [ref=f1e1784]: 3y ago
+                                - link [ref=f1e1786] [cursor=pointer]:
+                                  - /url: /r/EngineeringResumes/comments/1azypoi/cover_letters_discussion_including_what_i_love/
+                                  - heading "List item post - Cover Letters! Discussion (including what I love about them..." [level=3] [ref=f1e1789]: Cover Letters! Discussion (including what I love about them) and template
+                              - link "r/EngineeringResumes - Cover Letters! Discussion (including what I love about them) and template" [ref=f1e1792] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/EngineeringResumes/comments/1azypoi/cover_letters_discussion_including_what_i_love/
+                                - img "r/EngineeringResumes - Cover Letters! Discussion (including what I love about them) and template" [ref=f1e1793]
+                            - generic [ref=f1e1795]:
+                              - generic [ref=f1e1796]: "45"
+                              - text: upvotes ·
+                              - generic [ref=f1e1797]: "19"
+                              - text: comments
+                          - separator [ref=f1e1798]
+                      - listitem [ref=f1e1799]:
+                        - generic [ref=f1e1800]:
+                          - generic [ref=f1e1801]:
+                            - link "Writing a Cover Letter" [ref=f1e1802] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/coolguides/comments/wklt2z/writing_a_cover_letter/
+                            - generic [ref=f1e1804]:
+                              - generic [ref=f1e1805]:
+                                - generic [ref=f1e1808]:
+                                  - link "r/coolguides" [ref=f1e1809] [cursor=pointer]:
+                                    - /url: https://www.reddit.com/r/coolguides/
+                                  - generic [aria-hidden] [ref=f1e1814]: •
+                                  - time [ref=f1e1816]: 4y ago
+                                - link [ref=f1e1818] [cursor=pointer]:
+                                  - /url: /r/coolguides/comments/wklt2z/writing_a_cover_letter/
+                                  - heading "List item post - Writing a Cover Letter" [level=3] [ref=f1e1821]: Writing a Cover Letter
+                              - link "r/coolguides - Writing a Cover Letter" [ref=f1e1824] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/coolguides/comments/wklt2z/writing_a_cover_letter/
+                                - img "r/coolguides - Writing a Cover Letter" [ref=f1e1825]
+                            - generic [ref=f1e1827]:
+                              - generic [ref=f1e1828]: 3.9K
+                              - text: upvotes ·
+                              - generic [ref=f1e1829]: "139"
+                              - text: comments
+                          - separator [ref=f1e1830]
+                      - listitem [ref=f1e1831]:
+                        - generic [ref=f1e1832]:
+                          - generic [ref=f1e1833]:
+                            - link "43 Professional Cover Letter Examples For Job Seekers in 2022 (Part 2)" [ref=f1e1834] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/Rezi/comments/r7114r/43_professional_cover_letter_examples_for_job/
+                            - generic [ref=f1e1836]:
+                              - generic [ref=f1e1837]:
+                                - generic [ref=f1e1840]:
+                                  - link "r/Rezi" [ref=f1e1841] [cursor=pointer]:
+                                    - /url: https://www.reddit.com/r/Rezi/
+                                  - generic [aria-hidden] [ref=f1e1846]: •
+                                  - time [ref=f1e1848]: 5y ago
+                                - link [ref=f1e1850] [cursor=pointer]:
+                                  - /url: /r/Rezi/comments/r7114r/43_professional_cover_letter_examples_for_job/
+                                  - heading "List item post - 43 Professional Cover Letter Examples For Job Seekers in 20..." [level=3] [ref=f1e1853]: 43 Professional Cover Letter Examples For Job Seekers in 2022 (Part 2)
+                              - link "r/Rezi - 43 Professional Cover Letter Examples For Job Seekers in 2022 (Part 2)" [ref=f1e1856] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/Rezi/comments/r7114r/43_professional_cover_letter_examples_for_job/
+                                - img "r/Rezi - 43 Professional Cover Letter Examples For Job Seekers in 2022 (Part 2)" [ref=f1e1857]
+                            - generic [ref=f1e1859]:
+                              - generic [ref=f1e1860]: "4"
+                              - text: upvotes ·
+                              - generic [ref=f1e1861]: "2"
+                              - text: comments
+                          - separator [ref=f1e1862]
+                      - listitem [ref=f1e1863]:
+                        - generic [ref=f1e1864]:
+                          - generic [ref=f1e1865]:
+                            - link "What are my methods for creating a cover for a book?" [ref=f1e1866] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/selfpublish/comments/1uoqq27/what_are_my_methods_for_creating_a_cover_for_a/
+                            - generic [ref=f1e1869]:
+                              - generic [ref=f1e1872]:
+                                - link "r/selfpublish" [ref=f1e1873] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/selfpublish/
+                                - generic [aria-hidden] [ref=f1e1878]: •
+                                - time [ref=f1e1880]: 5mo ago
+                              - link [ref=f1e1882] [cursor=pointer]:
+                                - /url: /r/selfpublish/comments/1uoqq27/what_are_my_methods_for_creating_a_cover_for_a/
+                                - heading "List item post - What are my methods for creating a cover for a book?" [level=3] [ref=f1e1885]: What are my methods for creating a cover for a book?
+                            - generic [ref=f1e1887]:
+                              - generic [ref=f1e1888]: "7"
+                              - text: upvotes ·
+                              - generic [ref=f1e1889]: "41"
+                              - text: comments
+                          - separator [ref=f1e1890]
+                      - listitem [ref=f1e1891]:
+                        - generic [ref=f1e1892]:
+                          - generic [ref=f1e1893]:
+                            - link "Cover Letter help - the shorter the better?" [ref=f1e1894] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/resumes/comments/1k8kcz/cover_letter_help_the_shorter_the_better/
+                            - generic [ref=f1e1897]:
+                              - generic [ref=f1e1900]:
+                                - link "r/resumes" [ref=f1e1901] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/resumes/
+                                - generic [aria-hidden] [ref=f1e1906]: •
+                                - time [ref=f1e1908]: 13y ago
+                              - link [ref=f1e1910] [cursor=pointer]:
+                                - /url: /r/resumes/comments/1k8kcz/cover_letter_help_the_shorter_the_better/
+                                - heading "List item post - Cover Letter help - the shorter the better?" [level=3] [ref=f1e1913]: Cover Letter help - the shorter the better?
+                            - generic [ref=f1e1915]:
+                              - generic [ref=f1e1916]: "4"
+                              - text: upvotes ·
+                              - generic [ref=f1e1917]: "6"
+                              - text: comments
+                          - separator [ref=f1e1918]
+                      - listitem [ref=f1e1919]:
+                        - generic [ref=f1e1920]:
+                          - generic [ref=f1e1921]:
+                            - link "Best description of cover letters I've heard in a long time." [ref=f1e1922] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/antiwork/comments/1ufern9/best_description_of_cover_letters_ive_heard_in_a/
+                            - generic [ref=f1e1925]:
+                              - generic [ref=f1e1928]:
+                                - link "r/antiwork" [ref=f1e1929] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/antiwork/
+                                - generic [aria-hidden] [ref=f1e1934]: •
+                                - time [ref=f1e1936]: 5mo ago
+                              - link [ref=f1e1938] [cursor=pointer]:
+                                - /url: /r/antiwork/comments/1ufern9/best_description_of_cover_letters_ive_heard_in_a/
+                                - heading "List item post - Best description of cover letters I've heard in a long time." [level=3] [ref=f1e1941]: Best description of cover letters I've heard in a long time.
+                            - generic [ref=f1e1943]:
+                              - generic [ref=f1e1944]: "602"
+                              - text: upvotes ·
+                              - generic [ref=f1e1945]: "31"
+                              - text: comments
+                          - separator [ref=f1e1946]
+                      - listitem [ref=f1e1947]:
+                        - generic [ref=f1e1948]:
+                          - generic [ref=f1e1949]:
+                            - link "What should my cover letters be like?" [ref=f1e1950] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/cscareerquestions/comments/2afejd/what_should_my_cover_letters_be_like/
+                            - generic [ref=f1e1953]:
+                              - generic [ref=f1e1956]:
+                                - link "r/cscareerquestions" [ref=f1e1957] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/cscareerquestions/
+                                - generic [aria-hidden] [ref=f1e1962]: •
+                                - time [ref=f1e1964]: 13y ago
+                              - link [ref=f1e1966] [cursor=pointer]:
+                                - /url: /r/cscareerquestions/comments/2afejd/what_should_my_cover_letters_be_like/
+                                - heading "List item post - What should my cover letters be like?" [level=3] [ref=f1e1969]: What should my cover letters be like?
+                            - generic [ref=f1e1971]:
+                              - generic [ref=f1e1972]: "33"
+                              - text: upvotes ·
+                              - generic [ref=f1e1973]: "16"
+                              - text: comments
+                          - separator [ref=f1e1974]
+                      - listitem [ref=f1e1975]:
+                        - generic [ref=f1e1976]:
+                          - generic [ref=f1e1977]:
+                            - link "Here's the best cover letter I've ever seen" [ref=f1e1978] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/jobs/comments/37rgr1/heres_the_best_cover_letter_ive_ever_seen/
+                            - generic [ref=f1e1981]:
+                              - generic [ref=f1e1984]:
+                                - link "r/jobs" [ref=f1e1985] [cursor=pointer]:
+                                  - /url: https://www.reddit.com/r/jobs/
+                                - generic [aria-hidden] [ref=f1e1990]: •
+                                - time [ref=f1e1992]: 12y ago
+                              - link [ref=f1e1994] [cursor=pointer]:
+                                - /url: /r/jobs/comments/37rgr1/heres_the_best_cover_letter_ive_ever_seen/
+                                - heading "List item post - Here's the best cover letter I've ever seen" [level=3] [ref=f1e1997]: Here's the best cover letter I've ever seen
+                            - generic [ref=f1e1999]:
+                              - generic [ref=f1e2000]: "570"
+                              - text: upvotes ·
+                              - generic [ref=f1e2001]: "199"
+                              - text: comments
+                          - separator [ref=f1e2002]
+                      - listitem [ref=f1e2003]:
+                        - generic [ref=f1e2005]:
+                          - link "How Do you write a good cover letter ?" [ref=f1e2006] [cursor=pointer]:
+                            - /url: https://www.reddit.com/r/NoStupidQuestions/comments/1tv345d/how_do_you_write_a_good_cover_letter/
+                          - generic [ref=f1e2009]:
+                            - generic [ref=f1e2012]:
+                              - link "r/NoStupidQuestions" [ref=f1e2013] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/NoStupidQuestions/
+                              - generic [aria-hidden] [ref=f1e2018]: •
+                              - time [ref=f1e2020]: 6mo ago
+                            - link [ref=f1e2022] [cursor=pointer]:
+                              - /url: /r/NoStupidQuestions/comments/1tv345d/how_do_you_write_a_good_cover_letter/
+                              - heading "List item post - How Do you write a good cover letter ?" [level=3] [ref=f1e2025]: How Do you write a good cover letter ?
+                          - generic [ref=f1e2027]:
+                            - generic [ref=f1e2028]: "9"
+                            - text: upvotes ·
+                            - generic [ref=f1e2029]: "19"
+                            - text: comments
+                  - generic [ref=f1e2030]:
+                    - heading "View Post in" [level=2] [ref=f1e2032]
+                    - generic [ref=f1e2034]:
+                      - link "Français" [ref=f1e2036] [cursor=pointer]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/how_to_properly_write_and_format_a_cover_letter/?tl=fr
+                      - link "繁體中文" [ref=f1e2038] [cursor=pointer]:
+                        - /url: https://www.reddit.com/r/CoverLetters/comments/1bjm1fu/how_to_properly_write_and_format_a_cover_letter/?tl=zh-hant
+                      - group [ref=f1e2039]:
+                        - generic "See more" [ref=f1e2040] [cursor=pointer]
+                  - complementary "Community information" [ref=f1e2045]:
+                    - generic [ref=f1e2047]:
+                      - heading "Community Info Section" [level=1] [ref=f1e2048]
+                      - generic [ref=f1e2049]:
+                        - link "r/CoverLetters" [ref=f1e2051] [cursor=pointer]:
+                          - /url: /r/CoverLetters/
+                        - button "Join" [ref=f1e2056] [cursor=pointer]
+                      - generic [ref=f1e2057]:
+                        - generic [ref=f1e2058]: coverletters
+                        - generic [ref=f1e2060]: "r/coverletters is here for all editing, critique, discussion, and general help with cover letters and all things jobs related. Instagram: https://www.instagram.com/teaiight/"
+                        - button "Show more" [ref=f1e2061] [cursor=pointer]
+                        - generic: Public
+                  - generic [ref=f1e2069]:
+                    - heading "Top Posts" [level=2] [ref=f1e2070]
+                    - list [ref=f1e2071]:
+                      - listitem [ref=f1e2072]:
+                        - 'link "Reddit reReddit: Top posts of March 20, 2024" [ref=f1e2073] [cursor=pointer]':
+                          - /url: https://www.reddit.com/posts/2024/march-20-1/global/
+                          - generic [ref=f1e2074]: Reddit
+                          - generic [ref=f1e2089]: "reReddit: Top posts of March 20, 2024"
+                          - separator [ref=f1e2090]
+                      - listitem [ref=f1e2091]:
+                        - 'link "Reddit reReddit: Top posts of March 2024" [ref=f1e2092] [cursor=pointer]':
+                          - /url: https://www.reddit.com/posts/2024/march/global/
+                          - generic [ref=f1e2093]: Reddit
+                          - generic [ref=f1e2108]: "reReddit: Top posts of March 2024"
+                          - separator [ref=f1e2109]
+                      - listitem [ref=f1e2110]:
+                        - 'link "Reddit reReddit: Top posts of 2024" [ref=f1e2111] [cursor=pointer]':
+                          - /url: https://www.reddit.com/posts/2024/global/
+                          - generic [ref=f1e2112]: Reddit
+                          - generic [ref=f1e2127]: "reReddit: Top posts of 2024"
+                          - separator [ref=f1e2128]
+              - list [ref=f1e2130]:
+                - listitem [ref=f1e2131]:
+                  - link "Home" [ref=f1e2133] [cursor=pointer]:
+                    - /url: /?feed=home
+                - listitem [ref=f1e2134]:
+                  - link "Popular" [ref=f1e2136] [cursor=pointer]:
+                    - /url: /r/popular/
+                - listitem [ref=f1e2137]:
+                  - link "News" [ref=f1e2139] [cursor=pointer]:
+                    - /url: /news/
+                - listitem [ref=f1e2140]:
+                  - link "Explore" [ref=f1e2142] [cursor=pointer]:
+                    - /url: /explore/
+                - listitem [ref=f1e2143]:
+                  - link "Best of Reddit" [ref=f1e2145] [cursor=pointer]:
+                    - /url: https://www.reddit.com/posts/2026/global/
+                - listitem [ref=f1e2146]:
+                  - link "Best of Reddit in Portuguese" [ref=f1e2148] [cursor=pointer]:
+                    - /url: https://www.reddit.com/posts/2026/tl-pt-BR/
+                - listitem [ref=f1e2149]:
+                  - link "Best of Reddit in German" [ref=f1e2151] [cursor=pointer]:
+                    - /url: https://www.reddit.com/posts/2026/tl-de/
+                - listitem [ref=f1e2152]:
+                  - link "Reddit Rules" [ref=f1e2154] [cursor=pointer]:
+                    - /url: https://www.redditinc.com/policies/content-policy
+                - listitem [ref=f1e2155]:
+                  - link "Privacy Policy" [ref=f1e2157] [cursor=pointer]:
+                    - /url: https://www.reddit.com/policies/privacy-policy
+                - listitem [ref=f1e2158]:
+                  - link "User Agreement" [ref=f1e2160] [cursor=pointer]:
+                    - /url: https://www.redditinc.com/policies/user-agreement
+                - listitem [ref=f1e2161]:
+                  - link "Accessibility" [ref=f1e2163] [cursor=pointer]:
+                    - /url: https://support.reddithelp.com/hc/sections/38303584022676-Accessibility
+                - listitem [ref=f1e2164]:
+                  - link "Reddit, Inc. © 2026. All rights reserved." [ref=f1e2165] [cursor=pointer]:
+                    - /url: https://redditinc.com
+        - generic [ref=f1e2168]:
+          - paragraph [ref=f1e2169]: Join the most real place on the internet
+          - generic [ref=f1e2171]:
+            - generic [ref=f1e2174]:
+              - iframe [ref=f1e2179]:
+                - button "Continue with Google. Opens in new tab" [ref=f3e3] [cursor=pointer]:
+                  - generic [ref=f3e5]: Continue with Google
+              - generic [ref=f1e2181] [cursor=pointer]:
+                - generic [ref=f1e2182]: Continue with Apple
+                - button "Sign in with Apple" [ref=f1e2188]:
+                  - generic [ref=f1e2189]:
+                    - img:
+                      - generic:
+                        - img:
+                          - generic:  Sign in with Apple
+            - link "Continue with Phone Number" [ref=f1e2194] [cursor=pointer]:
+              - /url: https://www.reddit.com/login/
+            - link "Continue with Email" [ref=f1e2203] [cursor=pointer]:
+              - /url: https://www.reddit.com/register/
+          - paragraph [ref=f1e2210]:
+            - text: By continuing, you agree to our
+            - link "User Agreement" [ref=f1e2211] [cursor=pointer]:
+              - /url: https://www.redditinc.com/policies/user-agreement
+            - text: and acknowledge that you understand the
+            - link "Privacy Policy" [ref=f1e2212] [cursor=pointer]:
+              - /url: https://www.redditinc.com/policies/privacy-policy
+            - text: .

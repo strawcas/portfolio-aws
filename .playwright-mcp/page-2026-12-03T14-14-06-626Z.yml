@@ -1,0 +1,196 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - navigation [ref=f1e3]:
+      - link "Click here to return to Amazon Web Services homepage" [ref=f1e7] [cursor=pointer]:
+        - /url: https://aws.amazon.com/?nc2=h_lg
+  - main [ref=f1e9]:
+    - generic [ref=f1e12]:
+      - heading "400" [level=1] [ref=f1e13]
+      - heading "Bad Request" [level=1] [ref=f1e14]
+      - paragraph [ref=f1e15]:
+        - text: You may have typed the address incorrectly or you may have used an outdated link. Please clear your cookies and try the request again. If the problem persists, please contact
+        - link "Support" [ref=f1e16] [cursor=pointer]:
+          - /url: https://aws.amazon.com/support
+        - text: . We apologize for the inconvenience.
+  - contentinfo [ref=f1e17]:
+    - generic [ref=f1e19]:
+      - generic [ref=f1e20]:
+        - button "Sign In to the Console" [ref=f1e22] [cursor=pointer]
+        - heading "Learn About AWS" [level=3] [ref=f1e23]
+        - list [ref=f1e24]:
+          - listitem [ref=f1e25]:
+            - link "What Is AWS?" [ref=f1e26] [cursor=pointer]:
+              - /url: https://aws.amazon.com/what-is-aws/?nc1=f_cc
+          - listitem [ref=f1e27]:
+            - link "What Is Cloud Computing?" [ref=f1e28] [cursor=pointer]:
+              - /url: https://aws.amazon.com/what-is-cloud-computing/?nc1=f_cc
+          - listitem [ref=f1e29]:
+            - link "What Is DevOps?" [ref=f1e30] [cursor=pointer]:
+              - /url: https://aws.amazon.com/devops/what-is-devops/?nc1=f_cc
+          - listitem [ref=f1e31]:
+            - link "What Is a Container?" [ref=f1e32] [cursor=pointer]:
+              - /url: https://aws.amazon.com/containers/?nc1=f_cc
+          - listitem [ref=f1e33]:
+            - link "What Is a Data Lake?" [ref=f1e34] [cursor=pointer]:
+              - /url: https://aws.amazon.com/big-data/datalakes-and-analytics/what-is-a-data-lake/?nc1=f_cc
+          - listitem [ref=f1e35]:
+            - link "AWS Cloud Security" [ref=f1e36] [cursor=pointer]:
+              - /url: https://aws.amazon.com/security/?nc1=f_cc
+          - listitem [ref=f1e37]:
+            - link "What's New" [ref=f1e38] [cursor=pointer]:
+              - /url: https://aws.amazon.com/new/?nc1=f_cc
+          - listitem [ref=f1e39]:
+            - link "Blogs" [ref=f1e40] [cursor=pointer]:
+              - /url: https://aws.amazon.com/blogs/?nc1=f_cc
+          - listitem [ref=f1e41]:
+            - link "Press Releases" [ref=f1e42] [cursor=pointer]:
+              - /url: https://press.aboutamazon.com/press-releases/aws
+      - generic [ref=f1e43]:
+        - heading "Resources for AWS" [level=3] [ref=f1e44]
+        - list [ref=f1e45]:
+          - listitem [ref=f1e46]:
+            - link "Getting Started" [ref=f1e47] [cursor=pointer]:
+              - /url: https://aws.amazon.com/getting-started/?nc1=f_cc
+          - listitem [ref=f1e48]:
+            - link "Training and Certification" [ref=f1e49] [cursor=pointer]:
+              - /url: https://aws.amazon.com/training/?nc1=f_cc
+          - listitem [ref=f1e50]:
+            - link "AWS Solutions Portfolio" [ref=f1e51] [cursor=pointer]:
+              - /url: https://aws.amazon.com/solutions/?nc1=f_cc
+          - listitem [ref=f1e52]:
+            - link "Architecture Center" [ref=f1e53] [cursor=pointer]:
+              - /url: https://aws.amazon.com/architecture/?nc1=f_cc
+          - listitem [ref=f1e54]:
+            - link "Product and Technical FAQs" [ref=f1e55] [cursor=pointer]:
+              - /url: https://aws.amazon.com/faqs/?nc1=f_dr
+          - listitem [ref=f1e56]:
+            - link "Analyst Reports" [ref=f1e57] [cursor=pointer]:
+              - /url: https://aws.amazon.com/resources/analyst-reports/?nc1=f_cc
+          - listitem [ref=f1e58]:
+            - link "AWS Partner Network" [ref=f1e59] [cursor=pointer]:
+              - /url: https://aws.amazon.com/partners/?nc1=f_dr
+      - generic [ref=f1e60]:
+        - heading "Developers on AWS" [level=3] [ref=f1e61]
+        - list [ref=f1e62]:
+          - listitem [ref=f1e63]:
+            - link "Developer Center" [ref=f1e64] [cursor=pointer]:
+              - /url: https://aws.amazon.com/developer/?nc1=f_dr
+          - listitem [ref=f1e65]:
+            - link "SDKs & Tools" [ref=f1e66] [cursor=pointer]:
+              - /url: https://aws.amazon.com/developer/tools/?nc1=f_dr
+          - listitem [ref=f1e67]:
+            - link ".NET on AWS" [ref=f1e68] [cursor=pointer]:
+              - /url: https://aws.amazon.com/developer/language/net/?nc1=f_dr
+          - listitem [ref=f1e69]:
+            - link "Python on AWS" [ref=f1e70] [cursor=pointer]:
+              - /url: https://aws.amazon.com/developer/language/python/?nc1=f_dr
+          - listitem [ref=f1e71]:
+            - link "Java on AWS" [ref=f1e72] [cursor=pointer]:
+              - /url: https://aws.amazon.com/developer/language/java/?nc1=f_dr
+          - listitem [ref=f1e73]:
+            - link "PHP on AWS" [ref=f1e74] [cursor=pointer]:
+              - /url: https://aws.amazon.com/developer/language/php/?nc1=f_cc
+          - listitem [ref=f1e75]:
+            - link "Javascript on AWS" [ref=f1e76] [cursor=pointer]:
+              - /url: https://aws.amazon.com/developer/language/javascript/?nc1=f_dr
+      - generic [ref=f1e77]:
+        - heading "Help" [level=3] [ref=f1e78]
+        - list [ref=f1e79]:
+          - listitem [ref=f1e80]:
+            - link "Contact Us" [ref=f1e81] [cursor=pointer]:
+              - /url: https://aws.amazon.com/contact-us/?nc1=f_m
+          - listitem [ref=f1e82]:
+            - link "AWS Careers" [ref=f1e83] [cursor=pointer]:
+              - /url: https://www.amazon.jobs/aws
+          - listitem [ref=f1e84]:
+            - link "File a Support Ticket" [ref=f1e85] [cursor=pointer]:
+              - /url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+          - listitem [ref=f1e86]:
+            - link "Knowledge Center" [ref=f1e87] [cursor=pointer]:
+              - /url: https://aws.amazon.com/premiumsupport/knowledge-center/?nc1=f_dr
+          - listitem [ref=f1e88]:
+            - link "AWS Support Overview" [ref=f1e89] [cursor=pointer]:
+              - /url: https://aws.amazon.com/premiumsupport/?nc1=f_dr
+          - listitem [ref=f1e90]:
+            - link "Legal" [ref=f1e91] [cursor=pointer]:
+              - /url: https://aws.amazon.com/legal/?nc1=f_cc
+      - generic [ref=f1e92]:
+        - button "Create an AWS Account" [ref=f1e95] [cursor=pointer]
+        - generic:
+          - generic:
+            - generic:
+              - link "Twitter":
+                - /url: https://twitter.com/awscloud
+            - generic:
+              - link "Facebook":
+                - /url: https://www.facebook.com/amazonwebservices
+            - generic:
+              - link "Twitch":
+                - /url: https://www.twitch.tv/aws
+            - generic:
+              - link "Podcast":
+                - /url: https://aws.amazon.com/podcasts/aws-podcast/
+            - generic:
+              - link "Email":
+                - /url: https://pages.awscloud.com/communication-preferences?trk=homepage
+        - generic [ref=f1e96]: "Amazon is an Equal Opportunity Employer: Minority / Women / Disability / Veteran / Gender Identity / Sexual Orientation / Age."
+    - list [ref=f1e101]:
+      - listitem [ref=f1e102]: Language
+      - listitem [ref=f1e103]:
+        - link "عربي" [ref=f1e104] [cursor=pointer]:
+          - /url: https://aws.amazon.com/ar/?nc1=h_ls
+      - listitem [ref=f1e105]:
+        - link "Bahasa Indonesia" [ref=f1e106] [cursor=pointer]:
+          - /url: https://aws.amazon.com/id/?nc1=h_ls
+      - listitem [ref=f1e107]:
+        - link "Deutsch" [ref=f1e108] [cursor=pointer]:
+          - /url: https://aws.amazon.com/de/?nc1=h_ls
+      - listitem [ref=f1e109]:
+        - link "English" [ref=f1e110] [cursor=pointer]:
+          - /url: https://aws.amazon.com/?nc1=h_ls
+      - listitem [ref=f1e111]:
+        - link "Español" [ref=f1e112] [cursor=pointer]:
+          - /url: https://aws.amazon.com/es/?nc1=h_ls
+      - listitem [ref=f1e113]:
+        - link "Français" [ref=f1e114] [cursor=pointer]:
+          - /url: https://aws.amazon.com/fr/?nc1=h_ls
+      - listitem [ref=f1e115]:
+        - link "Italiano" [ref=f1e116] [cursor=pointer]:
+          - /url: https://aws.amazon.com/it/?nc1=h_ls
+      - listitem [ref=f1e117]:
+        - link "Português" [ref=f1e118] [cursor=pointer]:
+          - /url: https://aws.amazon.com/pt/?nc1=h_ls
+      - listitem [ref=f1e119]:
+        - link "Tiếng Việt" [ref=f1e120] [cursor=pointer]:
+          - /url: https://aws.amazon.com/vi/?nc1=f_ls
+      - listitem [ref=f1e121]:
+        - link "Türkçe" [ref=f1e122] [cursor=pointer]:
+          - /url: https://aws.amazon.com/tr/?nc1=h_ls
+      - listitem [ref=f1e123]:
+        - link "Ρусский" [ref=f1e124] [cursor=pointer]:
+          - /url: https://aws.amazon.com/ru/?nc1=h_ls
+      - listitem [ref=f1e125]:
+        - link "ไทย" [ref=f1e126] [cursor=pointer]:
+          - /url: https://aws.amazon.com/th/?nc1=f_ls
+      - listitem [ref=f1e127]:
+        - link "日本語" [ref=f1e128] [cursor=pointer]:
+          - /url: https://aws.amazon.com/jp/?nc1=h_ls
+      - listitem [ref=f1e129]:
+        - link "한국어" [ref=f1e130] [cursor=pointer]:
+          - /url: https://aws.amazon.com/ko/?nc1=h_ls
+      - listitem [ref=f1e131]:
+        - link "中文 (简体)" [ref=f1e132] [cursor=pointer]:
+          - /url: https://aws.amazon.com/cn/?nc1=h_ls
+      - listitem [ref=f1e133]:
+        - link "中文 (繁體)" [ref=f1e134] [cursor=pointer]:
+          - /url: https://aws.amazon.com/tw/?nc1=h_ls
+    - list [ref=f1e138]:
+      - listitem [ref=f1e139]:
+        - link "Privacy" [ref=f1e140] [cursor=pointer]:
+          - /url: https://aws.amazon.com/privacy/?nc1=f_pr
+      - listitem [ref=f1e141]: "|"
+      - listitem [ref=f1e142]:
+        - link "Site Terms" [ref=f1e143] [cursor=pointer]:
+          - /url: https://aws.amazon.com/terms/?nc1=f_pr
+      - listitem [ref=f1e144]: "|"
+      - listitem [ref=f1e145]: © 2020, Amazon Web Services, Inc. or its affiliates. All rights reserved.

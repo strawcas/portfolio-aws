@@ -1,0 +1,4 @@
+[    1230ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://us-east-1.signin.aws.amazon.com/v1/sessions:1
+[    1230ms] [ERROR] The Content-Security-Policy directive 'default-src' contains the keyword 'none' alongside with other source expressions. The keyword 'none' must be the only source expression in the directive value, otherwise it is ignored. @ https://us-east-1.signin.aws.amazon.com/v1/sessions:1
+[    1234ms] [ERROR] The Content-Security-Policy directive name 'Content-Security-Policy:' contains one or more invalid characters. Only ASCII alphanumeric characters or dashes '-' are allowed in directive names. @ https://us-east-1.signin.aws.amazon.com/v1/sessions:5
+[   84179ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://us-east-1.signin.aws.amazon.com/static/images/logos/aws_smile-header-desktop-en-white_59x35.png:1
