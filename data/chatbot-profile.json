@@ -52,6 +52,35 @@
             "credentialId": "fe4e13ac-2585-4c47-98e1-3073397f6ba0",
             "verificationUrl": "https://www.credly.com/badges/fe4e13ac-2585-4c47-98e1-3073397f6ba0",
             "topics": ["Ethernet", "IP Connectivity"]
+        },
+        {
+            "title": "The Complete JavaScript Course: From Zero to Expert!",
+            "provider": "Udemy",
+            "instructor": "Jonas Schmedtmann",
+            "studyStatus": "Completed as self-study",
+            "courseUrl": "https://www.udemy.com/course/the-complete-javascript-course/",
+            "topics": [
+                "JavaScript fundamentals",
+                "Modern JavaScript (ES6+)",
+                "DOM manipulation",
+                "Asynchronous JavaScript",
+                "Working with APIs"
+            ]
+        },
+        {
+            "title": "The Ultimate React Course: React, Next.js, Redux & More",
+            "provider": "Udemy",
+            "instructor": "Jonas Schmedtmann",
+            "studyStatus": "Completed as self-study",
+            "courseUrl": "https://www.udemy.com/course/the-ultimate-react-course/",
+            "topics": [
+                "React components and hooks",
+                "React Router",
+                "Redux Toolkit",
+                "React Query",
+                "Next.js App Router",
+                "Tailwind CSS"
+            ]
         }
     ],
     "interests": {
@@ -215,7 +244,8 @@
     ],
     "heroSummary": "I build AI agents and full-stack apps with durable workflows, human approvals, and evaluations for quality, latency, and cost.",
     "biography": [
-        "I'm a software engineer and Computer Science graduate who loves coding, math, web development, game development, and learning how things work. A lot of what I know came from Udemy courses, documentation, and building projects that pushed me beyond what I learned in school.",
+        "I'm a software engineer and Computer Science graduate who loves coding, math, web development, game development, and learning how things work.",
+        "When I'm learning something new or stuck on a coding problem, I read the documentation, look through Stack Overflow, ask an AI assistant like ChatGPT, or watch YouTube tutorials. I put what I learn into practice by building projects.",
         "I completed Ed Donner's AI FDE course on Udemy and extended its UnderCover capstone with parallel claims processing, a handler copilot, and an agent improvement workflow that can roll back changes. I also built and evaluated the relevance judge for Chocnut, my portfolio assistant.",
         "I'm naturally curious and I like understanding things deeply. When I get stuck on an idea, I'll sometimes literally walk around in circles thinking about it until it finally clicks. I graduated cum laude, but I'm still constantly learning, experimenting, and trying to become a better developer."
     ]

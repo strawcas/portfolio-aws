@@ -47,9 +47,15 @@ export default function Education() {
                 {profile.training.map((entry, index) => {
                     const titleId = `training-title-${index}`;
                     const date = entry.issuedOn ?? entry.completedOn;
-                    const verificationLabel =
-                        entry.verificationLabel ??
-                        "Verify credential";
+                    const detailUrl =
+                        entry.verificationUrl ?? entry.courseUrl;
+                    const detailLabel = entry.verificationUrl
+                        ? (entry.verificationLabel ??
+                          "Verify credential")
+                        : `View course on ${entry.provider}`;
+                    const EntryIcon = entry.credential
+                        ? HiOutlineCheckBadge
+                        : HiOutlineAcademicCap;
 
                     return (
                         <article
@@ -59,7 +65,7 @@ export default function Education() {
                         >
                             <header className={styles.entryHeader}>
                                 <p className={styles.provider}>
-                                    <HiOutlineCheckBadge aria-hidden="true" />
+                                    <EntryIcon aria-hidden="true" />
                                     <span>
                                         {entry.provider}{" "}
                                         <span
@@ -67,18 +73,22 @@ export default function Education() {
                                                 styles.credential
                                             }
                                         >
-                                            · {entry.credential}
+                                            ·{" "}
+                                            {entry.credential ??
+                                                entry.studyStatus}
                                         </span>
                                     </span>
                                 </p>
-                                <time
-                                    className={styles.period}
-                                    dateTime={date}
-                                >
-                                    {trainingDate.format(
-                                        new Date(date),
-                                    )}
-                                </time>
+                                {date && (
+                                    <time
+                                        className={styles.period}
+                                        dateTime={date}
+                                    >
+                                        {trainingDate.format(
+                                            new Date(date),
+                                        )}
+                                    </time>
+                                )}
                             </header>
                             <h3 id={titleId}>{entry.title}</h3>
                             {entry.instructor && (
@@ -97,14 +107,14 @@ export default function Education() {
                                         <HiArrowUpRight aria-hidden="true" />
                                     </a>
                                 )}
-                                {entry.verificationUrl && (
+                                {detailUrl && (
                                     <a
-                                        href={entry.verificationUrl}
+                                        href={detailUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        aria-label={`${verificationLabel} for ${entry.title}`}
+                                        aria-label={`${detailLabel} for ${entry.title}`}
                                     >
-                                        {verificationLabel}
+                                        {detailLabel}
                                         <HiArrowUpRight aria-hidden="true" />
                                     </a>
                                 )}
