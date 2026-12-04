@@ -6,6 +6,23 @@
         "species": "cat"
     },
     "education": "Computer Science graduate, cum laude",
+    "training": [
+        {
+            "title": "AI FDE: The Forward Deployed Engineer & Agentic AI Architect",
+            "provider": "Udemy",
+            "instructor": "Ed Donner",
+            "credential": "Certificate of completion",
+            "completedOn": "2026-11-26",
+            "durationHours": 21.5,
+            "certificateUrl": "/FDE_Cert.pdf",
+            "verificationUrl": "https://ude.my/UC-33d2ac71-2c14-4ce4-897c-c770d31fc1f9",
+            "topics": [
+                "AI engineering covered tool calling, structured outputs, context and harness design, local and hosted models, and model selection by quality, latency, and cost.",
+                "AI architecture covered agentic RAG, MCP, agent memory, durable workflows, human approvals, parallel dispatch, tracing, and held-out evaluation of agent improvements.",
+                "Forward-deployed engineering covered discovery, measurable success criteria, responsible autonomy, security and privacy controls, deployment on AWS Bedrock AgentCore, and customer handover."
+            ]
+        }
+    ],
     "interests": {
         "favoriteSong": {
             "title": "Island in the Sun",
@@ -63,10 +80,14 @@
         "aiEngineering": [
             "LangGraph",
             "LangChain",
+            "Agent harness engineering",
+            "Durable agent workflows",
+            "Human-in-the-loop workflows",
             "Retrieval-Augmented Generation (RAG)",
             "Model Context Protocol (MCP)",
             "Langfuse",
             "LLM evaluation",
+            "TypeSafe Jev",
             "OpenRouter",
             "Ollama",
             "Deep Agents",
@@ -114,18 +135,19 @@
         "developmentTools": ["Vite", "uv", "npm", "Figma", "Codex"],
         "gameEngines": ["Godot", "Unity"]
     },
-    "recentLearning": "Joseph recently learned Langfuse, Qdrant, Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), LangGraph, and SQLAlchemy Core. Qdrant, RAG, and MCP are recent learning topics without a specific documented portfolio implementation.",
+    "recentLearning": "Joseph studied agentic RAG, agent memory, and responsible AI delivery in his FDE coursework. He has also been learning Qdrant. UnderCover applies document retrieval and MCP to give the claim agent access to policy and claims guidance.",
     "capabilities": [
         "Build games using Godot and Unity. His game projects are not public.",
         "Build responsive websites and full-stack web applications with frontend interfaces, backend logic, APIs, authentication, and databases.",
         "Build dashboards, booking systems, subscription trackers, and e-commerce applications, as demonstrated by his portfolio projects.",
         "Build Flutter mobile applications and integrate pose detection and machine learning, as demonstrated by BetterGym.",
         "Run local LLMs with Ollama and connect applications to different LLM providers through OpenRouter.",
-        "Build LangChain and LangGraph agents with tool calling, per-claim state, document retrieval, bounded execution, Postgres checkpoints, and human sign-off for simulated payouts.",
-        "Trace claim runs with Langfuse and use SQLAlchemy Core for shared SQLite and Supabase PostgreSQL database access.",
-        "Use Deep Agents for subagents, file tools, and task delegation, and use Claude Agent SDK through a completed course lab.",
-        "Design prompts and supply relevant business documents as context; manage agent tools, context, retries, execution limits, and delegation.",
-        "Compare models on accuracy, latency, and token cost; plan, review, and validate AI-assisted development with coding agents.",
+        "Build tool-calling agents with LangChain and LangGraph. In UnderCover, dispatch claims in parallel, resume them from per-claim PostgreSQL checkpoints, and require a senior handler's approval for high-value simulated payouts.",
+        "Build bounded agent harnesses with structured outputs, scoped tools, retries, and subagent delegation. Practiced Deep Agents and Claude Agent SDK in course labs.",
+        "Use Langfuse to trace claim runs and evaluate agent decisions against handler labels. UnderCover tests versioned changes on held-out claims after a human approves them, then keeps or rolls back each change based on measured results.",
+        "Use TypeSafe Jev as a relevance judge in Chocnut. Compare it with a GPT-6 Luna judge on labeled conversations and measure false accepts, false rejects, latency, and cost.",
+        "Build FastAPI-backed agents for Amazon Bedrock AgentCore and expose business guidance through MCP tools. Use SQLAlchemy Core for shared SQLite and PostgreSQL queries.",
+        "Plan, review, and validate AI-assisted development with coding agents using phased acceptance criteria, existing tests, and code review.",
         "Build REST APIs with FastAPI, persist data with SQLite, validate structured model outputs with Pydantic, and build React and TypeScript dashboards with Vite and Tailwind CSS.",
         "Work with pytest, Vitest, and Playwright for automated testing, and use Git, uv, and npm for version control and dependency management.",
         "Self-host applications on Ubuntu with Docker and Cloudflare Tunnel, and automate testing and deployment with GitHub Actions."
@@ -160,10 +182,10 @@
             ]
         }
     ],
-    "heroSummary": "I build AI agents and full-stack applications with RAG, agent orchestration, self-improvement, tracing, evals, durable state, and more.",
+    "heroSummary": "I build AI agents and full-stack apps with durable workflows, human approvals, and evaluations for quality, latency, and cost.",
     "biography": [
         "I'm a software engineer and Computer Science graduate who loves coding, math, web development, game development, and learning how things work. A lot of what I know came from Udemy courses, documentation, and building projects that pushed me beyond what I learned in school.",
-        "Recently, I've been learning more about agent workflows, retrieval-augmented generation, MCP integrations, LLM observability, and SQL database access.",
+        "I completed Ed Donner's AI FDE course on Udemy and extended its UnderCover capstone with parallel claims processing, a handler copilot, and an agent improvement workflow that can roll back changes. I also built and evaluated the relevance judge for Chocnut, my portfolio assistant.",
         "I'm naturally curious and I like understanding things deeply. When I get stuck on an idea, I'll sometimes literally walk around in circles thinking about it until it finally clicks. I graduated cum laude, but I'm still constantly learning, experimenting, and trying to become a better developer."
     ]
 }
