@@ -3,7 +3,14 @@ import {
     HiOutlineAcademicCap,
     HiOutlineCheckBadge,
 } from "react-icons/hi2";
+import profile from "@data/chatbot-profile.json";
 import styles from "./Education.module.css";
+
+const trainingDate = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+});
 
 export default function Education() {
     return (
@@ -37,53 +44,74 @@ export default function Education() {
                     <p className={styles.honor}>Cum Laude</p>
                 </article>
 
-                <article
-                    className={styles.entry}
-                    aria-labelledby="course-title"
-                >
-                    <header className={styles.entryHeader}>
-                        <p className={styles.provider}>
-                            <HiOutlineCheckBadge aria-hidden="true" />
-                            <span>
-                                Udemy{" "}
-                                <span className={styles.credential}>
-                                    · Certificate of completion
-                                </span>
-                            </span>
-                        </p>
-                        <time
-                            className={styles.period}
-                            dateTime="2026-11-26"
+                {profile.training.map((entry, index) => {
+                    const titleId = `training-title-${index}`;
+                    const date = entry.issuedOn ?? entry.completedOn;
+                    const verificationLabel =
+                        entry.verificationLabel ??
+                        "Verify credential";
+
+                    return (
+                        <article
+                            className={styles.entry}
+                            aria-labelledby={titleId}
+                            key={entry.title}
                         >
-                            November 2026
-                        </time>
-                    </header>
-                    <h3 id="course-title">
-                        AI FDE: The Forward Deployed Engineer &amp;
-                        Agentic AI Architect
-                    </h3>
-                    <p className={styles.instructor}>
-                        Taught by Ed Donner
-                    </p>
-                    <div className={styles.links}>
-                        <a
-                            href="/FDE_Cert.pdf"
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            View certificate (PDF)
-                            <HiArrowUpRight aria-hidden="true" />
-                        </a>
-                        <a
-                            href="https://ude.my/UC-33d2ac71-2c14-4ce4-897c-c770d31fc1f9"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Verify on Udemy
-                            <HiArrowUpRight aria-hidden="true" />
-                        </a>
-                    </div>
-                </article>
+                            <header className={styles.entryHeader}>
+                                <p className={styles.provider}>
+                                    <HiOutlineCheckBadge aria-hidden="true" />
+                                    <span>
+                                        {entry.provider}{" "}
+                                        <span
+                                            className={
+                                                styles.credential
+                                            }
+                                        >
+                                            · {entry.credential}
+                                        </span>
+                                    </span>
+                                </p>
+                                <time
+                                    className={styles.period}
+                                    dateTime={date}
+                                >
+                                    {trainingDate.format(
+                                        new Date(date),
+                                    )}
+                                </time>
+                            </header>
+                            <h3 id={titleId}>{entry.title}</h3>
+                            {entry.instructor && (
+                                <p className={styles.instructor}>
+                                    Taught by {entry.instructor}
+                                </p>
+                            )}
+                            <div className={styles.links}>
+                                {entry.certificateUrl && (
+                                    <a
+                                        href={entry.certificateUrl}
+                                        target="_blank"
+                                        rel="noopener"
+                                    >
+                                        View certificate (PDF)
+                                        <HiArrowUpRight aria-hidden="true" />
+                                    </a>
+                                )}
+                                {entry.verificationUrl && (
+                                    <a
+                                        href={entry.verificationUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`${verificationLabel} for ${entry.title}`}
+                                    >
+                                        {verificationLabel}
+                                        <HiArrowUpRight aria-hidden="true" />
+                                    </a>
+                                )}
+                            </div>
+                        </article>
+                    );
+                })}
             </div>
         </section>
     );

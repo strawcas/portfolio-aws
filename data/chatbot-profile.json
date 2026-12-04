@@ -16,11 +16,42 @@
             "durationHours": 21.5,
             "certificateUrl": "/FDE_Cert.pdf",
             "verificationUrl": "https://ude.my/UC-33d2ac71-2c14-4ce4-897c-c770d31fc1f9",
+            "verificationLabel": "Verify on Udemy",
             "topics": [
                 "AI engineering covered tool calling, structured outputs, context and harness design, local and hosted models, and model selection by quality, latency, and cost.",
                 "AI architecture covered agentic RAG, MCP, agent memory, durable workflows, human approvals, parallel dispatch, tracing, and held-out evaluation of agent improvements.",
                 "Forward-deployed engineering covered discovery, measurable success criteria, responsible autonomy, security and privacy controls, deployment on AWS Bedrock AgentCore, and customer handover."
             ]
+        },
+        {
+            "title": "Introduction to IoT",
+            "provider": "Cisco Networking Academy",
+            "credential": "Course badge",
+            "issuedOn": "2025-10",
+            "credentialId": "d96d7f9e-e10f-40ff-863f-044992da7821",
+            "verificationUrl": "https://www.credly.com/badges/d96d7f9e-e10f-40ff-863f-044992da7821",
+            "topics": [
+                "Digital Transformation",
+                "Internet of Things (IoT)"
+            ]
+        },
+        {
+            "title": "Introduction to Cybersecurity",
+            "provider": "Cisco Networking Academy",
+            "credential": "Course badge",
+            "issuedOn": "2025-10",
+            "credentialId": "8f21cebc-b503-45c2-a5fe-dea09d805dff",
+            "verificationUrl": "https://www.credly.com/badges/8f21cebc-b503-45c2-a5fe-dea09d805dff",
+            "topics": ["Cybersecurity", "Threat Detection"]
+        },
+        {
+            "title": "CCNA: Introduction to Networks",
+            "provider": "Cisco Networking Academy",
+            "credential": "Course badge",
+            "issuedOn": "2024-01",
+            "credentialId": "fe4e13ac-2585-4c47-98e1-3073397f6ba0",
+            "verificationUrl": "https://www.credly.com/badges/fe4e13ac-2585-4c47-98e1-3073397f6ba0",
+            "topics": ["Ethernet", "IP Connectivity"]
         }
     ],
     "interests": {
