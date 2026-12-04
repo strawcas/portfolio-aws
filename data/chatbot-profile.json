@@ -1,6 +1,10 @@
 {
     "name": "Joseph Gabriel Castro",
     "role": "Software Engineer / Agentic AI Engineer",
+    "hometown": "Concepcion, Tarlac",
+    "phoneNumber": "+639959132634",
+    "age": 22,
+    "ageAsOf": "2026-12-04",
     "pet": {
         "name": "Chocnut",
         "species": "cat"
