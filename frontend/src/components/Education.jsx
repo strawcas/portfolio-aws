@@ -6,6 +6,10 @@ import {
 import profile from "@data/chatbot-profile.json";
 import styles from "./Education.module.css";
 
+const udemyCourses = profile.training.filter(
+    (entry) => entry.provider === "Udemy",
+);
+
 const trainingDate = new Intl.DateTimeFormat("en-US", {
     month: "long",
     year: "numeric",
@@ -44,7 +48,7 @@ export default function Education() {
                     <p className={styles.honor}>Cum Laude</p>
                 </article>
 
-                {profile.training.map((entry, index) => {
+                {udemyCourses.map((entry, index) => {
                     const titleId = `training-title-${index}`;
                     const date = entry.issuedOn ?? entry.completedOn;
                     const detailUrl =
