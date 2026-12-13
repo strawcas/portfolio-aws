@@ -171,6 +171,31 @@ for (const width of [1440, 768, 390, 320]) {
     });
 }
 
+test("main navigation stays on one row as Education fits", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    const education = nav.getByRole("link", { name: "EDUCATION" });
+
+    for (const width of [320, 390, 420, 492, 493, 640, 685, 686, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect(education).toHaveCount(width < 493 ? 0 : 1);
+
+        const bounds = await nav.boundingBox();
+        const links = await nav.getByRole("link").evaluateAll((elements) =>
+            elements.map((link) => {
+                const { top, left, right } = link.getBoundingClientRect();
+                return { top, left, right };
+            }),
+        );
+        expect(new Set(links.map((link) => link.top)).size).toBe(1);
+        for (const link of links) {
+            expect(link.left).toBeGreaterThanOrEqual(bounds.x);
+            expect(link.right).toBeLessThanOrEqual(bounds.x + bounds.width);
+        }
+    }
+});
+
 test("links and disclosures are keyboard operable with JavaScript disabled", async ({
     browser,
     baseURL,
