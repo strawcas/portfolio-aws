@@ -91,7 +91,7 @@ export default function MagneticButton({ children, href }) {
         <div
             ref={magneticZoneRef}
             data-magnetic-zone
-            className="mt-8 flex w-fit max-w-full items-center justify-center lg:aspect-square lg:w-[22rem] lg:rounded-full lg:border lg:border-white/15"
+            className="mt-6 flex w-fit max-w-full items-center justify-center max-[360px]:mt-3 sm:mt-8 lg:aspect-square lg:w-[22rem] lg:rounded-full lg:border lg:border-white/15"
         >
             <a
                 ref={buttonRef}

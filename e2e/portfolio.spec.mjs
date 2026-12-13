@@ -171,6 +171,40 @@ for (const width of [1440, 768, 390, 320]) {
     });
 }
 
+test("the mobile hero gives the name two lines and keeps its action in view", async ({
+    page,
+}) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+
+    for (const [width, height] of [
+        [320, 568],
+        [390, 844],
+    ]) {
+        await page.setViewportSize({ width, height });
+        await page.goto("/");
+        await page.evaluate(() => document.fonts.ready.then(() => true));
+
+        const name = page.locator("[data-hero-content] h1 > span").first();
+        await expect(name).toHaveCSS("text-align", "left");
+        const lineCount = await name.evaluate((element) => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const lineTops = Array.from(range.getClientRects(), (rect) => rect.top);
+            return new Set(lineTops).size;
+        });
+        expect(lineCount).toBe(2);
+
+        const action = page.getByRole("link", { name: "Explore my work" });
+        await expect(action).toBeInViewport({ ratio: 1 });
+        const actionBounds = await action.boundingBox();
+        const player = page.getByRole("button", { name: playerName });
+        const playerBounds = await player.boundingBox();
+        expect(actionBounds.y + actionBounds.height).toBeLessThan(
+            playerBounds.y,
+        );
+    }
+});
+
 test("main navigation stays on one row as Education fits", async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready.then(() => true));
