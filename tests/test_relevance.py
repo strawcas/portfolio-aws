@@ -157,6 +157,12 @@ def test_provider_error_uses_one_request(mock_openrouter, status):
     ("text", "reason", "expected", "paths"),
     [
         ("Hello!", "conversation", "Hello from Chocnut!", [JEV_PATH, CHAT_PATH]),
+        (
+            "What is Joseph's favorite video game?",
+            "portfolio",
+            "Joseph played Call of Duty: Black Ops II on PlayStation 3 as a child.",
+            [JEV_PATH, CHAT_PATH],
+        ),
         ("What is math?", "unrelated", relevance.REDIRECT, [JEV_PATH]),
     ],
 )
@@ -164,6 +170,20 @@ def test_default_runtime_uses_jev_before_the_answer(mock_openrouter, text, reaso
     def respond(request):
         if request.url.path == JEV_PATH:
             return httpx.Response(200, json=jev_response(reason))
+        content = "Hello from Chocnut!"
+        if reason == "portfolio":
+            messages = json.loads(request.content)["messages"]
+            _, _, facts = messages[0]["content"].partition(
+                "Verified portfolio profile and contact facts:\n"
+            )
+            profile = json.loads(facts)
+            game = profile["interests"]["favoriteVideoGame"]
+            assert game["playedAsAChild"]
+            assert "LangGraph" in profile["skills"]["aiEngineering"]
+            assert any(
+                "Strawcas HR" in capability for capability in profile["capabilities"]
+            )
+            content = f"Joseph played {game['title']} on {game['platform']} as a child."
         return httpx.Response(200, json={
             "id": "test-chat",
             "object": "chat.completion",
@@ -173,7 +193,7 @@ def test_default_runtime_uses_jev_before_the_answer(mock_openrouter, text, reaso
             "choices": [{
                 "index": 0,
                 "finish_reason": "stop",
-                "message": {"role": "assistant", "content": "Hello from Chocnut!"},
+                "message": {"role": "assistant", "content": content},
             }],
         })
 
@@ -182,9 +202,9 @@ def test_default_runtime_uses_jev_before_the_answer(mock_openrouter, text, reaso
         reply = client.post("/invocations", json=to_transcript([text]).model_dump())
     assert reply.status_code == 200 and reply.json() == {"reply": expected}
     assert [path for path, _ in requests] == paths
-    assert "Known portfolio projects: UnderCover" in (
-        requests[0][1]["questions"]["relevance"]["instructions"]
-    )
+    relevance_question = requests[0][1]["questions"]["relevance"]
+    assert "Known portfolio projects: Strawcas HR, UnderCover" in relevance_question["instructions"]
+    assert "favorite video game" in relevance_question["criteria"]["portfolio"]
     assert requests[-1][1]["model"] == (
-        "example/configured-answer" if reason == "conversation" else relevance.JEV_MODEL
+        "example/configured-answer" if CHAT_PATH in paths else relevance.JEV_MODEL
     )

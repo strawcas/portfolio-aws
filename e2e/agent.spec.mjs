@@ -27,7 +27,7 @@ test("browser sends both chat turns through FastAPI and the AgentCore SDK", asyn
     const dialog = page.getByRole("dialog", { name: "Chocnut" });
     await send(
         dialog,
-        "Which project uses LangGraph? Search the portfolio catalog and give the source link.",
+        "How did Joseph use LangGraph in UnderCover? Give the source link.",
     );
     await expect(dialog.getByRole("log")).toContainText(source, {
         timeout: 26_000,

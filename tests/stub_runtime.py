@@ -28,22 +28,26 @@ class CatalogModel:
                     return AIMessage(
                         content="I couldn't find a project in the portfolio.", **reply
                     )
-                project = facts["projects"][0]
-                text = f"{project['name']} uses LangGraph. {project['githubUrl']}"
+                text = "\n".join(
+                    f"{project['name']} uses LangGraph. {project['githubUrl']}"
+                    for project in facts["projects"]
+                )
             else:
                 text = next(detail for detail in facts["details"] if "course" in detail)
             return AIMessage(content=text, **reply)
-        if "course" in last.content.casefold() and "UnderCover" in messages[-2].content:
+        question = last.content.casefold()
+        if "course" in question and "UnderCover" in messages[-2].content:
             name, args = "get_project", {"project_id": "undercover"}
         else:
-            name, args = (
-                "search_projects",
-                {
-                    "query": "LangGraph"
-                    if "LangGraph" in last.content
-                    else "not-in-catalog"
-                },
+            query = next(
+                (
+                    term
+                    for term in ("UnderCover", "Strawcas HR", "LangGraph")
+                    if term.casefold() in question
+                ),
+                "not-in-catalog",
             )
+            name, args = "search_projects", {"query": query}
         return AIMessage(
             content="",
             tool_calls=[{"name": name, "args": args, "id": "lookup"}],

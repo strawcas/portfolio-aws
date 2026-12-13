@@ -59,13 +59,14 @@ def test_sdk_turn_and_grounded_follow_up(caplog):
         assert response.status_code == 200
         reply = response.json()["reply"]
         assert "UnderCover" in reply and SOURCE in reply
+        assert "Strawcas HR" in reply and "https://github.com/strawcas/strawcas-HR" in reply
         follow_up = client.post(
             "/invocations",
             json={
                 "messages": [
                     QUESTION,
                     {"role": "model", "text": reply},
-                    {"role": "user", "text": "Was that a course project?"},
+                    {"role": "user", "text": "Was UnderCover a course project?"},
                 ]
             },
         )

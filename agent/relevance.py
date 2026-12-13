@@ -44,8 +44,9 @@ CRITERIA = {
     ),
     "portfolio": (
         "The visitor asks only about Joseph's background, skills, experience, projects, "
-        "résumé, or public contact information, or a technology in the context of Joseph's "
-        "work. Includes grounded follow-ups and questions about facts missing from the catalog."
+        "résumé, public interests, or public contact information, or a technology in the context "
+        "of Joseph's work. Asking about Joseph's favorite video game is a portfolio question. "
+        "Includes grounded follow-ups and questions about facts missing from the catalog."
     ),
     "conversation": (
         "A greeting, thanks, farewell, or question about what Chocnut can help with, "

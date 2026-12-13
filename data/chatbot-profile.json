@@ -110,6 +110,11 @@
         },
         "favoriteMovie": "Saving Private Ryan",
         "favoriteTvSeries": "Band of Brothers",
+        "favoriteVideoGame": {
+            "title": "Call of Duty: Black Ops II",
+            "platform": "PlayStation 3",
+            "playedAsAChild": true
+        },
         "sitcoms": {
             "favorites": [
                 "The Office",
@@ -215,8 +220,10 @@
         "Build Flutter mobile applications and integrate pose detection and machine learning, as demonstrated by BetterGym.",
         "Run local LLMs with Ollama and connect applications to different LLM providers through OpenRouter.",
         "Build tool-calling agents with LangChain and LangGraph. In UnderCover, dispatch claims in parallel, resume them from per-claim PostgreSQL checkpoints, and require a senior handler's approval for high-value simulated payouts.",
+        "Build document workflows with human review. In Strawcas HR, use opt-in PDF and DOCX résumé autofill, private Supabase Storage, and a PostgreSQL-backed LangGraph worker that cites résumé evidence for recruiter review.",
         "Build bounded agent harnesses with structured outputs, scoped tools, retries, and subagent delegation. Practiced Deep Agents and Claude Agent SDK in course labs.",
         "Use Langfuse to trace claim runs and evaluate agent decisions against handler labels. UnderCover tests versioned changes on held-out claims after a human approves them, then keeps or rolls back each change based on measured results.",
+        "Evaluate AI screening on synthetic applications by comparing requirement outcomes and evidence citations with labeled examples, as demonstrated by Strawcas HR.",
         "Use TypeSafe Jev as a relevance judge in Chocnut. Compare it with a GPT-6 Luna judge on labeled conversations and measure false accepts, false rejects, latency, and cost.",
         "Build FastAPI-backed agents for Amazon Bedrock AgentCore and expose business guidance through MCP tools. Use SQLAlchemy Core for shared SQLite and PostgreSQL queries.",
         "Plan, review, and validate AI-assisted development with coding agents using phased acceptance criteria, existing tests, and code review.",
