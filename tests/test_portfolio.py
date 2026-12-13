@@ -212,7 +212,7 @@ def test_published_assets(client, filename):
 
 
 def test_audio_range_request(client):
-    track = "Amie Blu - trees for the wood.mp3"
+    track = "Lord Huron - The Night We Met (Official Audio).mp3"
     response = client.get("/" + quote(track), headers={"Range": "bytes=5-20"})
     assert response.status_code == 206
     assert (

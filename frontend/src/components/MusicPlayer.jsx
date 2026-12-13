@@ -33,7 +33,7 @@ export default function MusicPlayer({ ready }) {
         >
             <audio
                 ref={audioRef}
-                src="/Amie Blu - trees for the wood.mp3"
+                src="/Lord Huron - The Night We Met (Official Audio).mp3"
                 preload="none"
                 loop
                 onPlay={syncPlayback}
@@ -47,15 +47,15 @@ export default function MusicPlayer({ ready }) {
             <button
                 type="button"
                 onClick={handlePlay}
-                aria-label={`${isPlaying ? "Pause" : "Play"} trees for the wood by Amie Blu`}
+                aria-label={`${isPlaying ? "Pause" : "Play"} The Night We Met by Lord Huron`}
                 aria-pressed={isPlaying}
-                title="trees for the wood — Amie Blu"
+                title="The Night We Met — Lord Huron"
                 className="group flex h-14 w-14 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-[#080918]/80 p-1.5 text-white shadow-xl backdrop-blur-xl transition hover:border-white/20 hover:bg-[#0d0e22] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-auto sm:w-auto sm:justify-start sm:gap-3 sm:p-2 sm:pr-4"
             >
                 <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg sm:h-12 sm:w-12">
                     <img
-                        src="/Amie Blue - trees for the wood image.jpg"
-                        alt="trees for the wood cover artwork"
+                        src="/Lord Huron - The Night We Met (Official Audio).jpg"
+                        alt="The Night We Met cover artwork"
                         loading="lazy"
                         className="absolute inset-0 h-full w-full object-cover"
                     />
@@ -71,11 +71,11 @@ export default function MusicPlayer({ ready }) {
 
                 <div className="hidden min-w-0 text-left sm:block">
                     <p className="truncate text-xs font-medium sm:max-w-[230px] sm:text-sm">
-                        trees for the wood
+                        The Night We Met
                     </p>
 
                     <p className="truncate text-[11px] text-white/40 sm:text-xs">
-                        Amie Blu
+                        Lord Huron
                     </p>
                 </div>
 

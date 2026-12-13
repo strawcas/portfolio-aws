@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { readdir } from "node:fs/promises";
 import { extname } from "node:path";
 
-const playerName = /trees for the wood by Amie Blu/;
+const playerName = /The Night We Met by Lord Huron/;
 
 test("all portfolio pages hydrate without errors or framework assets", async ({
     page,
@@ -81,7 +81,10 @@ test("the deployed URLs, font files, and audio range response are available", as
         expect(response.headers()["content-type"]).toBe("font/woff2");
     }
     const audio = await request.get(
-        "/Amie%20Blu%20-%20trees%20for%20the%20wood.mp3",
+        "/" +
+            encodeURIComponent(
+                "Lord Huron - The Night We Met (Official Audio).mp3",
+            ),
         {
             headers: { Range: "bytes=5-20" },
         },
@@ -289,7 +292,7 @@ test("visitor-initiated audio loops, survives navigation and follows audio event
     await button.press("Enter");
     await expect(button).toHaveAttribute(
         "aria-label",
-        "Pause trees for the wood by Amie Blu",
+        "Pause The Night We Met by Lord Huron",
     );
     await expect
         .poll(() => audio.evaluate((element) => element.currentTime))
