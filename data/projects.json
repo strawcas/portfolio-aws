@@ -26,6 +26,7 @@
         "icon": "python",
         "image": "/Strawcas-HR.png",
         "imageAlt": "Strawcas HR landing page showing an example résumé screening assessment",
+        "demoUrl": "https://www.hr.strawcas.online/",
         "githubUrl": "https://github.com/strawcas/strawcas-HR"
     },
     {
