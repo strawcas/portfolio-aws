@@ -21,7 +21,7 @@ RUNTIME_NAME = "portfolio_chocnut_zip_staging"
 RUNTIME_ROLE_NAME = "portfolio-chocnut-zip-staging-runtime"
 ENDPOINT = "staging"
 PLATFORM_VERSION = "V2"
-CHAT_QUESTION = "Which project uses LangGraph? Search the portfolio catalog and give the source link."
+CHAT_QUESTION = "How did Joseph use LangGraph in UnderCover? Give the source link."
 UNDERCOVER_LINK = "https://github.com/strawcas/undercover"
 MIB = 1024 * 1024
 
