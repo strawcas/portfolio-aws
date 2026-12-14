@@ -7,20 +7,30 @@
         "stack": [
             "Python",
             "FastAPI",
+            "Pydantic",
             "React",
             "TypeScript",
+            "Vite",
             "Tailwind CSS",
             "PostgreSQL",
+            "SQLAlchemy",
             "Supabase",
             "LangGraph",
+            "OpenRouter",
             "Langfuse",
-            "AWS Lambda"
+            "AWS Lambda",
+            "Amazon Bedrock AgentCore Runtime",
+            "Amazon EventBridge Scheduler",
+            "AWS Secrets Manager",
+            "Amazon CloudWatch"
         ],
         "details": [
-            "Built public job applications, invitation-only recruiter access, and private résumé storage. Recruiters manage candidates through hiring stages, with decisions recorded in an audit history.",
-            "Added opt-in résumé autofill for PDF and DOCX files so applicants can review and correct extracted information before submitting.",
-            "Built a PostgreSQL-backed LangGraph worker that checks job requirements against résumé evidence, flags gaps in the evidence, and shows recruiters the supporting excerpts.",
-            "On 24 synthetic applications, screening matched all 72 labeled requirement outcomes and all 48 annotated evidence citations."
+            "Built public job applications and invitation-only recruiter access with Supabase Auth. The FastAPI backend connects directly to Supabase PostgreSQL through SQLAlchemy and Psycopg, with Alembic migrations and private résumé files in Supabase Storage. Recruiters manage candidates through hiring stages, with decisions recorded in an audit history.",
+            "Added opt-in résumé autofill using pypdf for PDFs, python-docx for DOCX files, and structured model outputs validated with Pydantic. Applicants can review and correct extracted information before submitting.",
+            "Built a PostgreSQL-backed LangGraph worker that checks job requirements against résumé evidence, flags gaps, and shows recruiters the supporting excerpts. OpenRouter provides model access, and Langfuse traces and evaluates the AI workflows.",
+            "On 24 synthetic applications, screening matched all 72 labeled requirement outcomes and all 48 annotated evidence citations.",
+            "AWS Lambda serves the web app and FastAPI API. EventBridge Scheduler triggers a separate dispatcher Lambda that invokes the LangGraph screening worker on Amazon Bedrock AgentCore Runtime.",
+            "AWS CloudFormation defines the deployment, Amazon S3 stores release artifacts, AWS Secrets Manager holds application credentials, IAM roles scope service permissions, and Amazon CloudWatch captures logs. The app sends demo confirmations over SMTP through Hostinger."
         ],
         "featured": true,
         "icon": "python",
